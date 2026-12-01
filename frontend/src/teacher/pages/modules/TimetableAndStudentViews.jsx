@@ -1,0 +1,1149 @@
+import React, { useState } from 'react';
+import {
+  Lock,
+  Video,
+  Search,
+  Eye,
+  X,
+  User,
+  Users,
+  Calendar,
+  CreditCard,
+  Award,
+  Phone,
+  Mail,
+  CheckCircle2,
+  AlertCircle,
+} from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { TEACHER_STUDENTS } from '../../teacherData';
+
+const LIVE_SESSIONS_KEY = 'edvora_upcoming_live_sessions';
+
+const loadLiveSessions = () => {
+  try {
+    const raw = localStorage.getItem(LIVE_SESSIONS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch {
+    // ignore
+  }
+  return [];
+};
+
+export function TimetableView({ subtab }) {
+  const [zoomConnected, setZoomConnected] = useState(true);
+  const [meetConnected, setMeetConnected] = useState(false);
+  const [liveNotice, setLiveNotice] = useState('');
+  const [liveError, setLiveError] = useState('');
+  const [liveSessions, setLiveSessions] = useState(loadLiveSessions);
+
+  const [liveForm, setLiveForm] = useState({
+    classSubject: '10-B Maths',
+    title: '',
+    date: '2026-11-28',
+    time: '10:00',
+    zoomLink: '',
+    meetingId: '',
+    passcode: '',
+    autoGenerate: false,
+    notifyStudents: true,
+  });
+
+  const handleCreateLiveSession = (e) => {
+    e.preventDefault();
+    setLiveError('');
+    setLiveNotice('');
+
+    if (!liveForm.title.trim()) {
+      setLiveError('Please enter a session title.');
+      return;
+    }
+
+    let finalMeetingId = liveForm.meetingId.trim();
+    let finalPasscode = liveForm.passcode.trim();
+    let finalZoomLink = liveForm.zoomLink.trim();
+
+    if (liveForm.autoGenerate) {
+      if (!finalMeetingId) {
+        finalMeetingId = `${Math.floor(100 + Math.random() * 900)} ${Math.floor(1000 + Math.random() * 9000)} ${Math.floor(1000 + Math.random() * 9000)}`;
+      }
+      if (!finalPasscode) {
+        finalPasscode = String(Math.floor(100000 + Math.random() * 900000));
+      }
+      if (!finalZoomLink) {
+        finalZoomLink = `https://zoom.us/j/${finalMeetingId.replace(/\s+/g, '')}?pwd=${finalPasscode}`;
+      }
+    } else if (!finalZoomLink && !finalMeetingId) {
+      setLiveError('Please enter a Zoom link or Meeting ID.');
+      return;
+    }
+
+    const [classCode, ...subjParts] = liveForm.classSubject.split(' ');
+    const newSession = {
+      id: `live-${Date.now()}`,
+      when: `${liveForm.date} ${liveForm.time}`,
+      date: liveForm.date,
+      time: liveForm.time,
+      classCode: classCode || '10-B',
+      subject: subjParts.join(' ') || 'Maths',
+      title: liveForm.title.trim(),
+      zoomLink: finalZoomLink,
+      meetingId: finalMeetingId,
+      passcode: finalPasscode,
+    };
+
+    const next = [newSession, ...liveSessions];
+    setLiveSessions(next);
+    try {
+      localStorage.setItem(LIVE_SESSIONS_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+
+    setLiveNotice('Live session created and added to Upcoming Sessions!');
+    setLiveForm((p) => ({ ...p, title: '', zoomLink: '', meetingId: '', passcode: '' }));
+  };
+
+  if (subtab === 'create-live') {
+    return (
+      <form onSubmit={handleCreateLiveSession} className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 max-w-2xl">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-bold text-slate-900">Create Live Session</h2>
+          <Link to="/teacher/timetable/upcoming" className="text-xs font-semibold text-violet- hover:underline">
+            View Upcoming Lessons →
+          </Link>
+        </div>
+        {liveNotice && <div className="p-2.5 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-lg text-xs">{liveNotice}</div>}
+        {liveError && <div className="p-2.5 bg-rose-50 border border-rose-200 text-rose-700 rounded-lg text-xs">{liveError}</div>}
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div>
+            <label className="block font-semibold text-slate-600 mb-1">Class &amp; Subject</label>
+            <select
+              value={liveForm.classSubject}
+              onChange={(e) => setLiveForm((p) => ({ ...p, classSubject: e.target.value }))}
+              className="w-full border border-slate-200 rounded-lg px-2.5 py-2"
+            >
+              <option>10-B Maths</option>
+              <option>09-C Maths</option>
+              <option>10-A Maths</option>
+              <option>11-A Maths</option>
+              <option>10-E Science</option>
+            </select>
+          </div>
+          <div>
+            <label className="block font-semibold text-slate-600 mb-1">Session Title *</label>
+            <input
+              type="text"
+              value={liveForm.title}
+              onChange={(e) => setLiveForm((p) => ({ ...p, title: e.target.value }))}
+              placeholder="e.g. Algebra Revision Live"
+              className="w-full border border-slate-200 rounded-lg px-2.5 py-2"
+            />
+          </div>
+          <div>
+            <label className="block font-semibold text-slate-600 mb-1">Date</label>
+            <input
+              type="date"
+              value={liveForm.date}
+              onChange={(e) => setLiveForm((p) => ({ ...p, date: e.target.value }))}
+              className="w-full border border-slate-200 rounded-lg px-2.5 py-2"
+            />
+          </div>
+          <div>
+            <label className="block font-semibold text-slate-600 mb-1">Time</label>
+            <input
+              type="time"
+              value={liveForm.time}
+              onChange={(e) => setLiveForm((p) => ({ ...p, time: e.target.value }))}
+              className="w-full border border-slate-200 rounded-lg px-2.5 py-2"
+            />
+          </div>
+        </div>
+
+        {/* Zoom Link, Meeting ID & Passcode */}
+        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
+          <div className="font-semibold text-slate-700">Zoom Meeting Details</div>
+          <div>
+            <label className="block font-semibold text-slate-600 mb-1">Zoom Link</label>
+            <input
+              type="url"
+              value={liveForm.zoomLink}
+              onChange={(e) => setLiveForm((p) => ({ ...p, zoomLink: e.target.value }))}
+              placeholder="https://zoom.us/j/..."
+              className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2"
+            />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block font-semibold text-slate-600 mb-1">Meeting ID</label>
+              <input
+                type="text"
+                value={liveForm.meetingId}
+                onChange={(e) => setLiveForm((p) => ({ ...p, meetingId: e.target.value }))}
+                placeholder="e.g. 842 1950 3214"
+                className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2"
+              />
+            </div>
+            <div>
+              <label className="block font-semibold text-slate-600 mb-1">Passcode</label>
+              <input
+                type="text"
+                value={liveForm.passcode}
+                onChange={(e) => setLiveForm((p) => ({ ...p, passcode: e.target.value }))}
+                placeholder="e.g. edvora10"
+                className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-2 text-xs text-slate-700">
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={liveForm.autoGenerate}
+              onChange={(e) => setLiveForm((p) => ({ ...p, autoGenerate: e.target.checked }))}
+            />
+            Generate meeting link automatically if left blank
+          </label>
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={liveForm.notifyStudents}
+              onChange={(e) => setLiveForm((p) => ({ ...p, notifyStudents: e.target.checked }))}
+            />
+            Send notification to students
+          </label>
+        </div>
+        <button
+          type="submit"
+          className="px-4 py-2 bg-violet- hover:bg-violet- text-white rounded-lg text-xs font-semibold"
+        >
+          Create &amp; Notify
+        </button>
+      </form>
+    );
+  }
+
+  if (subtab === 'connections') {
+    return (
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <table className="w-full text-left text-xs">
+          <thead className="bg-slate-50 text-slate-500 border-b border-slate-200 font-semibold uppercase">
+            <tr>
+              <th className="p-3.5">Provider</th>
+              <th className="p-3.5">Status</th>
+              <th className="p-3.5 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            <tr>
+              <td className="p-3.5 font-semibold">Zoom</td>
+              <td className="p-3.5">{zoomConnected ? '🟢 Connected' : '⚪ Not linked'}</td>
+              <td className="p-3.5 text-right">
+                <button type="button" onClick={() => setZoomConnected(!zoomConnected)} className="px-3 py-1 border border-slate-200 rounded-md font-semibold">
+                  {zoomConnected ? 'Disconnect' : 'Connect'}
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td className="p-3.5 font-semibold">Google Meet</td>
+              <td className="p-3.5">{meetConnected ? '🟢 Connected' : '⚪ Not linked'}</td>
+              <td className="p-3.5 text-right">
+                <button type="button" onClick={() => setMeetConnected(!meetConnected)} className="px-3 py-1 border border-slate-200 rounded-md font-semibold">
+                  {meetConnected ? 'Disconnect' : 'Connect'}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
+  if (subtab === 'reminders') {
+    return (
+      <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3 max-w-xl text-xs">
+        <h2 className="text-sm font-bold text-slate-900">Class Reminders</h2>
+        <label className="flex items-center gap-2"><input type="checkbox" defaultChecked /> Remind me 15 min before each class</label>
+        <label className="flex items-center gap-2"><input type="checkbox" defaultChecked /> Notify students 30 min before</label>
+        <div className="pt-2">
+          <button type="button" onClick={() => setLiveNotice('Reminder preferences saved!')} className="px-4 py-2 bg-violet- text-white rounded-lg font-semibold">
+            Save Preferences
+          </button>
+          {liveNotice && <span className="ml-3 text-emerald-600 font-semibold">{liveNotice}</span>}
+        </div>
+      </div>
+    );
+  }
+
+  if (subtab === 'upcoming' || subtab === 'history') {
+    return (
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <table className="w-full text-left text-xs">
+          <thead className="bg-slate-50 text-slate-500 border-b border-slate-200 font-semibold uppercase">
+            <tr>
+              <th className="p-3.5">When</th>
+              <th className="p-3.5">Class</th>
+              <th className="p-3.5">Subject</th>
+              <th className="p-3.5">Mode</th>
+              <th className="p-3.5 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {liveSessions.map((s) => (
+              <tr key={s.id} className="hover:bg-slate-50/70">
+                <td className="p-3.5 font-semibold">{s.when}</td>
+                <td className="p-3.5">
+                  <div className="font-semibold text-slate-900">{s.classCode}</div>
+                  <div className="text-[11px] text-slate-500">{s.title}</div>
+                </td>
+                <td className="p-3.5">{s.subject}</td>
+                <td className="p-3.5">
+                  <div className="inline-flex items-center gap-1 text-violet- font-semibold">
+                    <Video className="w-3.5 h-3.5" /> Zoom
+                  </div>
+                  {(s.meetingId || s.passcode) && (
+                    <div className="text-[11px] text-slate-500 mt-0.5">
+                      {s.meetingId ? `ID: ${s.meetingId}` : ''}
+                      {s.meetingId && s.passcode ? ' · ' : ''}
+                      {s.passcode ? `Pass: ${s.passcode}` : ''}
+                    </div>
+                  )}
+                </td>
+                <td className="p-3.5 text-right">
+                  {s.zoomLink ? (
+                    <a
+                      href={s.zoomLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-2.5 py-1 bg-violet- hover:bg-violet- text-white rounded font-semibold inline-block"
+                    >
+                      Start Class
+                    </a>
+                  ) : (
+                    <button type="button" className="px-2.5 py-1 bg-violet- text-white rounded font-semibold">
+                      Start Class
+                    </button>
+                  )}
+                </td>
+              </tr>
+            ))}
+            <tr>
+              <td className="p-3.5 font-semibold">Today 10:00</td>
+              <td className="p-3.5">10-B</td>
+              <td className="p-3.5">Maths</td>
+              <td className="p-3.5"><span className="inline-flex items-center gap-1 text-violet- font-semibold"><Video className="w-3.5 h-3.5" /> Zoom</span></td>
+              <td className="p-3.5 text-right"><button type="button" className="px-2.5 py-1 bg-violet- text-white rounded font-semibold">Start Class</button></td>
+            </tr>
+            <tr>
+              <td className="p-3.5 font-semibold">Today 13:00</td>
+              <td className="p-3.5">11-A</td>
+              <td className="p-3.5">Maths</td>
+              <td className="p-3.5">Physical · Room 5</td>
+              <td className="p-3.5 text-right"><button type="button" className="px-2.5 py-1 border border-slate-200 rounded font-semibold">View Details</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
+  // Default: My Timetable (read-only weekly grid)
+  return (
+    <div className="space-y-4">
+      <div className="bg-violet- border border-violet- rounded-xl px-4 py-2.5 text-xs text-violet- flex items-center gap-2">
+        <Lock className="w-3.5 h-3.5 shrink-0" />
+        <span>Read-only — master timetable editing is managed in Super Admin&apos;s timetable management.</span>
+      </div>
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+        <table className="w-full text-center text-xs">
+          <thead className="bg-slate-50 text-slate-500 border-b border-slate-200 font-semibold uppercase">
+            <tr>
+              <th className="p-3 text-left">Time</th>
+              <th className="p-3">Mon</th>
+              <th className="p-3">Tue</th>
+              <th className="p-3">Wed</th>
+              <th className="p-3">Thu</th>
+              <th className="p-3">Fri</th>
+              <th className="p-3">Sat</th>
+              
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            <tr>
+              <td className="p-3 text-left font-bold">08:00 – 09:00</td>
+              <td className="p-3"><span className="px-2 py-1 rounded bg-violet- text-violet- font-semibold">10-A</span></td>
+              <td className="p-3 text-slate-300">—</td>
+              <td className="p-3"><span className="px-2 py-1 rounded bg-violet- text-violet- font-semibold">10-A</span></td>
+              <td className="p-3 text-slate-300">—</td>
+              <td className="p-3"><span className="px-2 py-1 rounded bg-violet- text-violet- font-semibold">10-A</span></td>
+              <td className="p-3"><span className="px-2 py-1 rounded bg-emerald-50 text-emerald-700 font-semibold">10-E</span></td>
+            </tr>
+            <tr>
+              <td className="p-3 text-left font-bold">10:00 – 11:00</td>
+              <td className="p-3"><span className="px-2 py-1 rounded bg-sky-50 text-sky-700 font-semibold">10-B</span></td>
+              <td className="p-3"><span className="px-2 py-1 rounded bg-sky-50 text-sky-700 font-semibold">10-B</span></td>
+              <td className="p-3 text-slate-300">—</td>
+              <td className="p-3"><span className="px-2 py-1 rounded bg-sky-50 text-sky-700 font-semibold">10-B</span></td>
+              <td className="p-3 text-slate-300">—</td>
+              <td className="p-3 text-slate-300">—</td>
+            </tr>
+            <tr>
+              <td className="p-3 text-left font-bold">13:00 – 14:00</td>
+              <td className="p-3 text-slate-300">—</td>
+              <td className="p-3"><span className="px-2 py-1 rounded bg-indigo-50 text-indigo-700 font-semibold">11-A</span></td>
+              <td className="p-3 text-slate-300">—</td>
+              <td className="p-3"><span className="px-2 py-1 rounded bg-indigo-50 text-indigo-700 font-semibold">11-A</span></td>
+              <td className="p-3 text-slate-300">—</td>
+              <td className="p-3 text-slate-300">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+export function StudentsView({ subtab }) {
+  const location = useLocation();
+  const [search, setSearch] = useState('');
+  const [selectedStudent, setSelectedStudent] = useState(
+    () => location.state?.student || TEACHER_STUDENTS[0]
+  );
+  const [classFilter, setClassFilter] = useState('All Classes');
+  const [lookupQuery, setLookupQuery] = useState('');
+  const [lookupOpen, setLookupOpen] = useState(false);
+  const [recentIds, setRecentIds] = useState(() => [TEACHER_STUDENTS[0]?.id].filter(Boolean));
+  const [attendanceMonth, setAttendanceMonth] = useState('Nov 2026');
+  const [parentSearch, setParentSearch] = useState('');
+  const [parentClassFilter, setParentClassFilter] = useState('All Classes');
+  const [parentRelFilter, setParentRelFilter] = useState('All Relationships');
+
+  const classOptions = ['All Classes', ...Array.from(new Set(TEACHER_STUDENTS.map((s) => s.className)))];
+
+  const selectStudentProfile = (stu) => {
+    setSelectedStudent(stu);
+    setLookupQuery('');
+    setLookupOpen(false);
+    setRecentIds((prev) => [stu.id, ...prev.filter((id) => id !== stu.id)].slice(0, 4));
+  };
+
+  const lookupMatches = TEACHER_STUDENTS.filter((s) => {
+    if (classFilter !== 'All Classes' && s.className !== classFilter) return false;
+    const q = lookupQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      s.name.toLowerCase().includes(q) ||
+      s.id.toLowerCase().includes(q) ||
+      (s.phone || '').toLowerCase().includes(q) ||
+      (s.className || '').toLowerCase().includes(q)
+    );
+  }).slice(0, 15);
+
+  const recentStudents = recentIds
+    .map((id) => TEACHER_STUDENTS.find((s) => s.id === id))
+    .filter(Boolean);
+
+  const renderStudentLookupBar = () => (
+    <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
+          <select
+            value={classFilter}
+            onChange={(e) => {
+              setClassFilter(e.target.value);
+              setLookupOpen(true);
+            }}
+            aria-label="Filter by Class"
+            className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700"
+          >
+            {classOptions.map((cls) => (
+              <option key={cls} value={cls}>{cls}</option>
+            ))}
+          </select>
+
+          <div className="relative flex-1 max-w-md">
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={lookupQuery}
+              onFocus={() => setLookupOpen(true)}
+              onChange={(e) => {
+                setLookupQuery(e.target.value);
+                setLookupOpen(true);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && lookupMatches.length > 0) {
+                  e.preventDefault();
+                  selectStudentProfile(lookupMatches[0]);
+                } else if (e.key === 'Escape') {
+                  setLookupOpen(false);
+                }
+              }}
+              placeholder="Search by Student ID, Name, or Phone (Press Enter)..."
+              className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-8 py-2 text-xs text-slate-800 focus:outline-none focus:border-violet-"
+            />
+            {lookupQuery && (
+              <button
+                type="button"
+                onClick={() => setLookupQuery('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+
+            {lookupOpen && (
+              <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg z-30 max-h-64 overflow-y-auto divide-y divide-slate-100">
+                {lookupMatches.length === 0 ? (
+                  <div className="p-3 text-xs text-slate-400 text-center">No matching students found.</div>
+                ) : (
+                  lookupMatches.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => selectStudentProfile(s)}
+                      className={`w-full text-left px-3 py-2 text-xs hover:bg-violet- flex items-center justify-between gap-2 ${
+                        selectedStudent.id === s.id ? 'bg-violet-/70' : ''
+                      }`}
+                    >
+                      <div>
+                        <span className="font-semibold text-slate-900">{s.name}</span>
+                        <span className="text-slate-400 ml-1.5">· {s.phone}</span>
+                      </div>
+                      <span className="font-mono text-[11px] font-semibold text-violet- shrink-0">
+                        {s.id} · {s.className}
+                      </span>
+                    </button>
+                  ))
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {recentStudents.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px] pt-1 border-t border-slate-100">
+          <span className="text-slate-400 font-semibold">Recent:</span>
+          {recentStudents.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => selectStudentProfile(s)}
+              className={`px-2 py-0.5 rounded-full font-medium border transition-colors ${
+                selectedStudent.id === s.id
+                  ? 'bg-violet- border-violet- text-violet-'
+                  : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+              }`}
+            >
+              {s.name} ({s.id})
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
+  if (subtab === 'profiles') {
+    if (!selectedStudent) {
+      return (
+        <div className="space-y-4">
+          {renderStudentLookupBar()}
+          <div className="bg-white rounded-xl border border-slate-200 p-12 text-center text-slate-400">
+            <Users className="w-10 h-10 mx-auto mb-2 text-slate-300" />
+            <p className="font-bold text-slate-700 text-sm">No Student Selected</p>
+            <p className="text-xs text-slate-400 mt-1">Select a student from the lookup bar above or enroll students to view their profile</p>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div className="space-y-4">
+        {renderStudentLookupBar()}
+
+        {(() => {
+          const totalFee = selectedStudent.totalFee || 0;
+          const paidFee = selectedStudent.paidFee || 0;
+          const balanceFee = Math.max(0, totalFee - paidFee);
+          const isFeePaid = balanceFee === 0;
+          const isLowAtt = (selectedStudent.attendance || 0) < 80;
+          const recentMarks = selectedStudent.recentMarks || [];
+          const recentAtt = selectedStudent.recentAttendance || [];
+
+          return (
+            <div className="space-y-4">
+              {/* Header Banner + KPI Strip */}
+              <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div className="p-5 flex flex-wrap items-start justify-between gap-4 border-b border-slate-100">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-12 h-12 rounded-xl bg-violet- text-white flex items-center justify-center text-base font-bold shrink-0">
+                      {selectedStudent.name
+                        .split(' ')
+                        .map((n) => n[0])
+                        .slice(0, 2)
+                        .join('')}
+                    </div>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-base font-bold text-slate-900">{selectedStudent.name}</h3>
+                        <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px] font-semibold">
+                          {selectedStudent.id}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-violet- text-violet- text-[11px] font-semibold">
+                          Class {selectedStudent.className}
+                        </span>
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                            selectedStudent.status === 'Active'
+                              ? 'bg-emerald-50 text-emerald-700'
+                              : 'bg-amber-50 text-amber-700'
+                          }`}
+                        >
+                          {selectedStudent.status}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-4 mt-1.5 text-xs text-slate-500">
+                        <span className="inline-flex items-center gap-1">
+                          <Phone className="w-3.5 h-3.5 text-slate-400" />
+                          {selectedStudent.phone}
+                        </span>
+                        {selectedStudent.email && (
+                          <span className="inline-flex items-center gap-1">
+                            <Mail className="w-3.5 h-3.5 text-slate-400" />
+                            {selectedStudent.email}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-right text-xs">
+                    <div className="text-slate-400">Joined Date</div>
+                    <div className="font-semibold text-slate-800">{selectedStudent.joinDate || '—'}</div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 bg-slate-50/50">
+                  <div className="p-3.5">
+                    <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Attendance</div>
+                    <div className={`text-lg font-bold mt-0.5 ${isLowAtt ? 'text-amber-600' : 'text-emerald-600'}`}>
+                      {selectedStudent.attendance}%
+                    </div>
+                  </div>
+                  <div className="p-3.5">
+                    <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Avg Mark</div>
+                    <div className="text-lg font-bold text-slate-900 mt-0.5">{selectedStudent.avgMark}%</div>
+                  </div>
+                  <div className="p-3.5">
+                    <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Fee Balance</div>
+                    <div className={`text-lg font-bold mt-0.5 ${isFeePaid ? 'text-emerald-600' : 'text-rose-600'}`}>
+                      Rs. {balanceFee.toLocaleString()}
+                    </div>
+                    <div className="text-[11px] text-slate-500">
+                      {isFeePaid ? 'Fully Paid' : `Overdue ${selectedStudent.overdueDays} days`}
+                    </div>
+                  </div>
+                  <div className="p-3.5">
+                    <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Grade / Class</div>
+                    <div className="text-lg font-bold text-slate-900 mt-0.5">
+                      Grade {selectedStudent.grade}
+                    </div>
+                    <div className="text-[11px] text-slate-500">Section {selectedStudent.className}</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* 2-Column Bento Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                {/* Left Column: Personal & Enrollment + Parent Details */}
+                <div className="space-y-4">
+                  <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-500 border-b border-slate-100 pb-2">
+                      <User className="w-4 h-4 text-violet-" />
+                      <span>Student &amp; Enrollment Details</span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs">
+                      <div>
+                        <div className="text-slate-400">Student ID</div>
+                        <div className="font-semibold text-slate-900 font-mono">{selectedStudent.id}</div>
+                      </div>
+                      <div>
+                        <div className="text-slate-400">Date of Birth</div>
+                        <div className="font-semibold text-slate-900">{selectedStudent.dob || '—'}</div>
+                      </div>
+                      <div>
+                        <div className="text-slate-400">Join Date</div>
+                        <div className="font-semibold text-slate-900">{selectedStudent.joinDate || '—'}</div>
+                      </div>
+                      <div>
+                        <div className="text-slate-400">Class / Grade</div>
+                        <div className="font-semibold text-slate-900">
+                          {selectedStudent.className} (Grade {selectedStudent.grade})
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-500 border-b border-slate-100 pb-2">
+                      <Users className="w-4 h-4 text-violet-" />
+                      <span>Parent / Guardian Details</span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs">
+                      <div>
+                        <div className="text-slate-400">Guardian Name</div>
+                        <div className="font-semibold text-slate-900">{selectedStudent.parentName}</div>
+                      </div>
+                      <div>
+                        <div className="text-slate-400">Relationship</div>
+                        <div className="font-semibold text-slate-900">{selectedStudent.relationship}</div>
+                      </div>
+                      <div>
+                        <div className="text-slate-400">Contact Number</div>
+                        <div className="font-semibold text-slate-900">{selectedStudent.phone}</div>
+                      </div>
+                      <div>
+                        <div className="text-slate-400">Preferred Contact</div>
+                        <div className="font-semibold text-violet-">{selectedStudent.preferredContact}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Column: Payments & Fees + Marks & Performance */}
+                <div className="space-y-4">
+                  <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+                        <CreditCard className="w-4 h-4 text-violet-" />
+                        <span>Payments &amp; Fees</span>
+                      </div>
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                          isFeePaid ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'
+                        }`}
+                      >
+                        {isFeePaid ? 'Paid' : `Overdue ${selectedStudent.overdueDays}d`}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs">
+                      <div>
+                        <div className="text-slate-400">Total Fee</div>
+                        <div className="font-semibold text-slate-900">Rs. {totalFee.toLocaleString()}</div>
+                      </div>
+                      <div>
+                        <div className="text-slate-400">Paid Amount</div>
+                        <div className="font-semibold text-emerald-700">Rs. {paidFee.toLocaleString()}</div>
+                      </div>
+                      <div>
+                        <div className="text-slate-400">Balance Due</div>
+                        <div className={`font-bold ${isFeePaid ? 'text-slate-700' : 'text-rose-600'}`}>
+                          Rs. {balanceFee.toLocaleString()}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-slate-400">Last Paid Date</div>
+                        <div className="font-semibold text-slate-900">{selectedStudent.lastPaidDate || '—'}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+                        <Award className="w-4 h-4 text-violet-" />
+                        <span>Marks &amp; Performance</span>
+                      </div>
+                      <span className="text-xs font-bold text-violet-">Avg: {selectedStudent.avgMark}%</span>
+                    </div>
+                    {recentMarks.length === 0 ? (
+                      <div className="text-xs text-slate-400">No recent marks recorded.</div>
+                    ) : (
+                      <div className="divide-y divide-slate-100 text-xs">
+                        {recentMarks.map((m, idx) => (
+                          <div key={idx} className="py-1.5 flex items-center justify-between gap-2">
+                            <div>
+                              <div className="font-semibold text-slate-800">{m.title}</div>
+                              <div className="text-[11px] text-slate-400">{m.date}</div>
+                            </div>
+                            <span
+                              className={`px-2 py-0.5 rounded font-bold ${
+                                m.score >= 75
+                                  ? 'bg-emerald-50 text-emerald-700'
+                                  : m.score >= 60
+                                    ? 'bg-violet- text-violet-'
+                                    : 'bg-amber-50 text-amber-700'
+                              }`}
+                            >
+                              {m.score}%
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Full-Width Attendance Summary */}
+              <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+                    <Calendar className="w-4 h-4 text-violet-" />
+                    <span>Attendance Summary</span>
+                  </div>
+                  <span className="text-xs font-bold text-slate-700">
+                    Overall Rate: {selectedStudent.attendance}%
+                  </span>
+                </div>
+                <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div
+                    className={`h-full rounded-full ${isLowAtt ? 'bg-amber-500' : 'bg-emerald-500'}`}
+                    style={{ width: `${selectedStudent.attendance}%` }}
+                  />
+                </div>
+                {recentAtt.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <span className="text-[11px] font-semibold text-slate-400">Recent Sessions:</span>
+                    {recentAtt.map((a, idx) => (
+                      <span
+                        key={idx}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
+                          a.present
+                            ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                            : 'bg-rose-50 border-rose-200 text-rose-700'
+                        }`}
+                      >
+                        {a.present ? (
+                          <CheckCircle2 className="w-3 h-3" />
+                        ) : (
+                          <AlertCircle className="w-3 h-3" />
+                        )}
+                        {a.date}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })()}
+      </div>
+    );
+  }
+
+  if (subtab === 'attendance-history') {
+    if (!selectedStudent) {
+      return (
+        <div className="space-y-4">
+          {renderStudentLookupBar()}
+          <div className="bg-white rounded-xl border border-slate-200 p-12 text-center text-slate-400">
+            <Calendar className="w-10 h-10 mx-auto mb-2 text-slate-300" />
+            <p className="font-bold text-slate-700 text-sm">No Attendance History</p>
+            <p className="text-xs text-slate-400 mt-1">Select a student from the lookup bar to view attendance records</p>
+          </div>
+        </div>
+      );
+    }
+
+    const allRecords = selectedStudent.recentAttendance || [];
+    const monthOptions = ['All Months', ...Array.from(new Set(allRecords.map((r) => r.month).filter(Boolean)))];
+    const filteredRecords =
+      attendanceMonth === 'All Months'
+        ? allRecords
+        : allRecords.filter((r) => r.month === attendanceMonth);
+    const presentCount = filteredRecords.filter((r) => r.present).length;
+    const absentCount = filteredRecords.length - presentCount;
+
+    return (
+      <div className="space-y-4">
+        {renderStudentLookupBar()}
+
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-violet-" />
+              <h3 className="text-sm font-bold text-slate-900">
+                Student Attendance · {selectedStudent.name}
+              </h3>
+              <span className="text-[11px] font-mono font-semibold text-slate-500">
+                ({selectedStudent.id} · {selectedStudent.className})
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2 text-xs">
+              <span className="text-slate-400 font-semibold">Month:</span>
+              <select
+                value={attendanceMonth}
+                onChange={(e) => setAttendanceMonth(e.target.value)}
+                aria-label="Filter by Month"
+                className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700"
+              >
+                {monthOptions.map((m) => (
+                  <option key={m} value={m}>{m}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <table className="w-full text-left text-xs">
+            <thead className="bg-slate-50 text-slate-500 border-b border-slate-200 font-semibold uppercase">
+              <tr>
+                <th className="p-3.5">Date</th>
+                <th className="p-3.5">Class</th>
+                <th className="p-3.5">Status</th>
+                <th className="p-3.5">Note</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {filteredRecords.length === 0 ? (
+                <tr>
+                  <td colSpan={4} className="p-5 text-center text-slate-400">
+                    No attendance records for {attendanceMonth}.
+                  </td>
+                </tr>
+              ) : (
+                filteredRecords.map((r, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/70">
+                    <td className="p-3.5 font-semibold text-slate-900">{r.date}</td>
+                    <td className="p-3.5 text-slate-600">{selectedStudent.className}</td>
+                    <td className="p-3.5">
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold ${
+                          r.present
+                            ? 'bg-emerald-50 text-emerald-700'
+                            : 'bg-rose-50 text-rose-700'
+                        }`}
+                      >
+                        <span
+                          className={`w-2 h-2 rounded-full ${
+                            r.present ? 'bg-emerald-500' : 'bg-rose-500'
+                          }`}
+                        />
+                        {r.present ? 'Present' : 'Absent'}
+                      </span>
+                    </td>
+                    <td className="p-3.5 text-slate-500">{r.note || '—'}</td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+
+          <div className="px-5 py-3 bg-slate-50 border-t border-slate-100 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              Overall: <strong className="text-slate-900">{selectedStudent.attendance}% attendance</strong> ·{' '}
+              <span className="text-emerald-700 font-semibold">{presentCount} present</span>,{' '}
+              <span className="text-rose-700 font-semibold">{absentCount} absent</span> of last{' '}
+              <strong className="text-slate-900">{filteredRecords.length}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (subtab === 'parents') {
+    const relationshipOptions = [
+      'All Relationships',
+      ...Array.from(new Set(TEACHER_STUDENTS.map((s) => s.relationship).filter(Boolean))),
+    ];
+    const filteredParents = TEACHER_STUDENTS.filter((s) => {
+      if (parentClassFilter !== 'All Classes' && s.className !== parentClassFilter) return false;
+      if (parentRelFilter !== 'All Relationships' && s.relationship !== parentRelFilter) return false;
+      const q = parentSearch.trim().toLowerCase();
+      if (!q) return true;
+      return (
+        s.name.toLowerCase().includes(q) ||
+        s.id.toLowerCase().includes(q) ||
+        (s.parentName || '').toLowerCase().includes(q) ||
+        (s.phone || '').toLowerCase().includes(q)
+      );
+    });
+
+    return (
+      <div className="space-y-4">
+        <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 text-xs text-amber-800 flex items-center gap-2">
+          <Lock className="w-3.5 h-3.5 shrink-0" />
+          <span>Authorized parent contacts only. Editing restricted — contact institute admin for updates.</span>
+        </div>
+
+        <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
+            <select
+              value={parentClassFilter}
+              onChange={(e) => setParentClassFilter(e.target.value)}
+              aria-label="Filter by Class"
+              className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700"
+            >
+              {classOptions.map((cls) => (
+                <option key={cls} value={cls}>{cls}</option>
+              ))}
+            </select>
+
+            <select
+              value={parentRelFilter}
+              onChange={(e) => setParentRelFilter(e.target.value)}
+              aria-label="Filter by Relationship"
+              className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700"
+            >
+              {relationshipOptions.map((rel) => (
+                <option key={rel} value={rel}>{rel}</option>
+              ))}
+            </select>
+
+            <div className="relative flex-1 max-w-md">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                value={parentSearch}
+                onChange={(e) => setParentSearch(e.target.value)}
+                placeholder="Search by Student, Guardian, or Phone..."
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-8 py-2 text-xs text-slate-800 focus:outline-none focus:border-violet-"
+              />
+              {parentSearch && (
+                <button
+                  type="button"
+                  onClick={() => setParentSearch('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          <span className="text-[11px] font-semibold text-slate-500">
+            Showing {filteredParents.length} of {TEACHER_STUDENTS.length}
+          </span>
+        </div>
+
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-slate-50 text-slate-500 border-b border-slate-200 font-semibold uppercase">
+              <tr>
+                <th className="p-3.5">Student</th>
+                <th className="p-3.5">Guardian Name</th>
+                <th className="p-3.5">Relationship</th>
+                <th className="p-3.5">Phone</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {filteredParents.length === 0 ? (
+                <tr>
+                  <td colSpan={4} className="p-5 text-center text-slate-400">
+                    No matching parent contacts found.
+                  </td>
+                </tr>
+              ) : (
+                filteredParents.map((s) => (
+                  <tr key={s.id} className="hover:bg-slate-50/70">
+                    <td className="p-3.5">
+                      <div className="font-semibold text-slate-900">{s.name}</div>
+                      <div className="text-[11px] font-mono text-slate-400">
+                        {s.id} · {s.className}
+                      </div>
+                    </td>
+                    <td className="p-3.5 text-slate-700">{s.parentName}</td>
+                    <td className="p-3.5 text-slate-600">{s.relationship}</td>
+                    <td className="p-3.5 text-slate-700 font-medium">{s.phone}</td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    );
+  }
+
+  // My Students / Progress / Attendance History / Performance
+  const filtered = TEACHER_STUDENTS.filter((s) =>
+    s.name.toLowerCase().includes(search.toLowerCase()) || s.className.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-3 gap-4">
+        <div className="bg-white p-4 rounded-xl border border-slate-200 text-xs">
+          <div className="text-slate-500">Total My Students</div>
+          <div className="text-xl font-black text-slate-900">{TEACHER_STUDENTS.length}</div>
+        </div>
+        <div className="bg-white p-4 rounded-xl border border-slate-200 text-xs">
+          <div className="text-slate-500">Active</div>
+          <div className="text-xl font-black text-emerald-600">
+            {TEACHER_STUDENTS.filter((s) => s.status === 'Active').length}
+          </div>
+        </div>
+        <div className="bg-white p-4 rounded-xl border border-slate-200 text-xs">
+          <div className="text-slate-500">Low Attendance</div>
+          <div className="text-xl font-black text-rose-600">
+            {TEACHER_STUDENTS.filter((s) => (s.attendance || 0) < 80).length}
+          </div>
+        </div>
+      </div>
+      <div className="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between">
+        <div className="relative w-72">
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search my students..." className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-1.5 text-xs" />
+        </div>
+      </div>
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <table className="w-full text-left text-xs">
+          <thead className="bg-slate-50 text-slate-500 border-b border-slate-200 font-semibold uppercase">
+            <tr>
+              <th className="p-3.5">Student</th>
+              <th className="p-3.5">ID</th>
+              <th className="p-3.5">Class</th>
+              <th className="p-3.5">Attendance</th>
+              <th className="p-3.5">Avg Mark</th>
+              <th className="p-3.5">Status</th>
+              <th className="p-3.5 text-right">Profile</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {filtered.length === 0 ? (
+              <tr>
+                <td colSpan={7} className="p-8 text-center text-slate-400">
+                  <Users className="w-8 h-8 mx-auto mb-2 text-slate-300" />
+                  <p className="font-semibold text-slate-600">No students found</p>
+                  <p className="text-xs text-slate-400">Students enrolled in your classes will appear here</p>
+                </td>
+              </tr>
+            ) : (
+              filtered.map((s) => (
+                <tr key={s.id} className="hover:bg-slate-50">
+                  <td className="p-3.5 font-semibold text-slate-900">{s.name}</td>
+                  <td className="p-3.5 text-slate-500">{s.id}</td>
+                  <td className="p-3.5">{s.className}</td>
+                  <td className="p-3.5">{s.attendance}%</td>
+                  <td className="p-3.5 font-bold text-violet-600">{s.avgMark}</td>
+                  <td className="p-3.5">
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${s.attendance < 80 ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`}>
+                      {s.status}
+                    </span>
+                  </td>
+                  <td className="p-3.5 text-right">
+                    <Link
+                      to="/teacher/students/profiles"
+                      state={{ student: s }}
+                      className="inline-flex items-center gap-1 text-violet-600 hover:underline font-semibold"
+                    >
+                      <Eye className="w-3.5 h-3.5" /> View
+                    </Link>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}

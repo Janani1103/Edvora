@@ -1,0 +1,975 @@
+/* Admin & Teacher Chat Page Styling */
+.admin-chat-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f8fafc;
+}
+
+.admin-chat-content-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.admin-chat-inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: calc(100vh - 90px);
+  min-height: 560px;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 1.25rem;
+  box-sizing: border-box;
+}
+
+.admin-chat-top-header {
+  margin-bottom: 1rem;
+}
+
+.admin-chat-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.admin-chat-role-pill {
+  font-size: 0.725rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  background-color: #e0f2fe;
+  color: #6D28D9;
+}
+
+.admin-chat-live-indicator {
+  font-size: 0.75rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.admin-chat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #10b981;
+}
+
+.admin-chat-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.admin-chat-subtitle {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: 0.2rem;
+}
+
+/* Main Card */
+.admin-chat-main-card {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  flex: 1;
+  min-height: 0;
+  background-color: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+/* Left Column */
+.admin-chat-left-col {
+  display: flex;
+  flex-direction: column;
+  background-color: #f8fafc;
+  border-right: 1px solid #e2e8f0;
+  min-height: 0;
+  height: 100%;
+}
+
+.admin-chat-search-section {
+  padding: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-chat-input-wrapper {
+  position: relative;
+}
+
+.admin-search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rem;
+  height: 1rem;
+  color: #94a3b8;
+}
+
+.admin-search-input {
+  width: 100%;
+  padding: 0.55rem 2rem 0.55rem 2.25rem;
+  font-size: 0.8125rem;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.admin-search-input:focus {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+.admin-search-clear {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.admin-chat-filter-tabs {
+  display: flex;
+  gap: 0.2rem;
+  margin-top: 0.55rem;
+  background-color: #f1f5f9;
+  padding: 0.2rem;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.admin-filter-tab {
+  flex: 1;
+  padding: 0.32rem 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-filter-tab:hover {
+  color: #1e293b;
+}
+
+.admin-filter-tab.active {
+  background-color: #ffffff;
+  color: #8B5CF6;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Filter Dropdowns for Grade and Subject */
+.admin-chat-filter-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.admin-filter-dropdowns-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.admin-filter-select-wrapper {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.admin-filter-select {
+  width: 100%;
+  padding: 0.35rem 1.35rem 0.35rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #334155;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.45rem center;
+  background-size: 0.7rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+.admin-filter-select:hover {
+  border-color: #94a3b8;
+}
+
+.admin-filter-select:focus {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.15);
+}
+
+.admin-filter-select.is-active {
+  background-color: #f0f9ff;
+  border-color: #8B5CF6;
+  color: #6D28D9;
+  font-weight: 600;
+}
+
+.admin-filter-clear-btn {
+  padding: 0.35rem 0.55rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #ef4444;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  box-sizing: border-box;
+}
+
+.admin-filter-clear-btn:hover {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+.admin-filter-status-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.6875rem;
+  color: #64748b;
+  padding: 0 0.1rem;
+}
+
+.admin-filter-status-count {
+  font-weight: 700;
+  color: #6D28D9;
+}
+
+.admin-empty-reset-btn {
+  margin-top: 0.75rem;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #8B5CF6;
+  background-color: #e0f2fe;
+  border: 1px solid #bae6fd;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.admin-empty-reset-btn:hover {
+  background-color: #bae6fd;
+  color: #6D28D9;
+}
+
+/* Student List */
+.admin-students-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.admin-student-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+  width: 100%;
+}
+
+.admin-student-card:hover {
+  background-color: #edf2f7;
+}
+
+.admin-student-card.selected {
+  background-color: #e0f2fe;
+  border-color: #bae6fd;
+}
+
+.admin-student-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.admin-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.admin-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.admin-student-online-dot {
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #10b981;
+  border: 2px solid #ffffff;
+}
+
+.admin-student-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-student-header-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-student-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.admin-student-time {
+  font-size: 0.6875rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.admin-student-badges {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+
+.admin-id-pill {
+  font-size: 0.675rem;
+  font-weight: 700;
+  padding: 0.05rem 0.4rem;
+  background-color: #f1f5f9;
+  color: #475569;
+  border-radius: 4px;
+}
+
+.admin-grade-pill {
+  font-size: 0.675rem;
+  font-weight: 600;
+  padding: 0.05rem 0.4rem;
+  background-color: #f8fafc;
+  color: #64748b;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.admin-subject-pill {
+  font-size: 0.675rem;
+  font-weight: 600;
+  padding: 0.05rem 0.4rem;
+  background-color: #ecfdf5;
+  color: #059669;
+  border-radius: 4px;
+  border: 1px solid #a7f3d0;
+  max-width: 95px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-student-msg-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+}
+
+.admin-last-msg {
+  font-size: 0.75rem;
+  color: #64748b;
+  line-height: 1.25;
+}
+
+.admin-msg-placeholder {
+  font-style: italic;
+  color: #94a3b8;
+}
+
+.admin-unread-count {
+  background-color: #ef4444;
+  color: #ffffff;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
+  line-height: 1;
+}
+
+/* Right Column: Chat Window */
+.admin-chat-right-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  background-color: #ffffff;
+}
+
+.admin-conv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #ffffff;
+}
+
+.admin-conv-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.admin-conv-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.admin-conv-id-badge {
+  font-size: 0.725rem;
+  font-weight: 700;
+  background-color: #e0f2fe;
+  color: #6D28D9;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+}
+
+.admin-conv-grade-badge {
+  font-size: 0.725rem;
+  font-weight: 600;
+  background-color: #f1f5f9;
+  color: #475569;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+}
+
+.admin-conv-details {
+  font-size: 0.75rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+
+/* Messages Flow */
+.admin-messages-flow {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  background-color: #f8fafc;
+}
+
+.admin-chat-date-sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.75rem 0;
+}
+
+.admin-chat-date-sep span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748b;
+  background-color: #e2e8f0;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.admin-msg-row {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-end;
+  max-width: 78%;
+}
+
+.admin-msg-row.my-row {
+  margin-left: auto;
+  flex-direction: row-reverse;
+}
+
+.admin-msg-row.student-row {
+  margin-right: auto;
+}
+
+.admin-msg-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #cbd5e1;
+  color: #334155;
+  font-size: 0.725rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.admin-msg-bubble-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-msg-author {
+  font-size: 0.7rem;
+  color: #64748b;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  margin-left: 0.25rem;
+}
+
+.admin-msg-row.my-row .admin-msg-author {
+  text-align: right;
+  margin-right: 0.25rem;
+}
+
+.admin-msg-bubble {
+  padding: 0.75rem 1rem;
+  border-radius: 16px;
+  position: relative;
+  word-break: break-word;
+}
+
+.admin-msg-row.my-row .admin-msg-bubble {
+  background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 3px 12px rgba(139, 92, 246, 0.22);
+}
+
+.admin-msg-row.student-row .admin-msg-bubble {
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.admin-msg-text {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.admin-msg-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  font-size: 0.675rem;
+  opacity: 0.85;
+}
+
+/* Chat Footer / Input */
+.admin-chat-footer {
+  padding: 0.65rem 1rem;
+  border-top: 1px solid #e2e8f0;
+  background-color: #ffffff;
+}
+
+.admin-chat-input-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0.25rem 0.4rem 0.25rem 0.65rem;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.admin-chat-input-box:focus-within {
+  border-color: #8B5CF6;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.admin-chat-textarea {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  resize: none;
+  font-size: 0.8125rem;
+  color: #0f172a;
+  padding: 0.35rem 0;
+  line-height: 1.35;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.admin-chat-send-btn {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 8px;
+  border: none;
+  background-color: #8B5CF6;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.admin-chat-send-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+  display: block;
+}
+
+.admin-chat-send-btn:hover:not(:disabled) {
+  background-color: #6D28D9;
+  transform: translateY(-1px);
+}
+
+.admin-chat-send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Loading & Empty states */
+.admin-chat-loading-box,
+.admin-chat-empty-box,
+.admin-no-student-selected,
+.admin-conv-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  height: 100%;
+}
+
+.admin-chat-spinner,
+.admin-btn-spinner {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid #e2e8f0;
+  border-top-color: #8B5CF6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 0.5rem;
+}
+
+.admin-btn-spinner {
+  width: 14px;
+  height: 14px;
+  border-color: rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  margin-bottom: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =======================================
+   Attachment Button, Previews & Cards
+   ======================================= */
+.admin-chat-attach-btn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.admin-chat-attach-btn svg {
+  width: 17px !important;
+  height: 17px !important;
+  display: block;
+}
+
+.admin-chat-attach-btn:hover {
+  background-color: #e2e8f0;
+  color: #8B5CF6;
+}
+
+.admin-attachment-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  background-color: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  margin-bottom: 0.65rem;
+  position: relative;
+}
+
+.admin-preview-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+}
+
+.admin-preview-pdf-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: #fee2e2;
+  color: #ef4444;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.65rem;
+  letter-spacing: 0.5px;
+}
+
+.admin-preview-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-preview-filename {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 0.15rem;
+}
+
+.admin-preview-meta {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+.admin-preview-remove-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.admin-preview-remove-btn:hover {
+  background-color: #e2e8f0;
+  color: #ef4444;
+}
+
+/* Chat Image In Bubble */
+.admin-chat-img-wrap {
+  margin-bottom: 0.35rem;
+  border-radius: 10px;
+  overflow: hidden;
+  max-width: 320px;
+}
+
+.admin-chat-img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+  display: block;
+}
+
+.admin-chat-img:hover {
+  opacity: 0.95;
+  transform: scale(1.01);
+}
+
+/* Chat PDF Card In Bubble */
+.admin-chat-pdf-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  min-width: 220px;
+  max-width: 340px;
+}
+
+.my-row .admin-chat-pdf-card {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.my-row .admin-chat-pdf-card:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.student-row .admin-chat-pdf-card {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+}
+
+.student-row .admin-chat-pdf-card:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.admin-pdf-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #fee2e2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.my-row .admin-pdf-icon-wrap {
+  background-color: #ffffff;
+}
+
+.admin-pdf-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-pdf-name {
+  font-size: 0.825rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.my-row .admin-pdf-name {
+  color: #ffffff;
+}
+
+.student-row .admin-pdf-name {
+  color: #0f172a;
+}
+
+.admin-pdf-size {
+  font-size: 0.6875rem;
+  opacity: 0.8;
+  margin-top: 0.2rem;
+}
+
+.admin-pdf-download-btn {
+  padding: 0.35rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+}

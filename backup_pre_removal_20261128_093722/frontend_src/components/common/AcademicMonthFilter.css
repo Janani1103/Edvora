@@ -1,0 +1,364 @@
+/* ============================================================
+   AcademicMonthFilter.css
+   Self-contained styles for the month-filter panel.
+   Design tokens mirror the portal: navy #1e3a5f, white cards,
+   light-grey borders, rounded-sans typography.
+   ============================================================ */
+
+/* ── Outer panel ─────────────────────────────────────────── */
+.amf-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(30, 58, 95, 0.07);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: inherit;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+.amf-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.amf-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.amf-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #dbeafe;
+  color: #6D28D9;
+  flex-shrink: 0;
+}
+
+.amf-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.amf-status {
+  font-size: 12px;
+  color: #64748b;
+  margin: 2px 0 0;
+  line-height: 1.4;
+}
+
+/* ── Preset pills ─────────────────────────────────────────── */
+.amf-presets {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.amf-preset-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary, #6D28D9);
+  background: transparent;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.amf-preset-pill:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.amf-preset-pill:focus-visible {
+  outline: 2px solid var(--primary, #6D28D9);
+  outline-offset: 2px;
+}
+
+/* ── Month grid ───────────────────────────────────────────── */
+.amf-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 1024px) {
+  .amf-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .amf-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .amf-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Month chip ───────────────────────────────────────────── */
+.amf-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease,
+              color 160ms ease, box-shadow 160ms ease;
+  text-align: left;
+  gap: 8px;
+  width: 100%;
+}
+
+.amf-chip:hover:not(.amf-chip--selected) {
+  background: #ffffff;
+  border-color: #94a3b8;
+  color: #0f172a;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+}
+
+.amf-chip:focus-visible {
+  outline: 2px solid var(--primary, #6D28D9);
+  outline-offset: 2px;
+}
+
+/* Selected state */
+.amf-chip--selected {
+  background: var(--primary, #6D28D9);
+  border-color: var(--primary, #6D28D9);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(109, 40, 217, 0.25);
+}
+
+.amf-chip-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Circular checkbox indicator */
+.amf-chip-indicator {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.amf-chip--selected .amf-chip-indicator {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+}
+
+/* ── Divider ──────────────────────────────────────────────── */
+.amf-divider {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 0;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+.amf-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Selected month chips */
+.amf-selected-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+
+.amf-no-selection {
+  font-size: 12px;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.amf-selected-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary, #6D28D9);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 3px 10px 3px 10px;
+  line-height: 1;
+}
+
+.amf-chip-remove {
+  font-size: 14px;
+  line-height: 1;
+  color: #64748b;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0 0 0 2px;
+  display: flex;
+  align-items: center;
+  transition: color 160ms ease;
+}
+
+.amf-chip-remove:hover {
+  color: #dc2626;
+}
+
+/* Action buttons */
+.amf-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.amf-btn-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px 4px;
+  border-radius: 6px;
+  transition: color 160ms ease;
+}
+
+.amf-btn-reset:hover:not(:disabled) {
+  color: #0f172a;
+}
+
+.amf-btn-reset:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.amf-btn-apply {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--primary, #6D28D9);
+  border: none;
+  border-radius: 9px;
+  padding: 9px 20px;
+  cursor: pointer;
+  transition: background 160ms ease, box-shadow 160ms ease;
+}
+
+.amf-btn-apply:hover {
+  background: var(--primary-hover, #5B21B6);
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.35);
+}
+
+.amf-btn-apply:focus-visible {
+  outline: 2px solid var(--primary, #6D28D9);
+  outline-offset: 2px;
+}
+
+/* ── Dark mode ────────────────────────────────────────────── */
+html.dark .amf-panel {
+  background: #241044;
+  border-color: #352052;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+html.dark .amf-title { color: #e8eef8; }
+html.dark .amf-status { color: #93a3bd; }
+
+html.dark .amf-icon-wrap {
+  background: #1e3a5f;
+  color: #93c5fd;
+}
+
+html.dark .amf-preset-pill {
+  color: #93a3bd;
+  border-color: #352052;
+}
+html.dark .amf-preset-pill:hover {
+  background: #1e293b;
+  border-color: #334155;
+  color: #e8eef8;
+}
+
+html.dark .amf-chip {
+  background: #16082D;
+  border-color: #352052;
+  color: #93a3bd;
+}
+html.dark .amf-chip:hover:not(.amf-chip--selected) {
+  background: #241044;
+  border-color: #334155;
+  color: #e8eef8;
+}
+html.dark .amf-chip--selected {
+  background: #1e3a5f;
+  border-color: #2d4d7a;
+  color: #ffffff;
+}
+html.dark .amf-chip-indicator {
+  border-color: #334155;
+}
+
+html.dark .amf-divider { border-color: #352052; }
+
+html.dark .amf-no-selection { color: #475569; }
+html.dark .amf-selected-chip {
+  background: #1e293b;
+  border-color: #334155;
+  color: #93c5fd;
+}
+html.dark .amf-chip-remove { color: #475569; }
+html.dark .amf-chip-remove:hover { color: #f87171; }
+
+html.dark .amf-btn-reset { color: #64748b; }
+html.dark .amf-btn-reset:hover:not(:disabled) { color: #e8eef8; }
+
+html.dark .amf-btn-apply {
+  background: #1e3a5f;
+}
+html.dark .amf-btn-apply:hover {
+  background: #162d4a;
+}
+

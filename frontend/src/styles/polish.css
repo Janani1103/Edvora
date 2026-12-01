@@ -1,0 +1,828 @@
+/* ==========================================================================
+   EDUCO LMS - PROFESSIONAL LIGHT UI LAYER
+   Loaded after index.css. Adds a consistent light theme, clear section
+   divisions and smooth motion across the public site, student portal and
+   admin portal. Colours come from the theme manager variables (--primary,
+   --bg-page, ...) so admin theme settings keep working.
+   ========================================================================== */
+
+:root {
+  --ui-radius-sm: 8px;
+  --ui-radius: 12px;
+  --ui-radius-lg: 16px;
+  --ui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ui-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --ui-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --ui-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --ui-shadow-md: 0 4px 10px -2px rgba(15, 23, 42, 0.06), 0 10px 24px -6px rgba(15, 23, 42, 0.08);
+  --ui-shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.18);
+  --ui-ring: 0 0 0 3px color-mix(in srgb, var(--primary, #6D28D9) 18%, transparent);
+  --ui-divider: color-mix(in srgb, var(--border-color, #EDE5F5) 85%, transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary, #6D28D9) 16%, transparent);
+  color: inherit;
+}
+
+/* Slim, quiet scrollbars everywhere */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover { background: #94A3B8; background-clip: padding-box; }
+
+/* ==========================================================================
+   1. KEYFRAMES
+   ========================================================================== */
+@keyframes uiFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes uiFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes uiPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes uiDrop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes uiSlideRight {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes uiShimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes uiBarGrow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+/* ==========================================================================
+   2. PAGE ENTRANCE + STAGGERED SECTIONS
+   "backwards" fill mode means no transform is left behind after the
+   animation, so fixed-position modals inside pages keep working.
+   ========================================================================== */
+
+/* Admin portal: every page is <Sidebar/> + <main column> with <Topbar/> first */
+.sidebar + * > .topbar ~ * {
+  animation: uiFadeIn 0.35s var(--ui-ease-soft) backwards;
+}
+.sidebar + * > .topbar ~ * > *:not(.modal-overlay):not([class*="modal-overlay"]) {
+  animation: uiFadeUp 0.55s var(--ui-ease) backwards;
+}
+.sidebar + * > .topbar ~ * > *:nth-child(1) { animation-delay: 0.02s; }
+.sidebar + * > .topbar ~ * > *:nth-child(2) { animation-delay: 0.08s; }
+.sidebar + * > .topbar ~ * > *:nth-child(3) { animation-delay: 0.14s; }
+.sidebar + * > .topbar ~ * > *:nth-child(4) { animation-delay: 0.20s; }
+.sidebar + * > .topbar ~ * > *:nth-child(5) { animation-delay: 0.26s; }
+.sidebar + * > .topbar ~ * > *:nth-child(6) { animation-delay: 0.32s; }
+.sidebar + * > .topbar ~ * > *:nth-child(n+7) { animation-delay: 0.36s; }
+
+/* Student portal + public site: wrappers keyed by route replay this on navigation */
+.ui-page-enter > * {
+  animation: uiFadeUp 0.55s var(--ui-ease) backwards;
+}
+.ui-page-enter > *:nth-child(1) { animation-delay: 0.02s; }
+.ui-page-enter > *:nth-child(2) { animation-delay: 0.08s; }
+.ui-page-enter > *:nth-child(3) { animation-delay: 0.14s; }
+.ui-page-enter > *:nth-child(4) { animation-delay: 0.20s; }
+.ui-page-enter > *:nth-child(n+5) { animation-delay: 0.26s; }
+
+/* Student page roots are usually a single wrapper - stagger its sections too */
+.student-layout .ui-page-enter > *:only-child > * {
+  animation: uiFadeUp 0.55s var(--ui-ease) backwards;
+}
+.student-layout .ui-page-enter > *:only-child > *:nth-child(1) { animation-delay: 0.04s; }
+.student-layout .ui-page-enter > *:only-child > *:nth-child(2) { animation-delay: 0.10s; }
+.student-layout .ui-page-enter > *:only-child > *:nth-child(3) { animation-delay: 0.16s; }
+.student-layout .ui-page-enter > *:only-child > *:nth-child(4) { animation-delay: 0.22s; }
+.student-layout .ui-page-enter > *:only-child > *:nth-child(5) { animation-delay: 0.28s; }
+.student-layout .ui-page-enter > *:only-child > *:nth-child(n+6) { animation-delay: 0.32s; }
+.student-layout .ui-page-enter > *:only-child > .fixed,
+.ui-page-enter > .fixed { animation: none; }
+
+/* Grids of KPI / stat cards cascade in one after another */
+.metric-card,
+.stat-card,
+.summary-metric-card,
+.kpi-card,
+.income-card,
+.mini-card {
+  animation: uiPop 0.5s var(--ui-ease) backwards;
+}
+:is(.metric-card, .stat-card, .summary-metric-card, .kpi-card, .income-card, .mini-card):nth-child(1) { animation-delay: 0.10s; }
+:is(.metric-card, .stat-card, .summary-metric-card, .kpi-card, .income-card, .mini-card):nth-child(2) { animation-delay: 0.16s; }
+:is(.metric-card, .stat-card, .summary-metric-card, .kpi-card, .income-card, .mini-card):nth-child(3) { animation-delay: 0.22s; }
+:is(.metric-card, .stat-card, .summary-metric-card, .kpi-card, .income-card, .mini-card):nth-child(4) { animation-delay: 0.28s; }
+:is(.metric-card, .stat-card, .summary-metric-card, .kpi-card, .income-card, .mini-card):nth-child(5) { animation-delay: 0.34s; }
+:is(.metric-card, .stat-card, .summary-metric-card, .kpi-card, .income-card, .mini-card):nth-child(n+6) { animation-delay: 0.40s; }
+
+/* ==========================================================================
+   3. CARDS - consistent surface, border, shadow and hover lift
+   ========================================================================== */
+.metric-card,
+.stat-card,
+.summary-metric-card,
+.kpi-card,
+.income-card,
+.dashboard-card,
+.ongoing-class-card,
+.top-course-card,
+.subject-card,
+.payment-card,
+.section-card,
+.form-card,
+.card {
+  transition:
+    transform 0.35s var(--ui-ease),
+    box-shadow 0.35s var(--ui-ease),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+html:not(.dark) .metric-card,
+html:not(.dark) .stat-card,
+html:not(.dark) .summary-metric-card,
+html:not(.dark) .kpi-card,
+html:not(.dark) .income-card,
+html:not(.dark) .dashboard-card,
+html:not(.dark) .form-card {
+  box-shadow: var(--ui-shadow-sm);
+}
+
+.metric-card:hover,
+.stat-card:hover,
+.summary-metric-card:hover,
+.kpi-card:hover,
+.income-card:hover,
+.ongoing-class-card:hover,
+.top-course-card:hover,
+.subject-card:hover,
+.payment-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ui-shadow-md);
+  border-color: color-mix(in srgb, var(--primary, #6D28D9) 28%, var(--border-color, #EDE5F5));
+}
+
+.dashboard-card:hover,
+.section-card:hover,
+.form-card:hover {
+  box-shadow: var(--ui-shadow-md);
+}
+
+/* Icon tiles inside cards get a gentle nudge on hover */
+.metric-card :is(.metric-icon, [class*="icon"]):first-child,
+.stat-card :is([class*="icon"]):first-child {
+  transition: transform 0.35s var(--ui-ease);
+}
+.metric-card:hover :is(.metric-icon, [class*="icon"]):first-child,
+.stat-card:hover :is([class*="icon"]):first-child {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+/* Student portal Tailwind cards: smooth shadow on hover (no movement, safe for menus) */
+.student-layout main :is(.rounded-xl, .rounded-2xl, [class*="rounded-[14px]"], [class*="rounded-[16px]"]).border {
+  transition: box-shadow 0.3s var(--ui-ease), border-color 0.25s ease, background-color 0.25s ease;
+}
+html:not(.dark) .student-layout main :is(.rounded-xl, .rounded-2xl, [class*="rounded-[14px]"], [class*="rounded-[16px]"]).border.bg-white:hover {
+  box-shadow: var(--ui-shadow-md);
+}
+
+/* ==========================================================================
+   4. SECTION DIVISIONS - page headers, section titles, dividers
+   ========================================================================== */
+
+/* Page header rows get a clear bottom division */
+.admin-header-row,
+.students-header,
+.classes-view-header,
+.page-header,
+.subjects-header,
+.employee-header,
+.expenses-header,
+.salary-header,
+.marks-header,
+.exam-header {
+  position: relative;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--ui-divider);
+}
+.admin-header-row::after,
+.students-header::after,
+.classes-view-header::after,
+.page-header::after,
+.subjects-header::after,
+.employee-header::after,
+.expenses-header::after,
+.salary-header::after,
+.marks-header::after,
+.exam-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 56px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--primary, #6D28D9), color-mix(in srgb, var(--primary, #6D28D9) 30%, transparent));
+  transform-origin: left;
+  animation: uiSlideRight 0.7s var(--ui-ease) 0.15s backwards;
+}
+
+/* Section titles: small accent bar on the left = visible "division" */
+.section-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.section-title::before {
+  content: "";
+  width: 4px;
+  height: 1.1em;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--primary, #6D28D9), color-mix(in srgb, var(--primary, #6D28D9) 45%, #8B5CF6));
+  flex-shrink: 0;
+  transform-origin: bottom;
+  animation: uiBarGrow 0.6s var(--ui-ease) 0.2s backwards;
+}
+
+/* Reusable helpers */
+.ui-section {
+  background: var(--bg-surface, #fff);
+  border: 1px solid var(--border-color, #EDE5F5);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow-sm);
+  padding: 1.25rem 1.5rem;
+}
+.ui-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--ui-divider);
+}
+.ui-divider {
+  height: 1px;
+  border: 0;
+  margin: 1.5rem 0;
+  background: linear-gradient(90deg, transparent, var(--border-color, #EDE5F5) 15%, var(--border-color, #EDE5F5) 85%, transparent);
+}
+.ui-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary, #6D28D9);
+}
+
+/* ==========================================================================
+   5. TOPBARS - frosted glass, sticky
+   ========================================================================== */
+html:not(.dark) .topbar,
+html:not(.dark) .student-topbar {
+  background: rgba(255, 255, 255, 0.82) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--ui-divider) !important;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02), 0 6px 18px -14px rgba(15, 23, 42, 0.25) !important;
+}
+.topbar,
+.student-topbar {
+  animation: uiFadeIn 0.4s ease backwards;
+}
+
+.topbar-search-input,
+.topbar-bell-btn,
+.topbar-profile-trigger {
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, transform 0.2s var(--ui-ease) !important;
+}
+.topbar-search-input:focus {
+  box-shadow: var(--ui-ring) !important;
+}
+.topbar-bell-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Dropdown panels drop in */
+.topbar-dropdown,
+[class*="dropdown-menu"],
+[class*="profile-dropdown"]:not(.profile-dropdown-top) {
+  animation: uiDrop 0.22s var(--ui-ease) backwards;
+  transform-origin: top right;
+}
+
+/* ==========================================================================
+   6. ADMIN SIDEBAR - grouped divisions + animated items
+   ========================================================================== */
+html:not(.dark) .sidebar {
+  background: #241044 !important;
+  color: #EDE5F5;
+}
+.sidebar-logo {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(237, 229, 245, 0.12);
+}
+.sidebar .sidebar-nav {
+  gap: 0.6rem;
+}
+.sidebar .nav-section-items {
+  gap: 0.1rem;
+}
+.sidebar .nav-section-group .nav-item {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+.sidebar .nav-section-group + .nav-section-group {
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--ui-divider);
+}
+.sidebar .nav-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sidebar .nav-item {
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.25s var(--ui-ease), transform 0.25s var(--ui-ease) !important;
+  animation: uiSlideRight 0.45s var(--ui-ease) backwards;
+}
+.sidebar .nav-item:hover:not(.active) {
+  padding-left: 1rem;
+}
+.sidebar .nav-item .nav-lucide {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke-width: 2;
+  transition: transform 0.25s var(--ui-ease);
+}
+.sidebar .nav-item:hover .nav-lucide {
+  transform: scale(1.1);
+}
+.sidebar .nav-item.active {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary, #6D28D9) 12%, transparent);
+}
+.sidebar .nav-item.active::before {
+  animation: uiBarGrow 0.35s var(--ui-ease) backwards;
+}
+.sidebar .nav-section-group:nth-child(1) .nav-item { animation-delay: 0.04s; }
+.sidebar .nav-section-group:nth-child(2) .nav-item { animation-delay: 0.08s; }
+.sidebar .nav-section-group:nth-child(3) .nav-item { animation-delay: 0.12s; }
+.sidebar .nav-section-group:nth-child(4) .nav-item { animation-delay: 0.16s; }
+.sidebar .nav-section-group:nth-child(5) .nav-item { animation-delay: 0.20s; }
+
+.sidebar-footer {
+  border-top: 1px solid var(--ui-divider);
+}
+.sidebar-logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted, #475569);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.sidebar-logout-btn:hover {
+  background: var(--danger-soft, #FBE9E7);
+  color: var(--danger, #C0392B);
+  border-color: color-mix(in srgb, var(--danger, #C0392B) 25%, transparent);
+}
+.sidebar-overlay {
+  animation: uiFadeIn 0.2s ease backwards;
+}
+
+/* Student sidebar (Tailwind) - smooth item motion */
+.student-layout aside nav a,
+.student-layout aside nav button {
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.25s var(--ui-ease) !important;
+}
+
+/* ==========================================================================
+   7. BUTTONS, INPUTS, TABS
+   ========================================================================== */
+button,
+.btn,
+[role="button"],
+a[class*="btn"] {
+  transition-property: background-color, border-color, color, box-shadow, transform, opacity;
+  transition-duration: 0.2s;
+  transition-timing-function: var(--ui-ease-soft);
+}
+button:not(:disabled):active,
+.btn:not(:disabled):active,
+a[class*="btn"]:active {
+  transform: scale(0.97);
+}
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-ring);
+}
+
+/* Primary buttons get a soft sheen sweep on hover */
+:is(.btn-primary, [class*="primary-btn"], [class*="btn-primary"], .modal-submit-btn) {
+  position: relative;
+  overflow: hidden;
+}
+:is(.btn-primary, [class*="primary-btn"], [class*="btn-primary"], .modal-submit-btn)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ui-ease);
+  pointer-events: none;
+}
+:is(.btn-primary, [class*="primary-btn"], [class*="btn-primary"], .modal-submit-btn):hover::after {
+  transform: translateX(120%);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+select,
+textarea {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary, #6D28D9) !important;
+  box-shadow: var(--ui-ring) !important;
+}
+html:not(.dark) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):hover:not(:focus):not(:disabled),
+html:not(.dark) select:hover:not(:focus):not(:disabled),
+html:not(.dark) textarea:hover:not(:focus):not(:disabled) {
+  border-color: #B8C4D6;
+}
+
+/* Tabs: animated underline/background */
+[class*="tab-btn"],
+[class*="-tab "],
+[class*="tab-item"],
+[role="tab"] {
+  transition: color 0.2s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+/* ==========================================================================
+   8. TABLES
+   ========================================================================== */
+html:not(.dark) thead th {
+  background: #F7F9FC;
+  color: #475569;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+tbody tr {
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+html:not(.dark) tbody tr:hover {
+  background-color: color-mix(in srgb, var(--primary, #6D28D9) 4%, #FFFFFF);
+}
+html:not(.dark) tbody tr:hover > td:first-child {
+  box-shadow: inset 3px 0 0 var(--primary, #6D28D9);
+}
+
+/* ==========================================================================
+   9. MODALS, TOASTS, BADGES
+   ========================================================================== */
+.modal-overlay,
+.marks-modal-overlay,
+.educo-modal-overlay,
+[class*="modal-overlay"] {
+  animation: uiFadeIn 0.22s ease backwards;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.modal-overlay > *,
+.marks-modal-overlay > *,
+.educo-modal-overlay > *,
+.modal-content,
+.marks-modal,
+.permission-modal {
+  animation: uiPop 0.32s var(--ui-ease) backwards;
+}
+
+/* Tailwind-built modals in the student portal (fixed inset-0 overlays) */
+.fixed.inset-0[class*="bg-black"],
+.fixed.inset-0[class*="bg-slate-900"],
+.fixed.inset-0[class*="bg-gray-900"] {
+  animation: uiFadeIn 0.22s ease backwards;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.fixed.inset-0[class*="bg-black"] > *,
+.fixed.inset-0[class*="bg-slate-900"] > *,
+.fixed.inset-0[class*="bg-gray-900"] > * {
+  animation: uiPop 0.32s var(--ui-ease) backwards;
+}
+
+/* Skeleton shimmer helper */
+.ui-skeleton {
+  border-radius: var(--ui-radius-sm);
+  background: linear-gradient(90deg, #EEF2F7 0px, #F8FAFC 120px, #EEF2F7 240px);
+  background-size: 800px 100%;
+  animation: uiShimmer 1.3s linear infinite;
+}
+
+/* Empty states fade in softly */
+[class*="empty-state"],
+[class*="empty-pane"],
+[class*="no-data"] {
+  animation: uiFadeUp 0.6s var(--ui-ease) 0.2s backwards;
+}
+
+/* ==========================================================================
+   10. PUBLIC WEBSITE - scroll reveal + navbar
+   ========================================================================== */
+.ui-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s var(--ui-ease), transform 0.8s var(--ui-ease);
+  will-change: opacity, transform;
+}
+.ui-reveal.ui-revealed {
+  opacity: 1;
+  transform: none;
+}
+.ui-reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s var(--ui-ease), transform 0.7s var(--ui-ease);
+}
+.ui-reveal-stagger.ui-revealed > * {
+  opacity: 1;
+  transform: none;
+}
+.ui-reveal-stagger.ui-revealed > *:nth-child(1) { transition-delay: 0.05s; }
+.ui-reveal-stagger.ui-revealed > *:nth-child(2) { transition-delay: 0.12s; }
+.ui-reveal-stagger.ui-revealed > *:nth-child(3) { transition-delay: 0.19s; }
+.ui-reveal-stagger.ui-revealed > *:nth-child(4) { transition-delay: 0.26s; }
+.ui-reveal-stagger.ui-revealed > *:nth-child(5) { transition-delay: 0.33s; }
+.ui-reveal-stagger.ui-revealed > *:nth-child(6) { transition-delay: 0.40s; }
+.ui-reveal-stagger.ui-revealed > *:nth-child(n+7) { transition-delay: 0.46s; }
+
+.public-nav-scrolled {
+  box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.35) !important;
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+}
+
+/* Scroll progress bar at the very top of public pages */
+.ui-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--primary, #6D28D9), #8B5CF6);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   11. ACCESSIBILITY - respect reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ui-reveal,
+  .ui-reveal-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Never animate on print */
+@media print {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .ui-reveal, .ui-reveal-stagger > * { opacity: 1 !important; transform: none !important; }
+}
+
+/* Public route change: quick fade of the whole page */
+.ui-page-fade {
+  animation: uiFadeIn 0.45s var(--ui-ease-soft) backwards;
+}
+
+/* ==========================================================================
+   12. STRONGER VISUAL IDENTITY (v2)
+   Clearly visible changes: page header banners, filled active sidebar
+   item, section headings with accent bars, accent-topped stat cards.
+   High specificity + !important so it wins over the theme manager's
+   injected styles (which still supply the colours).
+   ========================================================================== */
+
+/* Soft tinted workspace background behind the content */
+html:not(.dark) body .sidebar + * {
+  background:
+    radial-gradient(900px 340px at 100% -60px, color-mix(in srgb, var(--primary, #6D28D9) 7%, transparent), transparent 70%),
+    radial-gradient(700px 300px at -10% 0%, rgba(139, 92, 246, 0.06), transparent 70%),
+    var(--bg-page, #F7F4FC);
+}
+html:not(.dark) body .sidebar + * > .topbar ~ * {
+  background: transparent !important;
+}
+
+/* ---- Page header = banner card ---- */
+html body .sidebar + * :is(
+  .admin-header-row, .attendance-page-header, .class-page-header, .classes-view-header,
+  .data-analytics-header, .employee-page-header, .exam-header, .ep-header,
+  .expenses-header, .extra-income-header, .income-header, .leave-header,
+  .marks-header, .notice-header-container, .payment-page-header, .salary-header,
+  .social-analytics-header, .activities-page-header, .students-page-header,
+  .subjects-page-header, .students-header, .page-header, .subjects-header,
+  .employee-header
+) {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-surface, #FFFFFF) !important;
+  border: 1px solid var(--border-color, #EDE5F5) !important;
+  border-radius: 16px !important;
+  padding: 1.35rem 1.5rem 1.25rem 1.75rem !important;
+  margin-bottom: 1.5rem !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px -18px rgba(15, 23, 42, 0.22) !important;
+  isolation: isolate;
+}
+/* left accent strip */
+html body .sidebar + * :is(
+  .admin-header-row, .attendance-page-header, .class-page-header, .classes-view-header,
+  .data-analytics-header, .employee-page-header, .exam-header, .ep-header,
+  .expenses-header, .extra-income-header, .income-header, .leave-header,
+  .marks-header, .notice-header-container, .payment-page-header, .salary-header,
+  .social-analytics-header, .activities-page-header, .students-page-header,
+  .subjects-page-header, .students-header, .page-header, .subjects-header,
+  .employee-header
+)::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 auto 0 0 !important;
+  width: 5px !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, var(--primary, #6D28D9), #8B5CF6) !important;
+  z-index: 0;
+  transform-origin: top;
+  animation: uiBarGrow 0.6s var(--ui-ease) 0.1s backwards;
+}
+/* soft decorative glow on the right */
+html body .sidebar + * :is(
+  .admin-header-row, .attendance-page-header, .class-page-header, .classes-view-header,
+  .data-analytics-header, .employee-page-header, .exam-header, .ep-header,
+  .expenses-header, .extra-income-header, .income-header, .leave-header,
+  .marks-header, .notice-header-container, .payment-page-header, .salary-header,
+  .social-analytics-header, .activities-page-header, .students-page-header,
+  .subjects-page-header, .students-header, .page-header, .subjects-header,
+  .employee-header
+)::after {
+  content: "" !important;
+  position: absolute !important;
+  top: -80px !important;
+  right: -60px !important;
+  left: auto !important;
+  bottom: auto !important;
+  width: 260px !important;
+  height: 220px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, color-mix(in srgb, var(--primary, #6D28D9) 10%, transparent), transparent 70%) !important;
+  z-index: -1;
+  pointer-events: none;
+  animation: none;
+  transform: none;
+}
+
+/* ---- Section headings get an accent bar ---- */
+html body :is(.metrics-section-title, .section-card-title, .records-title, .filter-card-title) {
+  display: flex !important;
+  align-items: center;
+  gap: 0.6rem;
+}
+html body :is(.metrics-section-title, .section-card-title, .records-title, .filter-card-title)::before {
+  content: "";
+  width: 4px;
+  height: 1.05em;
+  border-radius: 4px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--primary, #6D28D9), #8B5CF6);
+  transform-origin: bottom;
+  animation: uiBarGrow 0.6s var(--ui-ease) 0.25s backwards;
+}
+
+/* ---- Stat / metric cards: accent top edge + stronger hover ---- */
+html:not(.dark) body :is(.metric-card, .stat-card, .summary-metric-card, .kpi-card, .income-card, [class*="-stat-card"]:not([class*="-cards"]), [class*="-summary-card"]:not([class*="-cards"]):not([class*="profile"]):not([class*="calculation"]):not([class*="live"])) {
+  background-image: linear-gradient(90deg, var(--primary, #6D28D9), #8B5CF6) !important;
+  background-size: 100% 3px !important;
+  background-repeat: no-repeat !important;
+  background-position: top left !important;
+  border-radius: 14px !important;
+}
+html body :is(.metric-card, .stat-card, .summary-metric-card, .kpi-card, .income-card, [class*="-stat-card"]:not([class*="-cards"]), [class*="-summary-card"]:not([class*="-cards"]):not([class*="profile"]):not([class*="calculation"]):not([class*="live"])):hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 16px 32px -16px color-mix(in srgb, var(--primary, #6D28D9) 45%, transparent) !important;
+}
+html body :is([class*="-stat-card"]:not([class*="-cards"]), [class*="-summary-card"]:not([class*="-cards"]):not([class*="profile"]):not([class*="calculation"]):not([class*="live"])) {
+  transition: transform 0.35s var(--ui-ease), box-shadow 0.35s var(--ui-ease), border-color 0.25s ease;
+}
+
+/* ---- Sidebar: filled gradient active item (very visible) ---- */
+html:not(.dark) body .sidebar .nav-item.active,
+html:not(.dark) body .sidebar [class*="nav-item"].active {
+  background: linear-gradient(135deg, var(--primary, #6D28D9), var(--primary-hover, #5B21B6)) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--primary, #6D28D9) 75%, transparent) !important;
+}
+html:not(.dark) body .sidebar .nav-item.active *,
+html:not(.dark) body .sidebar .nav-item.active svg,
+html:not(.dark) body .sidebar .nav-item.active .nav-icon,
+html:not(.dark) body .sidebar .nav-item.active .nav-label {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+html body .sidebar .nav-item.active::before {
+  display: none !important;
+}
+html:not(.dark) body .sidebar .nav-item:not(.active):hover {
+  background: color-mix(in srgb, var(--primary, #6D28D9) 7%, #FFFFFF) !important;
+  color: var(--primary, #6D28D9) !important;
+}
+html:not(.dark) body .sidebar .nav-item:not(.active):hover svg {
+  stroke: var(--primary, #6D28D9) !important;
+}
+/* section labels with a trailing rule = clear divisions */
+html body .sidebar .nav-section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ui-divider);
+}
+html body .sidebar .nav-section-title {
+  color: color-mix(in srgb, var(--primary, #6D28D9) 70%, #64748B) !important;
+  letter-spacing: 0.09em !important;
+}
+.sidebar .nav-item {
+  border-radius: 10px !important;
+}
+.sidebar .nav-section-group + .nav-section-group {
+  border-top: 0 !important;
+}
+
+/* ---- Student portal: same treatment for its sidebar + headings ---- */
+html:not(.dark) body .student-layout .student-nav-item.active {
+  background: linear-gradient(135deg, var(--primary, #6D28D9), var(--primary-hover, #5B21B6)) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--primary, #6D28D9) 75%, transparent);
+}
+html:not(.dark) body .student-layout .student-nav-item.active *,
+html:not(.dark) body .student-layout .student-nav-item.active svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+html:not(.dark) body .student-layout .student-nav-item.active::before {
+  display: none !important;
+}
+html:not(.dark) body .student-layout main {
+  background:
+    radial-gradient(900px 340px at 100% -60px, color-mix(in srgb, var(--primary, #6D28D9) 7%, transparent), transparent 70%),
+    var(--bg-page, #F7F4FC);
+}

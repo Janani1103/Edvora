@@ -1,0 +1,39 @@
+import React, { useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
+import TeacherSidebar from './TeacherSidebar';
+import TeacherTopbar from './TeacherTopbar';
+import { TEACHER_NAV } from './navConfig';
+import '../styles/edvoraTheme.css';
+
+export default function TeacherLayout() {
+  const [collapsed, setCollapsed] = useState(false);
+  const location = useLocation();
+
+  let currentTitle = 'Dashboard / My Overview';
+  for (const group of TEACHER_NAV) {
+    const found = group.tabs.find((t) => location.pathname === t.path);
+    if (found) {
+      currentTitle = `${group.title} / ${found.title}`;
+      break;
+    }
+  }
+
+  return (
+    <div className="edvora-portal-theme min-h-screen bg-[#F7F4FC] flex font-sans antialiased text-[#475569]">
+      <TeacherSidebar collapsed={collapsed} />
+      <div
+        className={`flex-1 flex flex-col transition-all duration-200 min-h-screen ${
+          collapsed ? 'pl-20' : 'pl-[260px]'
+        }`}
+      >
+        <TeacherTopbar
+          onToggleSidebar={() => setCollapsed(!collapsed)}
+          breadcrumb={currentTitle}
+        />
+        <main className="flex-1 p-6 max-w-7xl w-full mx-auto">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,2192 @@
+import mongoose from 'mongoose';
+import jwt from 'jsonwebtoken';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import Student from '../models/Student.js';
+import Subject from '../models/Subject.js';
+import Payment from '../models/Payment.js';
+import Admin from '../models/Admin.js';
+import Employee from '../models/Employee.js';
+import { syncTeacherCommissions } from '../services/commissionService.js';
+import { recordStudentIdCardIncome } from '../services/idCardIncomeSync.js';
+import { getTeacherScope, getTeacherSubjectIds, getTeacherSubjectNames } from '../utils/teacherPermission.js';
+
+const generateStudentToken = (id) => jwt.sign(
+  { id, userType: 'student' },
+  process.env.JWT_SECRET || 'your-secret-key',
+  { expiresIn: '7d' }
+);
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+export const generateEdvoraStudentId = async () => {
+  const existingStudents = await Student.find({
+    studentId: { $regex: /^EDV-STU-\d{5}$/ }
+  }).sort({ studentId: -1 }).limit(1);
+
+  let nextNumber = 1;
+  if (existingStudents.length > 0 && existingStudents[0].studentId) {
+    const match = existingStudents[0].studentId.match(/EDV-STU-(\d{5})/);
+    if (match) {
+      nextNumber = parseInt(match[1], 10) + 1;
+    }
+  } else {
+    const totalCount = await Student.countDocuments();
+    nextNumber = totalCount + 1;
+  }
+
+  return `EDV-STU-${String(nextNumber).padStart(5, '0')}`;
+};
+
+const getStudentProfileData = (student) => ({
+  id: student._id,
+  _id: student._id,
+  name: student.name,
+  email: student.email || '',
+  phone: student.mobile || '',
+  studentId: student.studentId,
+  username: student.username || '',
+  profileImage: student.profileImage || '',
+  grade: student.grade || '',
+  classType: student.classType || '',
+  subject: student.subject || '',
+  subjects: student.subjects || [],
+  enrolledSubjects: student.enrolledSubjects || [],
+  cardType: student.cardType || 'Full Card',
+  totalPrice: student.totalPrice || student.totalFee || 0,
+  idCardOption: student.idCardOption || 'no_card',
+  idCardNumber: student.idCardNumber || '',
+  idCardStatus: student.idCardStatus || 'None',
+  idCardRequested: Boolean(student.idCardRequested || student.idCardStatus === 'Requested'),
+  idCardRequestDate: student.idCardRequestDate || null,
+  idCardFulfillment: student.idCardFulfillment || 'none',
+  idCardFee: student.idCardFee || 500,
+  idCardDeliveryFee: student.idCardDeliveryFee || 150,
+  idCardTotalPaid: student.idCardTotalPaid || 0,
+  idCardPaymentStatus: student.idCardPaymentStatus || 'Not applicable',
+  idCardReceiptNumber: student.idCardReceiptNumber || '',
+  idCardDeliveryDetails: student.idCardDeliveryDetails || {},
+  role: 'student',
+  type: 'student'
+});
+
+export const getStudentProfile = async (req, res) => {
+  try {
+    const student = await Student.findById(req.student._id)
+      .populate('subjects', 'name category price description duration image')
+      .populate('subjectPrices.subjectId', 'name price');
+
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: 'Student not found'
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: {
+        user: getStudentProfileData(student)
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
+export const updateStudentProfile = async (req, res) => {
+  try {
+    const student = await Student.findById(req.student._id).select('+password');
+
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: 'Student not found'
+      });
+    }
+
+    const { name, email, phone, currentPassword, newPassword } = req.body;
+    const cleanName = name?.trim();
+    const cleanEmail = email?.trim().toLowerCase();
+    const cleanPhone = phone?.trim() || '';
+
+    if (!cleanName) {
+      return res.status(400).json({
+        success: false,
+        message: 'Name is required'
+      });
+    }
+
+    if (!cleanEmail || !/^\S+@\S+\.\S+$/.test(cleanEmail)) {
+      return res.status(400).json({
+        success: false,
+        message: 'A valid email address is required'
+      });
+    }
+
+    student.name = cleanName;
+    student.email = cleanEmail;
+    student.mobile = cleanPhone;
+
+    if (newPassword) {
+      if (!currentPassword) {
+        return res.status(400).json({
+          success: false,
+          message: 'Current password is required to set a new password'
+        });
+      }
+
+      if (newPassword.length < 6) {
+        return res.status(400).json({
+          success: false,
+          message: 'New password must be at least 6 characters'
+        });
+      }
+
+      const isMatch = await student.comparePassword(currentPassword);
+      if (!isMatch) {
+        return res.status(400).json({
+          success: false,
+          message: 'Current password is incorrect'
+        });
+      }
+
+      student.password = newPassword.trim();
+      student.isRegistered = true;
+    }
+
+    await student.save();
+
+    res.status(200).json({
+      success: true,
+      message: 'Profile updated successfully',
+      data: {
+        user: getStudentProfileData(student)
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
+export const uploadStudentProfileImage = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: 'No image file provided'
+      });
+    }
+
+    const student = await Student.findById(req.student._id);
+
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: 'Student not found'
+      });
+    }
+
+    if (student.profileImage && student.profileImage.startsWith('/uploads/')) {
+      const oldPath = path.join(__dirname, '..', student.profileImage);
+      if (fs.existsSync(oldPath)) {
+        fs.unlinkSync(oldPath);
+      }
+    }
+
+    student.profileImage = `/uploads/${req.file.filename}`;
+    await student.save();
+
+    res.status(200).json({
+      success: true,
+      message: 'Profile picture updated successfully',
+      data: {
+        profileImage: student.profileImage,
+        user: getStudentProfileData(student)
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
+// @desc    Get all students
+// @route   GET /api/students
+// @access  Private
+export const getStudents = async (req, res) => {
+  try {
+    const teacherScope = await getTeacherScope(req);
+    let query = {};
+
+    // Strict Teacher Scoping: A teacher CANNOT view or access students of other teachers.
+    // They can ONLY see students enrolled in their own subjects!
+    if (teacherScope.isTeacher) {
+      const teacherSubIds = await getTeacherSubjectIds(teacherScope.teacherId);
+      const teacherSubNames = await getTeacherSubjectNames(teacherScope.teacherId);
+      const nameRegexes = teacherSubNames.map(n => new RegExp(`^${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i'));
+
+      query = {
+        $or: [
+          { subjects: { $in: teacherSubIds } },
+          { 'enrolledSubjects.subjectId': { $in: teacherSubIds } },
+          ...(nameRegexes.length > 0
+            ? [
+                { 'enrolledSubjects.subjectName': { $in: nameRegexes } },
+                { subject: { $in: nameRegexes } }
+              ]
+            : [])
+        ]
+      };
+    }
+
+    const students = await Student.find(query)
+      .populate('subjects', 'name price')
+      .populate('subjectPrices.subjectId', 'name price')
+      .sort({ createdAt: -1 });
+    
+    res.status(200).json({
+      success: true,
+      count: students.length,
+      data: students
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
+// @desc    Get single student
+// @route   GET /api/students/:id
+// @access  Private
+export const getStudent = async (req, res) => {
+  try {
+    const student = await Student.findById(req.params.id)
+      .populate('subjects', 'name price')
+      .populate('subjectPrices.subjectId', 'name price');
+    
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: 'Student not found'
+      });
+    }
+
+    const teacherScope = await getTeacherScope(req);
+    if (teacherScope.isTeacher) {
+      const teacherSubIds = await getTeacherSubjectIds(teacherScope.teacherId);
+      const teacherSubNames = await getTeacherSubjectNames(teacherScope.teacherId);
+      const enrolledSubIds = (student.subjects || []).map(s => (s._id || s).toString());
+      const enrolledSubNames = (student.enrolledSubjects || []).map(es => (es.subjectName || '').toLowerCase().trim());
+      if (student.subject) enrolledSubNames.push(student.subject.toLowerCase().trim());
+
+      const isEnrolledInTeacherSubject = teacherSubIds.some(id => enrolledSubIds.includes(id.toString())) ||
+        teacherSubNames.some(name => enrolledSubNames.some(esn => esn.includes(name.toLowerCase())));
+
+      if (!isEnrolledInTeacherSubject) {
+        return res.status(403).json({
+          success: false,
+          message: 'Permission denied: You can only view profiles of students enrolled in your classes.'
+        });
+      }
+    }
+    
+    res.status(200).json({
+      success: true,
+      data: student
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
+// @desc    Create student
+// @route   POST /api/students
+// @access  Private
+export const createStudent = async (req, res) => {
+  try {
+    const {
+      name,
+      studentId,
+      email,
+      birthday,
+      gender,
+      mobile,
+      grade,
+      guardianName,
+      guardianRelationship,
+      guardianTelephone,
+      guardianEmail,
+      guardianAddress,
+      guardianFirstName,
+      guardianLastName,
+      subject,
+      teacherName,
+      classType,
+      classDay,
+      classTime,
+      classLocation,
+      username,
+      password,
+      registrationDate,
+      registrationStatus,
+      cardType,
+      paymentStatus,
+      admissionFee,
+      monthlyClassFee,
+      totalFee,
+      subjects,
+      subjectPrices,
+      totalPrice,
+      hasSpecialNeeds,
+      specialNeed,
+      specialNeedsDetails,
+      paymentType,
+      idCardOption,
+      idCardNumber,
+      idCardStatus,
+      idCardFulfillment,
+      idCardFee,
+      idCardDeliveryFee,
+      idCardTotalPaid,
+      idCardPaymentStatus,
+      idCardPaymentMethod,
+      idCardReceiptNumber,
+      idCardDeliveryDetails
+    } = req.body;
+
+    // Validate required fields (Full name, birthday, gender)
+    if (!name || !birthday || !gender) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please provide all required fields (Student Full Name, Birthday, Gender)'
+      });
+    }
+
+    // Auto-generate student ID if not provided or if "Auto-generated" placeholder is passed
+    let finalStudentId = studentId;
+    if (!finalStudentId || finalStudentId.trim() === '' || finalStudentId === 'Auto-generated') {
+      finalStudentId = await generateEdvoraStudentId();
+    }
+
+    // Check if student ID already exists
+    const studentExists = await Student.findOne({
+      studentId: finalStudentId
+    });
+
+    if (studentExists) {
+      return res.status(400).json({
+        success: false,
+        message: 'Student already exists with this Student ID'
+      });
+    }
+
+    // Validate registration date if provided
+    let finalRegistrationDate = new Date();
+    if (registrationDate) {
+      if (typeof registrationDate === 'string' && registrationDate.trim()) {
+        const dateValue = new Date(registrationDate);
+        if (!isNaN(dateValue.getTime())) {
+          finalRegistrationDate = dateValue;
+        }
+      } else if (registrationDate instanceof Date) {
+        finalRegistrationDate = registrationDate;
+      }
+    }
+
+    // Parse guardian names
+    let finalGuardianFirstName = guardianFirstName;
+    let finalGuardianLastName = guardianLastName;
+    if (guardianName && !guardianFirstName) {
+      const parts = guardianName.trim().split(/\s+/);
+      finalGuardianFirstName = parts.shift() || '';
+      finalGuardianLastName = parts.join(' ') || '';
+    }
+
+    const finalMobile = (guardianTelephone || mobile || '').trim();
+    const finalEmail = (email || username || guardianEmail || `${finalStudentId.toLowerCase()}@lms.local`).trim().toLowerCase();
+
+    // Map subject to subjects array for backwards compatibility
+    let finalSubjects = Array.isArray(subjects) ? [...subjects] : [];
+    if (subject) {
+      const foundSub = await Subject.findOne({
+        $or: [
+          ...(mongoose.Types.ObjectId.isValid(subject) ? [{ _id: subject }] : []),
+          { name: { $regex: `^${subject.trim()}$`, $options: 'i' } }
+        ]
+      });
+      if (foundSub && !finalSubjects.some(s => s.toString() === foundSub._id.toString())) {
+        finalSubjects.push(foundSub._id);
+      }
+    }
+
+    // Process subjectPrices: calculate totalPrice if provided
+    let finalSubjectPrices = [];
+    let finalTotalPrice = 0;
+
+    if (subjectPrices && Array.isArray(subjectPrices) && subjectPrices.length > 0) {
+      finalSubjectPrices = subjectPrices.map(sp => ({
+        subjectId: sp.subjectId,
+        price: parseFloat(sp.price) || 0
+      }));
+      finalTotalPrice = finalSubjectPrices.reduce((sum, sp) => sum + sp.price, 0);
+    } else if (totalPrice !== undefined) {
+      finalTotalPrice = Number(totalPrice) || 0;
+    }
+
+    const finalCardType = ['Full Card', 'Half Card', 'Free Card'].includes(cardType) ? cardType : 'Full Card';
+    const admFee = parseFloat(admissionFee) || 0;
+    let monFee = parseFloat(monthlyClassFee) || 0;
+    if (finalCardType === 'Free Card') {
+      monFee = 0;
+    }
+    const totFee = totalFee !== undefined ? (parseFloat(totalFee) || 0) : (admFee + monFee);
+
+    let student;
+    try {
+      student = await Student.create({
+        name: name.trim(),
+        studentId: finalStudentId,
+        email: finalEmail,
+        birthday,
+        gender,
+        grade: grade ? grade.trim() : undefined,
+        mobile: finalMobile,
+        // 2. Parent / Guardian Details
+        guardianName: guardianName ? guardianName.trim() : (finalGuardianFirstName ? `${finalGuardianFirstName} ${finalGuardianLastName}`.trim() : undefined),
+        guardianRelationship: guardianRelationship ? guardianRelationship.trim() : undefined,
+        guardianTelephone: guardianTelephone ? guardianTelephone.trim() : finalMobile,
+        guardianEmail: guardianEmail ? guardianEmail.trim().toLowerCase() : undefined,
+        guardianAddress: guardianAddress ? guardianAddress.trim() : undefined,
+        guardianFirstName: finalGuardianFirstName,
+        guardianLastName: finalGuardianLastName,
+        // 3. Class Details
+        subject: subject ? subject.trim() : undefined,
+        teacherName: teacherName ? teacherName.trim() : undefined,
+        classType: classType || 'Physical',
+        classDay: classDay ? classDay.trim() : undefined,
+        classTime: classTime ? classTime.trim() : undefined,
+        classLocation: classLocation ? classLocation.trim() : undefined,
+        // 4. Login Details (for LMS)
+        username: username ? username.trim().toLowerCase() : undefined,
+        password: password && password.trim() ? password.trim() : undefined,
+        isRegistered: Boolean(password && password.trim()),
+        // 5. Registration Details
+        registrationDate: finalRegistrationDate,
+        registrationStatus: registrationStatus || 'Active',
+        cardType: finalCardType,
+        paymentStatus: paymentStatus || 'Pending',
+        admissionFee: admFee,
+        monthlyClassFee: monFee,
+        totalFee: totFee,
+        // Compatibility fields
+        subjects: finalSubjects,
+        subjectPrices: finalSubjectPrices,
+        hasSpecialNeeds: hasSpecialNeeds || false,
+        specialNeed: hasSpecialNeeds ? specialNeed : undefined,
+        specialNeedsDetails: hasSpecialNeeds ? specialNeedsDetails : undefined,
+        paymentType: paymentType || undefined,
+        totalPrice: totFee || finalTotalPrice,
+        // 6. Student ID Card Details
+        idCardOption: idCardOption || 'has_card',
+        idCardNumber: idCardNumber ? idCardNumber.trim() : undefined,
+        idCardStatus: idCardStatus || (idCardOption === 'no_card' ? (idCardFulfillment === 'cod' ? 'Pending delivery' : 'Ready for pickup') : 'Existing'),
+        idCardFulfillment: idCardFulfillment || 'none',
+        idCardFee: idCardFee !== undefined ? Number(idCardFee) : 500,
+        idCardDeliveryFee: idCardDeliveryFee !== undefined ? Number(idCardDeliveryFee) : 150,
+        idCardTotalPaid: idCardTotalPaid !== undefined ? Number(idCardTotalPaid) : 0,
+        idCardPaymentStatus: idCardPaymentStatus || (idCardOption === 'no_card' ? (idCardFulfillment === 'cod' ? 'Unpaid (COD)' : 'Paid') : 'Not applicable'),
+        idCardPaymentMethod: idCardPaymentMethod ? idCardPaymentMethod.trim() : undefined,
+        idCardReceiptNumber: idCardReceiptNumber ? idCardReceiptNumber.trim() : undefined,
+        idCardDeliveryDetails: idCardDeliveryDetails || undefined,
+        enrolledSubjects: (subject || finalSubjects.length > 0) ? [{
+          subjectId: finalSubjects[0] || null,
+          subjectName: subject ? subject.trim() : '',
+          teacherName: teacherName ? teacherName.trim() : '',
+          classType: classType || 'Physical',
+          classDay: classDay ? classDay.trim() : 'Saturday',
+          classTime: classTime ? classTime.trim() : '',
+          classLocation: classLocation ? classLocation.trim() : '',
+          admissionFee: admFee,
+          monthlyClassFee: monFee,
+          totalFee: totFee,
+          cardType: finalCardType,
+          registrationDate: finalRegistrationDate,
+          registrationStatus: registrationStatus || 'Active',
+          paymentStatus: paymentStatus || 'Pending',
+          enrolledAt: finalRegistrationDate
+        }] : []
+      });
+    } catch (createError) {
+      if (createError.code === 11000 && createError.keyPattern && createError.keyPattern.email) {
+        return res.status(400).json({
+          success: false,
+          message: 'The database still has a unique constraint on email. Please run scripts/removeEmailUniqueIndex.js'
+        });
+      }
+      throw createError;
+    }
+
+    // Auto-create Payment record for registration admission & monthly fees
+    if (totFee > 0 || admFee > 0 || monFee > 0) {
+      let pType = 'Monthly Fee';
+      if (admFee > 0 && monFee > 0) pType = 'Admission & Monthly Fee';
+      else if (admFee > 0) pType = 'Admission Fee';
+
+      const regDate = finalRegistrationDate || new Date();
+      const monthStr = regDate.toLocaleString('en-US', { month: 'long' });
+
+      try {
+        await Payment.create({
+          studentId: student._id,
+          studentIdNumber: finalStudentId,
+          subjects: finalSubjects,
+          totalAmount: totFee,
+          admissionFee: admFee,
+          monthlyFee: monFee,
+          paymentType: pType,
+          paymentStatus: paymentStatus || 'Paid',
+          month: monthStr,
+          paymentMethod: 'Cash',
+          paymentDate: regDate,
+          createdBy: req.user?._id || null,
+          notes: `Registration Fee (${pType}) recorded on student admission`
+        });
+      } catch (payErr) {
+        console.error('Error auto-creating registration payment record:', payErr);
+      }
+
+      // Sync 60% teacher commission from student monthly fee payment
+      try {
+        await syncTeacherCommissions();
+      } catch (syncErr) {
+        console.error('Error syncing teacher commissions after student registration:', syncErr);
+      }
+    }
+
+    // Auto-create Payment record for ID card fee if paid (e.g. pickup paid or upfront paid)
+    if (idCardOption === 'no_card' && idCardPaymentStatus === 'Paid') {
+      try {
+        const currentMonth = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][new Date().getMonth()];
+        await Payment.create({
+          studentId: student._id,
+          studentIdNumber: finalStudentId,
+          subjects: finalSubjects,
+          totalAmount: idPayAmount,
+          month: currentMonth,
+          admissionFee: 0,
+          monthlyFee: 0,
+          paymentType: 'ID card fee',
+          purpose: 'ID card fee',
+          paymentStatus: 'Paid',
+          paymentMethod: idCardPaymentMethod || 'Cash',
+          receiptNumber: idCardReceiptNumber || `REC-${Date.now().toString().slice(-6)}`,
+          paymentDate: finalRegistrationDate || new Date(),
+          createdBy: req.user?._id || null,
+          notes: `ID card fee for student ${student.name} (${student.idCardNumber || finalStudentId})`
+        });
+
+        // Record as institutional income (ExtraIncome)
+        await recordStudentIdCardIncome({
+          student,
+          amount: idPayAmount,
+          paymentMethod: idCardPaymentMethod || 'Cash',
+          receiptNumber: idCardReceiptNumber,
+          date: finalRegistrationDate || new Date()
+        });
+      } catch (idPayErr) {
+        console.error('Error creating ID card payment record:', idPayErr);
+      }
+    }
+
+    // Populate subjects before sending response
+    await student.populate('subjects', 'name price');
+
+    res.status(201).json({
+      success: true,
+      message: 'Student created successfully',
+      data: student
+    });
+  } catch (error) {
+    console.error('Error creating student:', error);
+    if (error.code === 11000) {
+      const field = Object.keys(error.keyPattern || {})[0];
+      let message = 'Duplicate entry';
+      if (field === 'studentId') {
+        message = 'This Student ID already exists. Please use a different Student ID.';
+      } else {
+        message = `${field} already exists`;
+      }
+      return res.status(400).json({
+        success: false,
+        message: message
+      });
+    }
+    res.status(500).json({
+      success: false,
+      message: error.message || 'Failed to create student'
+    });
+  }
+};
+
+// @desc    Update student
+// @route   PUT /api/students/:id
+// @access  Private
+export const updateStudent = async (req, res) => {
+  try {
+    const {
+      name,
+      studentId,
+      email,
+      birthday,
+      gender,
+      mobile,
+      grade,
+      guardianName,
+      guardianRelationship,
+      guardianTelephone,
+      guardianEmail,
+      guardianAddress,
+      guardianFirstName,
+      guardianLastName,
+      subject,
+      teacherName,
+      classType,
+      classDay,
+      classTime,
+      classLocation,
+      username,
+      password,
+      registrationDate,
+      registrationStatus,
+      cardType,
+      paymentStatus,
+      admissionFee,
+      monthlyClassFee,
+      totalFee,
+      subjects,
+      subjectPrices,
+      totalPrice,
+      hasSpecialNeeds,
+      specialNeed,
+      specialNeedsDetails,
+      paymentType,
+      idCardOption,
+      idCardNumber,
+      idCardStatus,
+      idCardFulfillment,
+      idCardFee,
+      idCardDeliveryFee,
+      idCardTotalPaid,
+      idCardPaymentStatus,
+      idCardPaymentMethod,
+      idCardReceiptNumber,
+      idCardDeliveryDetails
+    } = req.body;
+
+    let student = await Student.findById(req.params.id);
+
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: 'Student not found'
+      });
+    }
+
+    if (studentId && studentId !== student.studentId) {
+      const studentIdExists = await Student.findOne({ studentId, _id: { $ne: student._id } });
+      if (studentIdExists) {
+        return res.status(400).json({
+          success: false,
+          message: 'Student ID already exists'
+        });
+      }
+    }
+
+    // Update 1. Student Details
+    if (name) student.name = name.trim();
+    if (studentId) student.studentId = studentId.trim();
+    if (birthday) student.birthday = birthday;
+    if (gender) student.gender = gender;
+    if (grade !== undefined) student.grade = grade;
+
+    // Update 2. Parent / Guardian Details
+    if (guardianName !== undefined) {
+      student.guardianName = guardianName;
+      const parts = (guardianName || '').trim().split(/\s+/);
+      student.guardianFirstName = parts.shift() || '';
+      student.guardianLastName = parts.join(' ') || '';
+    } else {
+      if (guardianFirstName !== undefined) student.guardianFirstName = guardianFirstName;
+      if (guardianLastName !== undefined) student.guardianLastName = guardianLastName;
+    }
+    if (guardianRelationship !== undefined) student.guardianRelationship = guardianRelationship;
+    if (guardianTelephone !== undefined) {
+      student.guardianTelephone = guardianTelephone;
+      student.mobile = guardianTelephone;
+    } else if (mobile) {
+      student.mobile = mobile;
+    }
+    if (guardianEmail !== undefined) student.guardianEmail = guardianEmail;
+    if (guardianAddress !== undefined) student.guardianAddress = guardianAddress;
+
+    // Update 3. Class Details
+    if (subject !== undefined) student.subject = subject;
+    if (teacherName !== undefined) student.teacherName = teacherName;
+    if (classType !== undefined) student.classType = classType;
+    if (classDay !== undefined) student.classDay = classDay;
+    if (classTime !== undefined) student.classTime = classTime;
+    if (classLocation !== undefined) student.classLocation = classLocation;
+
+    // Update 4. Login Details
+    if (username !== undefined) student.username = username;
+    if (email !== undefined) student.email = email;
+    if (password && password.trim() !== '') {
+      student.password = password.trim();
+      student.isRegistered = true;
+    }
+
+    // Update 5. Registration Details
+    if (registrationStatus !== undefined) student.registrationStatus = registrationStatus;
+    if (cardType !== undefined && ['Full Card', 'Half Card', 'Free Card'].includes(cardType)) {
+      student.cardType = cardType;
+      if (student.enrolledSubjects && student.enrolledSubjects.length > 0) {
+        student.enrolledSubjects[0].cardType = cardType;
+      }
+    }
+    if (paymentStatus !== undefined) student.paymentStatus = paymentStatus;
+    if (admissionFee !== undefined) student.admissionFee = parseFloat(admissionFee) || 0;
+    if (monthlyClassFee !== undefined) {
+      student.monthlyClassFee = student.cardType === 'Free Card' ? 0 : (parseFloat(monthlyClassFee) || 0);
+    } else if (student.cardType === 'Free Card') {
+      student.monthlyClassFee = 0;
+    }
+    if (totalFee !== undefined) {
+      student.totalFee = parseFloat(totalFee) || 0;
+      student.totalPrice = student.totalFee;
+    } else if (admissionFee !== undefined || monthlyClassFee !== undefined || cardType !== undefined) {
+      student.totalFee = (student.admissionFee || 0) + (student.monthlyClassFee || 0);
+      student.totalPrice = student.totalFee;
+    }
+    if (registrationDate !== undefined && registrationDate !== null && registrationDate !== '') {
+      const dateValue = new Date(registrationDate);
+      if (!isNaN(dateValue.getTime())) {
+        student.registrationDate = dateValue;
+      }
+    }
+
+    // Handle subjects compatibility
+    if (subjects !== undefined) {
+      student.subjects = subjects;
+    } else if (subject) {
+      const foundSub = await Subject.findOne({
+        $or: [
+          ...(mongoose.Types.ObjectId.isValid(subject) ? [{ _id: subject }] : []),
+          { name: { $regex: `^${subject.trim()}$`, $options: 'i' } }
+        ]
+      });
+      if (foundSub && !student.subjects.some(s => s.toString() === foundSub._id.toString())) {
+        student.subjects.push(foundSub._id);
+      }
+    }
+
+    if (subjectPrices !== undefined && Array.isArray(subjectPrices) && subjectPrices.length > 0) {
+      student.subjectPrices = subjectPrices.map(sp => ({
+        subjectId: sp.subjectId,
+        price: parseFloat(sp.price) || 0
+      }));
+      student.totalPrice = student.subjectPrices.reduce((sum, sp) => sum + sp.price, 0);
+    } else if (totalPrice !== undefined) {
+      student.totalPrice = Number(totalPrice);
+    }
+
+    if (hasSpecialNeeds !== undefined) student.hasSpecialNeeds = hasSpecialNeeds;
+    if (specialNeed !== undefined) student.specialNeed = specialNeed;
+    if (specialNeedsDetails !== undefined) student.specialNeedsDetails = specialNeedsDetails;
+    if (paymentType) student.paymentType = paymentType;
+
+    // Update 6. Student ID Card Details
+    if (idCardOption !== undefined) student.idCardOption = idCardOption;
+    if (idCardNumber !== undefined) student.idCardNumber = idCardNumber;
+    if (idCardStatus !== undefined) student.idCardStatus = idCardStatus;
+    if (idCardFulfillment !== undefined) student.idCardFulfillment = idCardFulfillment;
+    if (idCardFee !== undefined) student.idCardFee = Number(idCardFee);
+    if (idCardDeliveryFee !== undefined) student.idCardDeliveryFee = Number(idCardDeliveryFee);
+    if (idCardTotalPaid !== undefined) student.idCardTotalPaid = Number(idCardTotalPaid);
+    if (idCardPaymentStatus !== undefined) student.idCardPaymentStatus = idCardPaymentStatus;
+    if (idCardPaymentMethod !== undefined) student.idCardPaymentMethod = idCardPaymentMethod;
+    if (idCardReceiptNumber !== undefined) student.idCardReceiptNumber = idCardReceiptNumber;
+    if (idCardDeliveryDetails !== undefined) student.idCardDeliveryDetails = idCardDeliveryDetails;
+    if (req.body.idCardRequested !== undefined) student.idCardRequested = req.body.idCardRequested;
+    if (req.body.idCardRequestNotes !== undefined) student.idCardRequestNotes = req.body.idCardRequestNotes;
+
+    await student.save();
+
+    // Sync ID card payment record if idCardOption is no_card and paid
+    if (student.idCardOption === 'no_card' && student.idCardPaymentStatus === 'Paid') {
+      try {
+        const idPayAmount = Number(student.idCardTotalPaid) || (student.idCardFulfillment === 'cod' ? ((Number(student.idCardFee) || 500) + (Number(student.idCardDeliveryFee) || 150)) : (Number(student.idCardFee) || 500));
+        const existingIdPay = await Payment.findOne({
+          studentId: student._id,
+          $or: [
+            { paymentType: 'ID card fee' },
+            { purpose: 'ID card fee' },
+            ...(student.idCardReceiptNumber ? [{ receiptNumber: student.idCardReceiptNumber }] : [])
+          ]
+        });
+
+        if (existingIdPay) {
+          existingIdPay.totalAmount = idPayAmount;
+          existingIdPay.paymentStatus = 'Paid';
+          if (student.idCardPaymentMethod) existingIdPay.paymentMethod = student.idCardPaymentMethod;
+          if (student.idCardReceiptNumber) existingIdPay.receiptNumber = student.idCardReceiptNumber;
+          await existingIdPay.save();
+        } else {
+          const currentMonth = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][new Date().getMonth()];
+          await Payment.create({
+            studentId: student._id,
+            studentIdNumber: student.studentId,
+            subjects: student.subjects || [],
+            totalAmount: idPayAmount,
+            month: currentMonth,
+            admissionFee: 0,
+            monthlyFee: 0,
+            paymentType: 'ID card fee',
+            purpose: 'ID card fee',
+            paymentStatus: 'Paid',
+            paymentMethod: student.idCardPaymentMethod || 'Cash',
+            receiptNumber: student.idCardReceiptNumber || `REC-ID-${Date.now().toString().slice(-6)}`,
+            paymentDate: new Date(),
+            createdBy: req.user?._id || null,
+            notes: `ID card fee for student ${student.name} (${student.idCardNumber || student.studentId})`
+          });
+        }
+
+        // Record as institutional income (ExtraIncome)
+        await recordStudentIdCardIncome({
+          student,
+          amount: idPayAmount,
+          paymentMethod: student.idCardPaymentMethod || 'Cash',
+          receiptNumber: student.idCardReceiptNumber,
+          date: new Date()
+        });
+      } catch (idPaySyncErr) {
+        console.error('Error syncing ID card payment record:', idPaySyncErr);
+      }
+    }
+
+    // Sync registration payment record if admissionFee, monthlyClassFee, or paymentStatus changed
+    const admFee = student.admissionFee || 0;
+    const monFee = student.monthlyClassFee || 0;
+    const totFee = student.totalFee || (admFee + monFee);
+
+    if (totFee > 0 || admFee > 0 || monFee > 0) {
+      let pType = 'Monthly Fee';
+      if (admFee > 0 && monFee > 0) pType = 'Admission & Monthly Fee';
+      else if (admFee > 0) pType = 'Admission Fee';
+
+      const regDate = student.registrationDate || new Date();
+      const monthStr = regDate.toLocaleString('en-US', { month: 'long' });
+
+      try {
+        const existingRegPay = await Payment.findOne({
+          studentId: student._id,
+          $or: [
+            { paymentType: { $in: ['Admission & Monthly Fee', 'Admission Fee', 'Registration Fee'] } },
+            { notes: { $regex: /Registration Fee/i } }
+          ]
+        });
+
+        if (existingRegPay) {
+          existingRegPay.totalAmount = totFee;
+          existingRegPay.admissionFee = admFee;
+          existingRegPay.monthlyFee = monFee;
+          existingRegPay.paymentType = pType;
+          existingRegPay.paymentStatus = student.paymentStatus || 'Paid';
+          existingRegPay.month = monthStr;
+          existingRegPay.subjects = student.subjects || [];
+          existingRegPay.paymentDate = regDate;
+          await existingRegPay.save();
+        } else {
+          await Payment.create({
+            studentId: student._id,
+            studentIdNumber: student.studentId,
+            subjects: student.subjects || [],
+            totalAmount: totFee,
+            admissionFee: admFee,
+            monthlyFee: monFee,
+            paymentType: pType,
+            paymentStatus: student.paymentStatus || 'Paid',
+            month: monthStr,
+            paymentMethod: 'Cash',
+            paymentDate: regDate,
+            createdBy: req.user?._id || null,
+            notes: `Registration Fee (${pType}) recorded on student admission`
+          });
+        }
+      } catch (paySyncErr) {
+        console.error('Error syncing registration payment record:', paySyncErr);
+      }
+
+      // Sync 60% teacher commission from student payments
+      try {
+        await syncTeacherCommissions();
+      } catch (syncErr) {
+        console.error('Error syncing teacher commissions after student update:', syncErr);
+      }
+    }
+
+    await student.populate('subjects', 'name price');
+
+    res.status(200).json({
+      success: true,
+      message: 'Student updated successfully',
+      data: student
+    });
+  } catch (error) {
+    console.error('Error updating student:', error);
+    console.error('Error stack:', error.stack);
+    
+    // Handle duplicate key errors (unique constraint violations)
+    // Note: Email is no longer unique (allows family members to share email)
+    if (error.code === 11000) {
+      const field = Object.keys(error.keyPattern || {})[0];
+      let message = 'Duplicate entry';
+      
+      if (field === 'studentId') {
+        message = 'This Student ID already exists. Please use a different Student ID.';
+      } else {
+        message = `${field} already exists`;
+      }
+      
+      return res.status(400).json({
+        success: false,
+        message: message
+      });
+    }
+    
+    res.status(500).json({
+      success: false,
+      message: error.message || 'Failed to update student',
+      error: process.env.NODE_ENV === 'development' ? error.stack : undefined
+    });
+  }
+};
+
+// @desc    Delete student
+// @route   DELETE /api/students/:id
+// @access  Private
+export const deleteStudent = async (req, res) => {
+  try {
+    const teacherScope = await getTeacherScope(req);
+    if (teacherScope.isTeacher) {
+      return res.status(403).json({
+        success: false,
+        message: 'Permission denied: Teachers cannot delete institute student accounts. Please contact Institute Administration.'
+      });
+    }
+
+    const student = await Student.findById(req.params.id);
+
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: 'Student not found'
+      });
+    }
+
+    await student.deleteOne();
+
+    res.status(200).json({
+      success: true,
+      message: 'Student deleted successfully'
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
+// @desc    Search students for autocomplete (public endpoint)
+// @route   GET /api/students/search/autocomplete
+// @access  Public
+export const searchStudentsForAutocomplete = async (req, res) => {
+  try {
+    const { query } = req.query;
+
+    if (!query || query.trim().length < 1) {
+      return res.status(200).json({
+        success: true,
+        data: []
+      });
+    }
+
+    const searchTerm = query.trim().toLowerCase();
+    
+    // Find students by ID or name (partial match)
+    const students = await Student.find({
+      $or: [
+        { studentId: { $regex: searchTerm, $options: 'i' } },
+        { name: { $regex: searchTerm, $options: 'i' } }
+      ]
+    })
+    .select('name studentId email')
+    .limit(10)
+    .sort({ studentId: 1 });
+
+    // Format results similar to PaymentPage front-end logic
+    const suggestions = students.map(student => ({
+      _id: student._id,
+      name: student.name,
+      studentId: student.studentId,
+      email: student.email,
+      displayText: `${student.name} (ID: ${student.studentId})`
+    }));
+
+    res.status(200).json({
+      success: true,
+      data: suggestions
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
+// @desc    Student portal sign-up: links to existing student registered by Admin via email, or creates account
+// @route   POST /api/students/auth/signup
+// @access  Public
+export const studentAuthSignup = async (req, res) => {
+  try {
+    const {
+      email,
+      password,
+      firstName,
+      lastName,
+      studentId,
+      contactNumber,
+      birthday,
+      gender,
+      whatsappNumber,
+      school,
+      grade,
+      stream,
+      medium,
+      guardianName,
+      guardianContact,
+      address,
+      city,
+      district,
+      selectedTeachers,
+      selectedSubjects,
+      selectedClasses
+    } = req.body;
+
+    if (!firstName?.trim() || !lastName?.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: 'First name and Last name are required'
+      });
+    }
+
+    const cleanEmail = email ? email.toLowerCase().trim() : '';
+    const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
+    const parsedBirthday = birthday ? new Date(birthday) : new Date('2005-01-01');
+    const validGender = ['Male', 'Female', 'Other'].includes(gender) ? gender : 'Other';
+
+    // Resolve selected subjects, classes & teachers if provided
+    const rawSubjectIds = Array.isArray(selectedSubjects)
+      ? selectedSubjects.filter((id) => mongoose.Types.ObjectId.isValid(id))
+      : [];
+    const rawTeacherIds = Array.isArray(selectedTeachers)
+      ? selectedTeachers.filter((id) => mongoose.Types.ObjectId.isValid(id))
+      : [];
+    const rawClassIds = Array.isArray(selectedClasses)
+      ? selectedClasses.filter((id) => mongoose.Types.ObjectId.isValid(id))
+      : [];
+
+    let resolvedSubjectIds = [...rawSubjectIds];
+    let resolvedSubjectNames = [];
+    let resolvedTeacherNames = [];
+    let resolvedSubjectPrices = [];
+    let resolvedTotalPrice = 0;
+
+    if (rawClassIds.length > 0) {
+      const ClassModel = mongoose.model('Class');
+      const matchedClasses = await ClassModel.find({ _id: { $in: rawClassIds } })
+        .populate('subjectId', 'name monthlyFee price')
+        .populate('teacherId', 'name');
+      matchedClasses.forEach((cls) => {
+        if (cls.subjectId?._id) {
+          resolvedSubjectIds.push(String(cls.subjectId._id));
+        }
+        if (cls.teacherId?.name && !resolvedTeacherNames.includes(cls.teacherId.name)) {
+          resolvedTeacherNames.push(cls.teacherId.name);
+        }
+      });
+    }
+
+    resolvedSubjectIds = Array.from(new Set(resolvedSubjectIds));
+
+    if (resolvedSubjectIds.length > 0) {
+      const matchedSubjects = await Subject.find({ _id: { $in: resolvedSubjectIds } })
+        .populate('conductedBy', 'name');
+      matchedSubjects.forEach((subj) => {
+        if (subj.name) resolvedSubjectNames.push(subj.name);
+        if (subj.conductedBy?.name && !resolvedTeacherNames.includes(subj.conductedBy.name)) {
+          resolvedTeacherNames.push(subj.conductedBy.name);
+        }
+        const price = Number(subj.monthlyFee || subj.price || 0);
+        resolvedSubjectPrices.push({ subjectId: subj._id, price });
+        resolvedTotalPrice += price;
+      });
+    }
+
+    if (rawTeacherIds.length > 0) {
+      const matchedTeachers = await Employee.find({ _id: { $in: rawTeacherIds } }).select('name');
+      matchedTeachers.forEach((t) => {
+        if (t.name && !resolvedTeacherNames.includes(t.name)) {
+          resolvedTeacherNames.push(t.name);
+        }
+      });
+    }
+
+    // Check if an existing student was already registered by Admin with this email
+    let student = cleanEmail ? await Student.findOne({ email: cleanEmail }) : null;
+
+    // If not found by email and studentId was entered, check by studentId
+    if (!student && studentId && studentId.trim()) {
+      student = await Student.findOne({ studentId: studentId.trim() });
+    }
+
+    if (student) {
+      // Existing student enrolled by Admin! Link their account and update registration details
+      if (password) {
+        student.password = password;
+      }
+      student.isRegistered = true;
+      student.firstName = firstName.trim();
+      student.lastName = lastName.trim();
+      if (fullName && (!student.name || student.name.toLowerCase() === 'student')) {
+        student.name = fullName;
+      }
+      if (cleanEmail && student.email !== cleanEmail) {
+        student.email = cleanEmail;
+      }
+      if (contactNumber?.trim()) student.mobile = contactNumber.trim();
+      if (birthday && !isNaN(parsedBirthday.getTime())) student.birthday = parsedBirthday;
+      if (gender && ['Male', 'Female', 'Other'].includes(gender)) student.gender = gender;
+      if (whatsappNumber?.trim()) student.whatsappNumber = whatsappNumber.trim();
+      if (school?.trim()) student.school = school.trim();
+      if (grade?.trim()) student.grade = grade.trim();
+      if (stream?.trim()) student.stream = stream.trim();
+      if (medium?.trim()) student.medium = medium.trim();
+      if (guardianName?.trim()) student.guardianName = guardianName.trim();
+      if (guardianContact?.trim()) student.guardianTelephone = guardianContact.trim();
+      if (address?.trim()) {
+        student.address = address.trim();
+        student.guardianAddress = address.trim();
+      }
+      if (city?.trim()) student.city = city.trim();
+      if (district?.trim()) student.district = district.trim();
+      if (resolvedSubjectIds.length > 0) {
+        student.subjects = Array.from(
+          new Set([...(student.subjects || []).map(String), ...resolvedSubjectIds])
+        );
+        if (resolvedSubjectNames.length > 0) {
+          student.subject = resolvedSubjectNames.join(', ');
+        }
+        if (resolvedSubjectPrices.length > 0 && (!student.subjectPrices || student.subjectPrices.length === 0)) {
+          student.subjectPrices = resolvedSubjectPrices;
+          student.totalPrice = resolvedTotalPrice;
+        }
+      }
+      if (resolvedTeacherNames.length > 0) {
+        student.teacherName = resolvedTeacherNames.join(', ');
+      }
+
+      await student.save();
+
+      const populatedStudent = await Student.findById(student._id)
+        .populate('subjects', 'name category price description duration image')
+        .populate('subjectPrices.subjectId', 'name price');
+
+      return res.status(200).json({
+        success: true,
+        message: 'Your portal account has been linked to your institute enrollment!',
+        isLinkedToAdminRecord: true,
+        token: generateStudentToken(student._id),
+        data: populatedStudent
+      });
+    }
+
+    // New student not yet in DB - generate official EDV-STU-XXXXX ID
+    const generatedStudentId = (studentId && studentId.trim() && studentId !== 'Auto-generated')
+      ? studentId.trim()
+      : await generateEdvoraStudentId();
+
+    const newStudent = await Student.create({
+      name: fullName || 'New Student',
+      firstName: firstName.trim(),
+      lastName: lastName.trim(),
+      studentId: generatedStudentId,
+      registrationStatus: 'Pending',
+      ...(cleanEmail ? { email: cleanEmail } : {}),
+      ...(password ? { password } : {}),
+      birthday: !isNaN(parsedBirthday.getTime()) ? parsedBirthday : new Date('2005-01-01'),
+      gender: validGender,
+      mobile: contactNumber?.trim() || whatsappNumber?.trim() || '',
+      whatsappNumber: whatsappNumber?.trim() || '',
+      school: school?.trim() || '',
+      grade: grade?.trim() || '',
+      stream: stream?.trim() || '',
+      medium: medium?.trim() || '',
+      guardianName: guardianName?.trim() || '',
+      guardianTelephone: guardianContact?.trim() || '',
+      guardianAddress: address?.trim() || '',
+      address: address?.trim() || '',
+      city: city?.trim() || '',
+      district: district?.trim() || '',
+      isRegistered: true,
+      subject: resolvedSubjectNames.join(', '),
+      teacherName: resolvedTeacherNames.join(', '),
+      subjects: resolvedSubjectIds,
+      subjectPrices: resolvedSubjectPrices,
+      totalPrice: resolvedTotalPrice
+    });
+
+    const populatedNew = await Student.findById(newStudent._id)
+      .populate('subjects', 'name category price description duration image')
+      .populate('subjectPrices.subjectId', 'name price');
+
+    res.status(201).json({
+      success: true,
+      message: 'Account created successfully! Admin will assign your courses.',
+      isLinkedToAdminRecord: false,
+      token: generateStudentToken(newStudent._id),
+      data: populatedNew
+    });
+  } catch (error) {
+    console.error('Error in studentAuthSignup:', error);
+    res.status(500).json({
+      success: false,
+      message: error.message || 'Failed to complete registration'
+    });
+  }
+};
+
+// @desc    Student portal sign-in: signs in using email or Student ID
+// @route   POST /api/students/auth/signin
+// @access  Public
+export const studentAuthSignin = async (req, res) => {
+  try {
+    const { identifier, password } = req.body;
+
+    if (!identifier || !password) {
+      return res.status(400).json({
+        success: false,
+        message: 'Student ID/Email and password are required'
+      });
+    }
+
+    const clean = identifier.trim();
+    const isObjectId = mongoose.Types.ObjectId.isValid(clean);
+
+    const query = {
+      $or: [
+        { email: clean.toLowerCase() },
+        { username: clean.toLowerCase() },
+        { studentId: { $regex: `^${clean}$`, $options: 'i' } },
+        ...(isObjectId ? [{ _id: clean }] : [])
+      ]
+    };
+
+    const student = await Student.findOne(query)
+      .select('+password')
+      .populate('subjects', 'name category price description duration image')
+      .populate('subjectPrices.subjectId', 'name price');
+
+    if (!student) {
+      // Check if this email belongs to an Administrator or Staff member
+      try {
+        const adminOrEmployee = await Admin.findOne({ email: clean.toLowerCase() }) ||
+                                await Employee.findOne({ email: clean.toLowerCase() });
+        if (adminOrEmployee) {
+          return res.status(400).json({
+            success: false,
+            isAdminAccount: true,
+            message: `"${clean}" is registered as an Administrator / Staff account. Please sign in via the Admin Portal at /admin/login.`
+          });
+        }
+      } catch (checkErr) {
+        // Continue to default 404
+      }
+
+      return res.status(404).json({
+        success: false,
+        message: `No student record found for "${clean}". Please verify that your email was registered by the Admin.`
+      });
+    }
+
+    // Check if student registration is still pending Super Admin approval
+    if (student.registrationStatus === 'Pending') {
+      return res.status(403).json({
+        success: false,
+        isPendingApproval: true,
+        message: 'ඔබගේ ලියාපදිංචිය තවමත් ආයතන පරිපාලනය (Super Admin) විසින් අනුමත කර නැත. අප ආයතනයෙන් ඉක්මනින් ඔබව සම්බන්ධ කරගනු ඇත. (Your account is pending Super Admin approval. Institute management will contact you shortly.)'
+      });
+    }
+
+    // If student already has a password, verify it
+    if (student.password) {
+      const isMatch = await student.comparePassword(password);
+      if (!isMatch) {
+        return res.status(401).json({
+          success: false,
+          message: 'Incorrect password. Please verify your credentials.'
+        });
+      }
+    } else {
+      // First time logging in after Admin created student! Save the chosen password
+      student.password = password;
+      student.isRegistered = true;
+      await student.save();
+    }
+
+    const safeStudent = student.toObject();
+    delete safeStudent.password;
+
+    res.status(200).json({
+      success: true,
+      message: 'Welcome back!',
+      token: generateStudentToken(student._id),
+      data: safeStudent
+    });
+  } catch (error) {
+    console.error('Error in studentAuthSignin:', error);
+    res.status(500).json({
+      success: false,
+      message: error.message || 'Login failed'
+    });
+  }
+};
+
+// @desc    Get complete student profile for Student Portal by ID, studentId, or email
+// @route   GET /api/students/portal/:identifier
+// @access  Public
+export const getStudentPortalProfile = async (req, res) => {
+  try {
+    const { identifier } = req.params;
+    if (!identifier) {
+      return res.status(400).json({ success: false, message: 'Identifier is required' });
+    }
+
+    const clean = identifier.trim();
+    const isObjectId = mongoose.Types.ObjectId.isValid(clean);
+
+    const query = {
+      $or: [
+        { studentId: { $regex: `^${clean}$`, $options: 'i' } },
+        { email: clean.toLowerCase() },
+        ...(isObjectId ? [{ _id: clean }] : [])
+      ]
+    };
+
+    const student = await Student.findOne(query)
+      .populate('subjects', 'name category price description duration image')
+      .populate('subjectPrices.subjectId', 'name price');
+
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: 'Student profile not found'
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: student
+    });
+  } catch (error) {
+    console.error('Error in getStudentPortalProfile:', error);
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
+// @desc    Add a subject and class enrollment to an existing student
+// @route   POST /api/students/:id/add-subject
+// @access  Private
+export const addSubjectToStudent = async (req, res) => {
+  try {
+    const student = await Student.findById(req.params.id);
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: 'Student not found'
+      });
+    }
+
+    const {
+      subject,
+      teacherName,
+      classType,
+      classDay,
+      classTime,
+      classLocation,
+      registrationDate,
+      registrationStatus,
+      cardType,
+      paymentStatus,
+      admissionFee,
+      monthlyClassFee,
+      totalFee
+    } = req.body;
+
+    if (!subject || !subject.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Subject is required'
+      });
+    }
+
+    const cleanSubject = subject.trim();
+    let foundSubject = await Subject.findOne({
+      $or: [
+        ...(mongoose.Types.ObjectId.isValid(cleanSubject) ? [{ _id: cleanSubject }] : []),
+        { name: { $regex: `^${cleanSubject}$`, $options: 'i' } }
+      ]
+    });
+    if (!foundSubject) {
+      foundSubject = await Subject.findOne({
+        name: { $regex: cleanSubject, $options: 'i' }
+      });
+    }
+
+    const subjectName = foundSubject ? foundSubject.name : cleanSubject;
+    const subjectId = foundSubject ? foundSubject._id : null;
+
+    // Check if student is already enrolled in this subject
+    const alreadyEnrolled = (student.subjects && student.subjects.some(
+      (s) => s && s.toString() === (subjectId ? subjectId.toString() : '')
+    )) || (student.enrolledSubjects && student.enrolledSubjects.some(
+      (es) => es.subjectName && es.subjectName.toLowerCase() === subjectName.toLowerCase()
+    )) || (student.subject && student.subject.toLowerCase().split(',').map(s => s.trim()).includes(subjectName.toLowerCase()));
+
+    if (alreadyEnrolled) {
+      return res.status(400).json({
+        success: false,
+        message: `Student is already enrolled in ${subjectName}`
+      });
+    }
+
+    const regCardType = ['Full Card', 'Half Card', 'Free Card'].includes(cardType) ? cardType : 'Full Card';
+    const admFee = parseFloat(admissionFee) || 0;
+    let monFee = 0;
+    if (regCardType === 'Free Card') {
+      monFee = 0;
+    } else if (monthlyClassFee !== undefined && monthlyClassFee !== '') {
+      monFee = parseFloat(monthlyClassFee) || 0;
+    } else if (foundSubject) {
+      const baseSubPrice = foundSubject.price || 0;
+      monFee = regCardType === 'Half Card' ? Math.round((baseSubPrice / 2) * 100) / 100 : baseSubPrice;
+    }
+    const totFee = totalFee !== undefined ? (parseFloat(totalFee) || 0) : Math.round((admFee + monFee) * 100) / 100;
+
+    // Ensure enrolledSubjects array exists
+    if (!student.enrolledSubjects) {
+      student.enrolledSubjects = [];
+    }
+
+    // If enrolledSubjects is currently empty but student has an existing subject, backfill the existing one
+    if (student.enrolledSubjects.length === 0 && student.subject) {
+      const firstSub = await Subject.findOne({
+        $or: [
+          ...(student.subjects && student.subjects.length > 0 && student.subjects[0] ? [{ _id: student.subjects[0] }] : []),
+          { name: { $regex: `^${student.subject.trim()}$`, $options: 'i' } }
+        ]
+      });
+      student.enrolledSubjects.push({
+        subjectId: firstSub ? firstSub._id : (student.subjects?.[0] || null),
+        subjectName: student.subject,
+        teacherName: student.teacherName || '',
+        classType: student.classType || 'Physical',
+        classDay: student.classDay || 'Saturday',
+        classTime: student.classTime || '',
+        classLocation: student.classLocation || '',
+        admissionFee: student.admissionFee || 0,
+        monthlyClassFee: student.monthlyClassFee || 0,
+        totalFee: student.totalFee || 0,
+        registrationDate: student.registrationDate || student.createdAt || new Date(),
+        registrationStatus: student.registrationStatus || 'Active',
+        paymentStatus: student.paymentStatus || 'Pending',
+        enrolledAt: student.registrationDate || student.createdAt || new Date()
+      });
+    }
+
+    // Add new subject to subjects array
+    if (subjectId) {
+      if (!student.subjects) student.subjects = [];
+      student.subjects.push(subjectId);
+
+      if (!student.subjectPrices) student.subjectPrices = [];
+      student.subjectPrices.push({
+        subjectId: subjectId,
+        price: monFee
+      });
+    }
+
+    // Add new enrollment record
+    const regDateValue = registrationDate ? new Date(registrationDate) : new Date();
+    student.enrolledSubjects.push({
+      subjectId: subjectId,
+      subjectName: subjectName,
+      teacherName: (teacherName || (foundSubject?.conductedBy?.name || '')).trim(),
+      classType: classType || 'Physical',
+      classDay: classDay || 'Saturday',
+      classTime: classTime || '',
+      classLocation: (classLocation || '').trim(),
+      admissionFee: admFee,
+      monthlyClassFee: monFee,
+      totalFee: totFee,
+      cardType: regCardType,
+      registrationDate: isNaN(regDateValue.getTime()) ? new Date() : regDateValue,
+      registrationStatus: registrationStatus || 'Active',
+      paymentStatus: paymentStatus || 'Pending',
+      enrolledAt: new Date()
+    });
+
+    // Update comma-separated subject string
+    if (student.subject && student.subject.trim()) {
+      student.subject = `${student.subject.trim()}, ${subjectName}`;
+    } else {
+      student.subject = subjectName;
+    }
+
+    // Update total fees
+    student.totalFee = Math.round(((student.totalFee || 0) + totFee) * 100) / 100;
+    student.totalPrice = student.totalFee;
+
+    await student.save();
+
+    // Auto-record Payment for this new subject enrollment
+    let createdPayment = null;
+    if (totFee > 0 || monFee > 0 || admFee > 0) {
+      try {
+        let pType = 'Monthly Fee';
+        if (admFee > 0 && monFee > 0) {
+          pType = 'Admission & Monthly Fee';
+        } else if (admFee > 0) {
+          pType = 'Admission Fee';
+        } else {
+          pType = 'Monthly Fee';
+        }
+
+        const effectivePaymentDate = isNaN(regDateValue.getTime()) ? new Date() : regDateValue;
+        const monthName = effectivePaymentDate.toLocaleString('en-US', { month: 'long' });
+
+        createdPayment = await Payment.create({
+          studentId: student._id,
+          studentIdNumber: student.studentId,
+          subjects: subjectId ? [subjectId] : [],
+          totalAmount: totFee,
+          admissionFee: admFee,
+          monthlyFee: monFee,
+          paymentType: pType,
+          paymentStatus: paymentStatus || 'Pending',
+          month: monthName,
+          paymentMethod: req.body.paymentMethod || 'Cash',
+          paymentDate: effectivePaymentDate,
+          createdBy: req.user?._id || null,
+          notes: `Subject enrollment fee (${pType}) for ${subjectName}`
+        });
+        console.log(`[addSubjectToStudent] Recorded Payment ${createdPayment._id} for student ${student.studentId} (${subjectName})`);
+      } catch (payErr) {
+        console.error('Error creating payment record in addSubjectToStudent:', payErr);
+      }
+
+      // Sync 60% teacher commission from newly added subject payment
+      try {
+        await syncTeacherCommissions();
+      } catch (syncErr) {
+        console.error('Error syncing teacher commissions after adding subject:', syncErr);
+      }
+    }
+
+    const populatedStudent = await Student.findById(student._id)
+      .populate('subjects', 'name price')
+      .populate('subjectPrices.subjectId', 'name price');
+
+    res.status(200).json({
+      success: true,
+      message: `Subject "${subjectName}" added successfully to student!`,
+      data: populatedStudent,
+      payment: createdPayment
+    });
+  } catch (error) {
+    console.error('Error adding subject to student:', error);
+    res.status(500).json({
+      success: false,
+      message: error.message || 'Failed to add subject'
+    });
+  }
+};
+
+// @desc    Remove / Drop a subject from an existing student
+// @route   POST /api/students/:id/remove-subject
+// @access  Private
+export const removeSubjectFromStudent = async (req, res) => {
+  try {
+    const student = await Student.findById(req.params.id);
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: 'Student not found'
+      });
+    }
+
+    const { subject, subjectId, enrollmentId } = req.body;
+
+    if (!subject && !subjectId && !enrollmentId) {
+      return res.status(400).json({
+        success: false,
+        message: 'Subject name or ID is required to remove'
+      });
+    }
+
+    // If enrolledSubjects is empty but student has an existing subject string, initialize enrolledSubjects first
+    if ((!student.enrolledSubjects || student.enrolledSubjects.length === 0) && student.subject) {
+      const firstSub = await Subject.findOne({
+        $or: [
+          ...(student.subjects && student.subjects.length > 0 && student.subjects[0] ? [{ _id: student.subjects[0] }] : []),
+          { name: { $regex: `^${student.subject.trim()}$`, $options: 'i' } }
+        ]
+      });
+      student.enrolledSubjects = [{
+        subjectId: firstSub ? firstSub._id : (student.subjects?.[0] || null),
+        subjectName: student.subject,
+        teacherName: student.teacherName || '',
+        classType: student.classType || 'Physical',
+        classDay: student.classDay || 'Saturday',
+        classTime: student.classTime || '',
+        classLocation: student.classLocation || '',
+        admissionFee: student.admissionFee || 0,
+        monthlyClassFee: student.monthlyClassFee || 0,
+        totalFee: student.totalFee || 0,
+        registrationDate: student.registrationDate || student.createdAt || new Date(),
+        registrationStatus: student.registrationStatus || 'Active',
+        paymentStatus: student.paymentStatus || 'Pending',
+        enrolledAt: student.registrationDate || student.createdAt || new Date()
+      }];
+    }
+
+    let targetSubjectName = subject ? subject.trim() : '';
+    let targetSubjectId = subjectId ? subjectId.toString() : '';
+
+    // Remove from enrolledSubjects
+    let removedRecord = null;
+    if (student.enrolledSubjects && student.enrolledSubjects.length > 0) {
+      const idx = student.enrolledSubjects.findIndex((es) => {
+        if (enrollmentId && es._id && es._id.toString() === enrollmentId.toString()) return true;
+        if (targetSubjectId && es.subjectId && es.subjectId.toString() === targetSubjectId) return true;
+        if (targetSubjectName && es.subjectName && es.subjectName.toLowerCase() === targetSubjectName.toLowerCase()) return true;
+        return false;
+      });
+
+      if (idx !== -1) {
+        removedRecord = student.enrolledSubjects.splice(idx, 1)[0];
+        if (!targetSubjectName && removedRecord.subjectName) {
+          targetSubjectName = removedRecord.subjectName;
+        }
+        if (!targetSubjectId && removedRecord.subjectId) {
+          targetSubjectId = removedRecord.subjectId.toString();
+        }
+      }
+    }
+
+    // Also look up Subject by name if targetSubjectId is still not found
+    if (!targetSubjectId && targetSubjectName) {
+      const foundSub = await Subject.findOne({ name: { $regex: `^${targetSubjectName}$`, $options: 'i' } });
+      if (foundSub) {
+        targetSubjectId = foundSub._id.toString();
+      }
+    }
+
+    // Remove from student.subjects array
+    if (student.subjects && student.subjects.length > 0) {
+      student.subjects = student.subjects.filter((sub) => {
+        const idStr = sub?._id ? sub._id.toString() : sub.toString();
+        if (targetSubjectId && idStr === targetSubjectId) return false;
+        return true;
+      });
+    }
+
+    // Remove from student.subjectPrices array
+    if (student.subjectPrices && student.subjectPrices.length > 0) {
+      student.subjectPrices = student.subjectPrices.filter((sp) => {
+        const spId = sp.subjectId?._id ? sp.subjectId._id.toString() : sp.subjectId?.toString();
+        if (targetSubjectId && spId === targetSubjectId) return false;
+        return true;
+      });
+    }
+
+    // Update comma-separated student.subject string and sync primary class info
+    if (student.enrolledSubjects && student.enrolledSubjects.length > 0) {
+      student.subject = student.enrolledSubjects.map((es) => es.subjectName).filter(Boolean).join(', ');
+      const primary = student.enrolledSubjects[0];
+      student.teacherName = primary.teacherName || '';
+      student.classType = primary.classType || 'Physical';
+      student.classDay = primary.classDay || 'Saturday';
+      student.classTime = primary.classTime || '';
+      student.classLocation = primary.classLocation || '';
+      student.monthlyClassFee = primary.monthlyClassFee || 0;
+      
+      const admissionFee = student.admissionFee || 0;
+      const totalMonthly = student.enrolledSubjects.reduce((sum, es) => sum + (es.monthlyClassFee || 0), 0);
+      student.totalFee = Math.round((admissionFee + totalMonthly) * 100) / 100;
+      student.totalPrice = student.totalFee;
+    } else {
+      // If student has no subjects left
+      student.subject = '';
+      student.teacherName = '';
+      student.classTime = '';
+      student.classLocation = '';
+      student.monthlyClassFee = 0;
+      student.totalFee = student.admissionFee || 0;
+      student.totalPrice = student.totalFee;
+    }
+
+    await student.save();
+
+    // If there is an unpaid/pending payment for the dropped subject, clean it up
+    try {
+      if (targetSubjectId) {
+        const pendingPayment = await Payment.findOne({
+          studentId: student._id,
+          paymentStatus: 'Pending',
+          subjects: new mongoose.Types.ObjectId(targetSubjectId)
+        });
+        if (pendingPayment) {
+          await pendingPayment.deleteOne();
+          console.log(`[removeSubjectFromStudent] Removed pending payment ${pendingPayment._id} for dropped subject ${targetSubjectName}`);
+        }
+      }
+    } catch (cleanPayErr) {
+      console.error('Error cleaning up pending payment on remove subject:', cleanPayErr);
+    }
+
+    // Sync teacher commissions
+    try {
+      await syncTeacherCommissions();
+    } catch (syncErr) {
+      console.error('Error syncing teacher commissions after removeSubjectFromStudent:', syncErr);
+    }
+
+    const populatedStudent = await Student.findById(student._id)
+      .populate('subjects', 'name price')
+      .populate('subjectPrices.subjectId', 'name price');
+
+    res.status(200).json({
+      success: true,
+      message: `Subject "${targetSubjectName || 'Class'}" removed successfully from student!`,
+      data: populatedStudent
+    });
+  } catch (error) {
+    console.error('Error removing subject from student:', error);
+    res.status(500).json({
+      success: false,
+      message: error.message || 'Failed to remove subject'
+    });
+  }
+};
+
+// @desc    Self-enroll in a subject by paying from the student portal
+// @route   POST /api/students/enroll-subject
+// @access  Private (Student)
+export const studentSelfEnrollSubject = async (req, res) => {
+  try {
+    const student = await Student.findById(req.student._id);
+    if (!student) {
+      return res.status(404).json({ success: false, message: 'Student not found' });
+    }
+
+    const {
+      subjectId,
+      paymentDetails,
+      classType: reqClassType,
+      classDay: reqClassDay,
+      classTime: reqClassTime,
+      classLocation: reqClassLocation
+    } = req.body;
+    if (!subjectId) {
+      return res.status(400).json({ success: false, message: 'Subject ID is required' });
+    }
+
+    const subject = await Subject.findById(subjectId).populate('conductedBy', 'name');
+    if (!subject) {
+      return res.status(404).json({ success: false, message: 'Subject not found' });
+    }
+
+    // Check if student is already enrolled in this subject
+    const alreadyEnrolled =
+      (student.subjects && student.subjects.some((s) => (s._id || s).toString() === subject._id.toString())) ||
+      (student.enrolledSubjects && student.enrolledSubjects.some((es) => (es.subjectId?._id || es.subjectId || '').toString() === subject._id.toString())) ||
+      (student.subject && student.subject.toLowerCase().split(',').map(x => x.trim()).includes(subject.name.toLowerCase().trim()));
+
+    if (alreadyEnrolled) {
+      const populatedStudent = await Student.findById(student._id)
+        .populate('subjects', 'name category price description duration image');
+      return res.status(200).json({
+        success: true,
+        message: `You are already enrolled in ${subject.name}`,
+        data: {
+          student: getStudentProfileData(populatedStudent)
+        }
+      });
+    }
+
+    const fee = typeof subject.price === 'number' && subject.price > 0 ? subject.price : 2000;
+    const teacherName = subject.conductedBy?.name || 'Educo Teacher';
+
+    const chosenClassType = reqClassType || paymentDetails?.classType || student.classType || 'Physical';
+    const chosenClassDay = reqClassDay || paymentDetails?.classDay || 'Saturday';
+    const chosenClassTime = reqClassTime || paymentDetails?.classTime || '';
+    const chosenClassLocation = reqClassLocation || paymentDetails?.classLocation || (chosenClassType === 'Online' ? 'Online Portal' : 'Main Class Room');
+
+    // 1. Add to student.subjects
+    if (!student.subjects) student.subjects = [];
+    student.subjects.push(subject._id);
+
+    // 2. Add to student.subjectPrices
+    if (!student.subjectPrices) student.subjectPrices = [];
+    student.subjectPrices.push({
+      subjectId: subject._id,
+      price: fee
+    });
+
+    // 3. Add to student.enrolledSubjects
+    if (!student.enrolledSubjects) student.enrolledSubjects = [];
+    student.enrolledSubjects.push({
+      subjectId: subject._id,
+      subjectName: subject.name,
+      teacherName,
+      classType: chosenClassType,
+      classDay: chosenClassDay,
+      classTime: chosenClassTime,
+      classLocation: chosenClassLocation,
+      admissionFee: 0,
+      monthlyClassFee: fee,
+      totalFee: fee,
+      registrationDate: new Date(),
+      registrationStatus: 'Active',
+      paymentStatus: 'Paid',
+      enrolledAt: new Date()
+    });
+
+    if (chosenClassType) student.classType = chosenClassType;
+    if (chosenClassDay) student.classDay = chosenClassDay;
+    if (chosenClassTime) student.classTime = chosenClassTime;
+
+    // 4. Update comma-separated subject string
+    if (student.subject && student.subject.trim()) {
+      student.subject = `${student.subject.trim()}, ${subject.name}`;
+    } else {
+      student.subject = subject.name;
+    }
+
+    // 5. Update total fee
+    student.totalFee = Math.round(((student.totalFee || 0) + fee) * 100) / 100;
+    student.totalPrice = student.totalFee;
+
+    await student.save();
+
+    // 6. Record Payment in Payment collection
+    let createdPayment = null;
+    try {
+      const now = new Date();
+      const monthName = now.toLocaleString('en-US', { month: 'long' });
+      const last4 = paymentDetails?.cardNumber ? paymentDetails.cardNumber.replace(/\s+/g, '').slice(-4) : '4242';
+
+      createdPayment = await Payment.create({
+        studentId: student._id,
+        studentIdNumber: student.studentId,
+        subjects: [subject._id],
+        totalAmount: fee,
+        admissionFee: 0,
+        monthlyFee: fee,
+        paymentType: 'Monthly Fee',
+        paymentStatus: 'Paid',
+        month: monthName,
+        paymentMethod: paymentDetails?.method || `Card (**** ${last4})`,
+        paymentDate: now,
+        createdBy: null,
+        notes: `Online self-enrollment payment for ${subject.name}`
+      });
+      console.log(`[studentSelfEnrollSubject] Recorded Payment for student ${student.studentId} (${subject.name})`);
+    } catch (payErr) {
+      console.error('Error creating payment record in studentSelfEnrollSubject:', payErr);
+    }
+
+    // Sync 60% teacher commission from self-enrollment payment
+    try {
+      await syncTeacherCommissions();
+    } catch (syncErr) {
+      console.error('Error syncing teacher commissions after studentSelfEnrollSubject:', syncErr);
+    }
+
+    const populatedStudent = await Student.findById(student._id)
+      .populate('subjects', 'name category price description duration image')
+      .populate('subjectPrices.subjectId', 'name price');
+
+    res.status(200).json({
+      success: true,
+      message: `Enrolled successfully in ${subject.name}!`,
+      data: {
+        student: getStudentProfileData(populatedStudent),
+        payment: createdPayment
+      }
+    });
+  } catch (error) {
+    console.error('Error in studentSelfEnrollSubject:', error);
+    res.status(500).json({
+      success: false,
+      message: error.message || 'Failed to enroll in subject'
+    });
+  }
+};
+
+// @desc    Update student ID card fulfillment / delivery status
+// @route   PUT /api/students/:id/id-card-status
+// @access  Private (Staff)
+export const updateStudentIdCardStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body; // e.g. 'Delivered', 'Ready for pickup'
+    const student = await Student.findById(id);
+    if (!student) {
+      return res.status(404).json({ success: false, message: 'Student not found' });
+    }
+
+    const targetStatus = status || 'Delivered';
+    student.idCardStatus = targetStatus;
+
+    if (targetStatus === 'Delivered') {
+      student.idCardPaymentStatus = 'Paid';
+      if (!student.idCardDeliveryDetails) {
+        student.idCardDeliveryDetails = {};
+      }
+      student.idCardDeliveryDetails.deliveryStatus = 'Delivered';
+      student.idCardDeliveryDetails.deliveredAt = new Date();
+
+      const totalAmount = (student.idCardFee || 500) + (student.idCardDeliveryFee || 150);
+      const receiptNumber = student.idCardReceiptNumber || `REC-COD-${Date.now().toString().slice(-6)}`;
+      student.idCardReceiptNumber = receiptNumber;
+
+      // Check if payment already exists
+      const existingPay = await Payment.findOne({
+        studentId: student._id,
+        $or: [
+          { paymentType: 'ID card fee' },
+          { purpose: 'ID card fee' },
+          { receiptNumber: receiptNumber }
+        ]
+      });
+
+      const currentMonth = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][new Date().getMonth()];
+
+      if (existingPay) {
+        existingPay.paymentStatus = 'Paid';
+        existingPay.totalAmount = totalAmount;
+        existingPay.paymentMethod = 'Cash on delivery';
+        if (!existingPay.month) existingPay.month = currentMonth;
+        await existingPay.save();
+      } else {
+        await Payment.create({
+          studentId: student._id,
+          studentIdNumber: student.studentId,
+          subjects: student.subjects || [],
+          totalAmount,
+          month: currentMonth,
+          admissionFee: 0,
+          monthlyFee: 0,
+          paymentType: 'ID card fee',
+          purpose: 'ID card fee',
+          paymentStatus: 'Paid',
+          paymentMethod: 'Cash on delivery',
+          receiptNumber,
+          paymentDate: new Date(),
+          createdBy: req.user?._id || null,
+          notes: `Collected on delivery for ID card (${student.idCardNumber || student.studentId})`
+        });
+      }
+
+      // Record as institutional income (ExtraIncome)
+      await recordStudentIdCardIncome({
+        student,
+        amount: totalAmount,
+        paymentMethod: 'Cash on delivery',
+        receiptNumber: receiptNumber,
+        date: new Date()
+      });
+    }
+
+    await student.save();
+    return res.status(200).json({
+      success: true,
+      message: `ID card status updated to ${targetStatus}`,
+      data: student
+    });
+  } catch (error) {
+    console.error('Error updating ID card status:', error);
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// @desc    Request a student ID card (from student portal)
+// @desc    Request Student ID Card (Student self-service)
+// @route   POST /api/students/request-id-card
+// @access  Public / Student
+export const requestStudentIdCard = async (req, res) => {
+  try {
+    let student = null;
+    let token = null;
+
+    if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
+      token = req.headers.authorization.split(' ')[1];
+    }
+
+    if (token) {
+      try {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
+        if (decoded?.id) {
+          student = await Student.findById(decoded.id);
+        }
+      } catch (err) {
+        // Token error, continue to check body
+      }
+    }
+
+    if (!student && req.student?._id) {
+      student = await Student.findById(req.student._id);
+    }
+    if (!student && req.body._id) {
+      student = await Student.findById(req.body._id);
+    }
+    if (!student && req.body.studentId) {
+      student = await Student.findOne({ studentId: req.body.studentId });
+    }
+    if (!student && req.body.email) {
+      student = await Student.findOne({ email: req.body.email });
+    }
+
+    if (!student) {
+      return res.status(401).json({ success: false, message: 'Student identification required to request ID card' });
+    }
+
+    const { fulfillment = 'pickup', contactNumber, city, deliveryAddress, notes } = req.body;
+
+    student.idCardOption = 'no_card';
+    student.idCardNumber = ''; // Clear previous card number when requesting a new one
+    student.idCardStatus = 'Requested';
+    student.idCardRequested = true;
+    student.idCardRequestDate = new Date();
+    student.idCardFulfillment = fulfillment;
+    student.idCardRequestNotes = notes || '';
+
+    if (fulfillment === 'cod') {
+      student.idCardDeliveryDetails = {
+        contactNumber: contactNumber || student.mobile || student.guardianTelephone || '',
+        city: city || '',
+        deliveryAddress: deliveryAddress || student.guardianAddress || '',
+        deliveryStatus: 'Pending'
+      };
+      student.idCardPaymentStatus = 'Unpaid (COD)';
+    } else {
+      student.idCardPaymentStatus = 'Pending';
+    }
+
+    await student.save();
+
+    return res.status(200).json({
+      success: true,
+      message: 'Student ID card requested successfully. Administration will review and issue your card.',
+      data: getStudentProfileData(student)
+    });
+  } catch (error) {
+    console.error('Error requesting student ID card:', error);
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// @desc    Reset student ID card status (allows applying again)
+// @route   POST /api/students/reset-id-card
+// @access  Public / Student
+export const resetStudentIdCard = async (req, res) => {
+  try {
+    let student = null;
+    let token = null;
+
+    if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
+      token = req.headers.authorization.split(' ')[1];
+    }
+
+    if (token) {
+      try {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
+        if (decoded?.id) student = await Student.findById(decoded.id);
+      } catch (err) {}
+    }
+
+    if (!student && req.student?._id) student = await Student.findById(req.student._id);
+    if (!student && req.body._id) student = await Student.findById(req.body._id);
+    if (!student && req.body.studentId) student = await Student.findOne({ studentId: req.body.studentId });
+    if (!student && req.body.email) student = await Student.findOne({ email: req.body.email });
+
+    if (!student) {
+      return res.status(401).json({ success: false, message: 'Student identification required' });
+    }
+
+    student.idCardNumber = '';
+    student.idCardOption = 'no_card';
+    student.idCardStatus = 'None';
+    student.idCardRequested = false;
+    student.idCardRequestDate = null;
+    student.idCardRequestNotes = '';
+    student.idCardPaymentStatus = 'Not applicable';
+    student.idCardFulfillment = 'none';
+    student.idCardDeliveryDetails = undefined;
+
+    await student.save();
+
+    return res.status(200).json({
+      success: true,
+      message: 'Student ID card reset successfully. You can apply again.',
+      data: getStudentProfileData(student)
+    });
+  } catch (error) {
+    console.error('Error resetting student ID card:', error);
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
+

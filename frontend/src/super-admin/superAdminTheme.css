@@ -1,0 +1,79 @@
+@import '../styles/edvoraTheme.css';
+
+/* Violet Text & Soft Lavender Badges */
+.super-admin-theme main .text-indigo-600,
+.super-admin-theme main .text-indigo-700 {
+  color: #6D28D9;
+}
+
+.super-admin-theme main .bg-indigo-50 {
+  background-color: #EDE5F5;
+}
+
+/* Inputs, Selects & Textareas */
+.super-admin-theme main input:not([type="checkbox"]):not([type="radio"]),
+.super-admin-theme main select,
+.super-admin-theme main textarea {
+  border-color: #EDE5F5;
+  color: #352052;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.super-admin-theme main input:not([type="checkbox"]):not([type="radio"]):focus,
+.super-admin-theme main select:focus,
+.super-admin-theme main textarea:focus {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14);
+  outline: none;
+}
+
+/* Premium Tables */
+.super-admin-theme main table thead tr {
+  background-color: #F7F4FC;
+  border-bottom: 1px solid #EDE5F5;
+  color: #352052;
+}
+
+.super-admin-theme main table tbody tr {
+  border-color: #EDE5F5;
+  transition: background-color 0.12s ease;
+}
+
+.super-admin-theme main table tbody tr:hover {
+  background-color: #F7F4FC;
+}
+
+/* Progress & Chart Bars */
+.super-admin-theme main .h-2.bg-slate-100,
+.super-admin-theme main .h-2\.5.bg-slate-100 {
+  background-color: #EDE5F5;
+}
+
+.super-admin-theme main .h-2 .bg-indigo-600,
+.super-admin-theme main .h-2\.5 .bg-indigo-600 {
+  background: linear-gradient(90deg, #8B5CF6 0%, #6D28D9 100%);
+}
+
+/* Modal Backdrop Blur */
+.super-admin-theme main .fixed.inset-0 {
+  backdrop-filter: blur(4px);
+}
+
+/* Subtle Lavender Scrollbar */
+.super-admin-theme ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.super-admin-theme ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.super-admin-theme ::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.25);
+  border-radius: 9999px;
+}
+
+.super-admin-theme ::-webkit-scrollbar-thumb:hover {
+  background: rgba(109, 40, 217, 0.45);
+}

@@ -1,0 +1,3827 @@
+/* ==========================================================================
+   SalaryPage.css - Modern Professional UI Redesign
+   Educo Institute LMS - Admin Salary Management
+   Tokens: Primary #6D28D9, Hover #075985, Accent #8B5CF6, Soft Tint #E0F4FE
+   Font: Poppins (Google Fonts, weights 400, 500, 600, 700)
+   Semantic Colors: Green for Role pill & "Filter" button (#16a34a / #dcfce7)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+.salary-page {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1e293b;
+}
+
+.salary-main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.salary-content {
+  flex: 1;
+  padding: 1.5rem 1.75rem 2.5rem 1.75rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Ensure Poppins applies to form elements and tables */
+.salary-page input,
+.salary-page button,
+.salary-page select,
+.salary-page textarea,
+.salary-page table {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ==========================================================================
+   1. PAGE HEADER & BREADCRUMB
+   ========================================================================== */
+.salary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.salary-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.salary-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #64748b;
+  margin-bottom: 0.15rem;
+}
+
+.breadcrumb-root {
+  color: #64748b;
+}
+
+.breadcrumb-sep {
+  color: #94a3b8;
+  font-size: 0.75rem;
+}
+
+.breadcrumb-current {
+  color: #6D28D9;
+  font-weight: 600;
+}
+
+.salary-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.salary-subtitle {
+  color: #64748b;
+  font-size: 0.875rem;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.salary-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+/* Search Box: 40px height, comfortable width so placeholder is never cut off */
+.salary-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 260px;
+  height: 40px;
+}
+
+.salary-search-icon {
+  position: absolute;
+  left: 0.85rem;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.salary-search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 2rem 0 2.45rem;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 0.875rem;
+  color: #0f172a;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.salary-search-input::placeholder {
+  color: #94a3b8;
+}
+
+.salary-search-input:focus {
+  outline: none;
+  border-color: #6D28D9;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 0.65rem;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.search-clear-btn:hover {
+  color: #0f172a;
+}
+
+/* All Toolbar Action Buttons: Uniform 40px height, exact alignment & proportions */
+.btn-filter-solid-green,
+.btn-report-outlined,
+.btn-filtered-report-amber,
+.btn-add-commission-gradient,
+.btn-add-advance-amber,
+.btn-add-monthly-salary {
+  height: 40px !important;
+  min-height: 40px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  border-radius: 9px !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  text-decoration: none !important;
+  user-select: none !important;
+}
+
+/* 1. Filter Button: Clean Outline with Sky-Blue Active State */
+.btn-filter-solid-green {
+  padding: 0 1.1rem !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+.btn-filter-solid-green:hover {
+  background: var(--primary-soft, #EDE5F5) !important;
+  color: var(--primary, #6D28D9) !important;
+  border-color: var(--primary, #6D28D9) !important;
+  transform: translateY(-1px) !important;
+}
+
+.btn-filter-solid-green.active {
+  background: linear-gradient(135deg, var(--primary, #6D28D9) 0%, var(--primary-hover, #5B21B6) 100%) !important;
+  color: #ffffff !important;
+  border-color: var(--primary, #6D28D9) !important;
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.28) !important;
+}
+
+.btn-filter-solid-green.active:hover {
+  background: linear-gradient(135deg, var(--primary-hover, #5B21B6) 0%, var(--primary, #6D28D9) 100%) !important;
+  border-color: var(--primary-hover, #5B21B6) !important;
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.38) !important;
+  color: #ffffff !important;
+}
+
+.btn-filter-solid-green.active svg {
+  stroke: #ffffff !important;
+}
+
+.btn-filter-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.btn-filter-solid-green.active .btn-filter-count-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* 2. Generate Report Outlined Button */
+.btn-report-outlined {
+  padding: 0 1.1rem !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+.btn-report-outlined:hover:not(:disabled) {
+  background: #f8fafc !important;
+  color: #8B5CF6 !important;
+  border-color: #8B5CF6 !important;
+  transform: translateY(-1px) !important;
+}
+
+.btn-report-outlined:disabled {
+  border-color: #e2e8f0 !important;
+  color: #94a3b8 !important;
+  background: #f8fafc !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
+
+/* 3. Multi-Month Filtered Report Button */
+.btn-filtered-report-amber {
+  padding: 0 1.1rem !important;
+  background: #f59e0b !important;
+  color: #ffffff !important;
+  border: 1px solid #d97706 !important;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25) !important;
+}
+
+.btn-filtered-report-amber:hover:not(:disabled) {
+  background: #d97706 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* 4. Add Commission: Primary Dark Blue Action Button */
+.btn-add-commission-gradient {
+  padding: 0 1.2rem !important;
+  background: linear-gradient(135deg, var(--primary, #6D28D9) 0%, var(--primary-hover, #5B21B6) 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--primary, #6D28D9) !important;
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.28) !important;
+}
+
+.btn-add-commission-gradient:hover {
+  background: linear-gradient(135deg, var(--primary-hover, #5B21B6) 0%, var(--primary, #6D28D9) 100%) !important;
+  border-color: var(--primary-hover, #5B21B6) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.38) !important;
+}
+
+.btn-add-commission-gradient:active {
+  transform: translateY(0) !important;
+}
+
+/* 5. Add Advance: Warm Amber Action Button */
+.btn-add-advance-amber {
+  padding: 0 1.2rem !important;
+  background: #fffbeb !important;
+  color: #b45309 !important;
+  border: 1.5px solid #f59e0b !important;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.12) !important;
+}
+
+.btn-add-advance-amber:hover {
+  background: #fef3c7 !important;
+  border-color: #d97706 !important;
+  color: #92400e !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2) !important;
+}
+
+.btn-add-advance-amber:active {
+  transform: translateY(0) !important;
+}
+
+/* 6. Add Monthly Salary: Primary Dark Blue Action Button */
+.btn-add-monthly-salary {
+  padding: 0 1.35rem !important;
+  background: linear-gradient(135deg, var(--primary, #6D28D9) 0%, var(--primary-hover, #5B21B6) 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--primary, #6D28D9) !important;
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.28) !important;
+  font-weight: 700 !important;
+}
+
+.btn-add-monthly-salary:hover {
+  background: linear-gradient(135deg, var(--primary-hover, #5B21B6) 0%, var(--primary, #6D28D9) 100%) !important;
+  border-color: var(--primary-hover, #5B21B6) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.38) !important;
+}
+
+.btn-add-monthly-salary:active {
+  transform: translateY(0) !important;
+}
+
+.btn-filter-solid-green:focus-visible,
+.btn-report-outlined:focus-visible,
+.btn-add-commission-gradient:focus-visible,
+.btn-add-advance-amber:focus-visible,
+.btn-add-monthly-salary:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.35) !important;
+}
+
+html.dark .salary-search-input {
+  background: #241044;
+  border-color: #352052;
+  color: #f8fafc;
+}
+
+html.dark .btn-filter-solid-green,
+html.dark .btn-report-outlined {
+  background: #241044 !important;
+  border-color: #352052 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .btn-filter-solid-green:hover,
+html.dark .btn-report-outlined:hover:not(:disabled) {
+  background: #1e293b !important;
+  color: #8B5CF6 !important;
+  border-color: #8B5CF6 !important;
+}
+
+html.dark .btn-filter-solid-green.active {
+  background: linear-gradient(135deg, var(--primary, #6D28D9) 0%, var(--primary-hover, #5B21B6) 100%) !important;
+  border-color: var(--primary, #6D28D9) !important;
+  color: #ffffff !important;
+}
+
+html.dark .btn-add-advance-amber {
+  background: #3B2A0F !important;
+  border-color: #B45309 !important;
+  color: #FCD34D !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.dark .btn-add-advance-amber:hover {
+  background: #4C3512 !important;
+}
+
+/* ==========================================================================
+   NAVIGATION TABS: ALL SALARIES vs DUE SALARIES
+   ========================================================================== */
+.salary-tabs-container {
+  margin: 1.25rem 0 1.25rem 0;
+}
+
+.salary-page-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 2px solid #e2e8f0;
+  padding: 0 0.25rem 0.65rem 0.25rem;
+  flex-wrap: wrap;
+}
+
+.salary-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1.25rem;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.salary-tab-btn:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.salary-tab-btn.active {
+  background: linear-gradient(135deg, #6D28D9 0%, #5B21B6 100%);
+  color: #ffffff;
+  border-color: #5B21B6;
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.28);
+}
+
+.salary-tab-btn.active:hover {
+  background: linear-gradient(135deg, #0d5ca0 0%, #0a4679 100%);
+  border-color: #6D28D9;
+  color: #ffffff;
+}
+
+.salary-tab-btn.active svg {
+  stroke: #ffffff;
+}
+
+.salary-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.salary-tab-btn.active .salary-tab-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.salary-tab-badge.salary-tab-badge-warning.has-dues {
+  background: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.salary-tab-btn.active .salary-tab-badge.salary-tab-badge-warning.has-dues {
+  background: #ffffff;
+  color: #dc2626;
+  border-color: #ffffff;
+}
+
+/* ==========================================================================
+   DUE SALARY VIEW STYLES
+   ========================================================================== */
+.due-salary-tab-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Mini Stats Bar */
+.due-salaries-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.due-stat-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
+.due-stat-box:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+}
+
+.due-stat-box.stat-box-danger {
+  background: #fffafa;
+  border-color: #fecaca;
+}
+
+.due-stat-box.stat-box-success {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.due-stat-box.stat-box-primary {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+}
+
+.due-stat-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.due-stat-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.due-stat-lbl {
+  font-size: 0.775rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #64748b;
+  letter-spacing: 0.02em;
+}
+
+.due-stat-num {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.due-stat-sub {
+  font-size: 0.725rem;
+  color: #64748b;
+}
+
+/* Due Toolbar */
+.due-toolbar-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.85rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.due-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.due-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.due-filter-select-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.due-filter-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.due-theme-select {
+  min-width: 140px;
+  height: 38px;
+}
+
+.due-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 220px;
+  height: 38px;
+}
+
+.due-search-icon {
+  position: absolute;
+  left: 0.75rem;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.due-search-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 1.8rem 0 2.2rem;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #0f172a;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.due-search-input:focus {
+  outline: none;
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+/* Due Empty State */
+.due-empty-state {
+  padding: 3rem 1.5rem !important;
+  text-align: center;
+}
+
+/* Due Table Cell Badges */
+.salary-cell-dash {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.salary-month-pill {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.salary-due-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.salary-due-status-pill .due-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #dc2626;
+  display: inline-block;
+}
+
+.btn-pay-due-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.1rem;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+  border: 1px solid #16a34a;
+  border-radius: 8px;
+  font-size: 0.825rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+  white-space: nowrap;
+}
+
+.btn-pay-due-action:hover {
+  background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.35);
+}
+
+.btn-pay-due-action:active {
+  transform: translateY(0);
+}
+
+/* Dark Mode Extensions for Tabs and Due View */
+html.dark .salary-page-tabs {
+  border-bottom-color: #352052;
+}
+
+html.dark .salary-tab-btn {
+  background: #241044;
+  border-color: #352052;
+  color: #94a3b8;
+}
+
+html.dark .salary-tab-btn:hover {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+html.dark .salary-tab-btn.active {
+  background: linear-gradient(135deg, #6D28D9 0%, #5B21B6 100%);
+  color: #ffffff;
+  border-color: #6D28D9;
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.35);
+}
+
+html.dark .salary-tab-badge {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+html.dark .due-stat-box {
+  background: #241044;
+  border-color: #352052;
+}
+
+html.dark .due-stat-box.stat-box-danger {
+  background: #1e1518;
+  border-color: #4a2024;
+}
+
+html.dark .due-stat-box.stat-box-success {
+  background: #122219;
+  border-color: #1a422b;
+}
+
+html.dark .due-stat-box.stat-box-primary {
+  background: #111e30;
+  border-color: #1d3b5e;
+}
+
+html.dark .due-toolbar-card {
+  background: #241044;
+  border-color: #352052;
+}
+
+html.dark .due-filter-label {
+  color: #94a3b8;
+}
+
+html.dark .due-search-input {
+  background: #0f172a;
+  border-color: #352052;
+  color: #f8fafc;
+}
+
+html.dark .salary-month-pill {
+  background: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+/* ==========================================================================
+   2. SUMMARY CARDS ROW (Circular Tint Badges)
+   ========================================================================== */
+.salary-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.salary-stat-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.salary-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+}
+
+.stat-card-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.badge-primary {
+  background: #E0F4FE;
+  color: #6D28D9;
+}
+
+.badge-green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.badge-accent {
+  background: #e0f2fe;
+  color: #8B5CF6;
+}
+
+.stat-card-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.stat-card-label {
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.2rem;
+}
+
+.stat-card-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-card-subtext {
+  font-size: 0.775rem;
+  color: #94a3b8;
+  margin-top: 0.2rem;
+}
+
+/* ==========================================================================
+   3. FILTER SECTION: MONTH, EMPLOYEE NAME & ROLE DROPDOWNS
+   ========================================================================== */
+.btn-filter-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #16a34a;
+  font-size: 0.725rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+.salary-filters-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  border: 1px solid #e2e8f0;
+  animation: filterSlideDown 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes filterSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.salary-filters-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid #f1f5f9;
+  flex-wrap: wrap;
+}
+
+.filters-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.filters-icon-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #E0F4FE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.filters-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.filters-card-subtitle {
+  font-size: 0.8125rem;
+  color: #64748b;
+  margin: 0.15rem 0 0;
+}
+
+.filters-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filters-count-pill {
+  font-size: 0.8125rem;
+  color: #475569;
+  background: #f8fafc;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+}
+
+.btn-reset-filters-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-reset-filters-chip:hover {
+  background: #fecaca;
+  transform: translateY(-1px);
+}
+
+/* Filter Dropdowns Grid - 6 Controls */
+.salary-filters-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.95rem;
+}
+
+@media (max-width: 1400px) {
+  .salary-filters-controls-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .salary-filters-controls-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .salary-filters-controls-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.filter-dropdown-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.filter-dropdown-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.filter-select-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.salary-filter-select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding: 0.6875rem 2.25rem 0.6875rem 0.95rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  outline: none;
+  font-family: inherit;
+}
+
+.salary-filter-select:hover {
+  border-color: #94a3b8;
+}
+
+.salary-filter-select:focus {
+  border-color: #6D28D9;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+}
+
+.salary-filter-select.is-active {
+  border-color: #6D28D9;
+  background: #f0f9ff;
+  color: #6D28D9;
+  font-weight: 600;
+}
+
+.filter-chevron-icon {
+  position: absolute;
+  right: 0.85rem;
+  pointer-events: none;
+  color: #64748b;
+}
+
+/* Active Chips Row */
+.salary-active-chips-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed #e2e8f0;
+  flex-wrap: wrap;
+}
+
+.active-chips-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.active-chips-list {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-active-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  background: #E0F4FE;
+  color: #6D28D9;
+  border: 1px solid #bae6fd;
+  border-radius: 6px;
+  font-size: 0.775rem;
+}
+
+.filter-active-chip button {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  line-height: 1;
+  color: #6D28D9;
+  cursor: pointer;
+  padding: 0 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.filter-active-chip button:hover {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+.btn-clear-all-text {
+  background: none;
+  border: none;
+  color: #dc2626;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 2px 4px;
+}
+
+.btn-clear-all-text:hover {
+  color: #b91c1c;
+}
+
+.months-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.month-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-size: 0.8125rem;
+  border: 1px solid #e2e8f0;
+}
+
+.month-checkbox-label:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.month-checkbox-label:has(input[type="checkbox"]:checked) {
+  background: #E0F4FE;
+  border-color: #8B5CF6;
+}
+
+.month-checkbox-label input[type="checkbox"]:checked + span {
+  color: #6D28D9;
+  font-weight: 600;
+}
+
+.month-checkbox-label input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+  accent-color: #6D28D9;
+  flex-shrink: 0;
+}
+
+.month-checkbox-label span {
+  color: #475569;
+  font-weight: 500;
+  user-select: none;
+}
+
+.selected-months-info {
+  display: flex;
+  align-items: center;
+  padding: 0.55rem 0.85rem;
+  background: #E0F4FE;
+  border-radius: 8px;
+  border: 1px solid #bae6fd;
+  font-size: 0.775rem;
+  color: #6D28D9;
+  margin-top: 0.75rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   4. COMMISSION FORM (Add / Edit)
+   ========================================================================== */
+.commission-form-container {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.commission-form-container h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 1.25rem 0;
+}
+
+.commission-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-weight: 500;
+  color: #334155;
+  font-size: 0.8125rem;
+}
+
+.form-group .required {
+  color: #dc2626;
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: #0f172a;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #6D28D9;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+}
+
+.form-hint {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 0.25rem;
+}
+
+.error-message {
+  background: #fef2f2;
+  color: #dc2626;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  border: 1px solid #fecaca;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.cancel-btn {
+  padding: 0.65rem 1.35rem;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancel-btn:hover {
+  background: #f1f5f9;
+}
+
+.submit-btn {
+  padding: 0.65rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  background: #6D28D9;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(109, 40, 217, 0.25);
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #075985;
+}
+
+.submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   5. TABLE CARD (rounded ~18px, subtle border, soft shadow, sticky header)
+   ========================================================================== */
+.salary-table-card {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+}
+
+.table-responsive-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.salary-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.salary-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #f8fafc;
+}
+
+.salary-table th {
+  padding: 0.95rem 1.15rem;
+  font-size: 0.725rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  border-bottom: 1.5px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.salary-table th.th-amount {
+  text-align: right;
+  padding-right: 1.25rem;
+}
+
+.salary-table th.th-actions {
+  text-align: right;
+  padding-right: 1.25rem;
+}
+
+.salary-table td {
+  padding: 0.95rem 1.15rem;
+  font-size: 0.875rem;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  background: #ffffff;
+  transition: background-color 0.15s ease;
+}
+
+.salary-table tbody tr:hover td {
+  background: #f8fafc;
+}
+
+/* Employee Name with Circular Initials Avatar (Solid Ocean Blue) */
+.td-employee {
+  min-width: 240px;
+}
+
+.salary-employee-cell,
+.salary-table .employee-info-cell {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 1.15rem !important;
+  white-space: nowrap !important;
+}
+
+.salary-employee-avatar,
+.salary-table .employee-initials-avatar {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  border-radius: 50% !important;
+  background: #148de4 !important;
+  color: #ffffff !important;
+  font-size: 0.875rem !important;
+  font-weight: 700 !important;
+  display: inline-flex;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.salary-employee-avatar.avatar-hidden,
+.salary-employee-avatar[style*="display: none"] {
+  display: none !important;
+}
+
+.salary-employee-avatar-img {
+  object-fit: cover !important;
+}
+
+.salary-employee-name,
+.salary-table .employee-name-text {
+  font-weight: 700 !important;
+  color: #071d3a !important;
+  font-size: 0.95rem !important;
+  letter-spacing: -0.01em !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+}
+
+/* Role: Pill badge with small dot (green tint background) */
+.td-role {
+  white-space: nowrap;
+}
+
+.role-pill-green {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid #bbf7d0;
+}
+
+.role-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+/* Amount Cells: Right-aligned, Tabular Numbers */
+.td-amount {
+  text-align: right;
+  padding-right: 1.25rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.currency-prefix {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-right: 0.15rem;
+}
+
+.td-commission {
+  color: #6D28D9;
+  font-weight: 600;
+}
+
+/* Advance Column Styles */
+.th-advance {
+  min-width: 120px;
+}
+
+.td-advance {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.advance-figure-red {
+  color: #dc2626 !important;
+  font-weight: 700 !important;
+}
+
+/* Total Salary Column: Bold Primary Color */
+.td-total-salary {
+  font-weight: 700;
+  color: #6D28D9;
+}
+
+.bold-total-figure {
+  font-size: 0.925rem;
+  font-weight: 700;
+  color: #6D28D9;
+}
+
+/* Commission Months Chips List */
+.td-months {
+  max-width: 320px;
+}
+
+.commission-chips-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.commission-month-chip {
+  display: inline-block;
+  background: #E0F4FE;
+  color: #6D28D9;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.725rem;
+  font-weight: 600;
+  border: 1px solid #bae6fd;
+  white-space: nowrap;
+}
+
+.no-commissions-text {
+  color: #94a3b8;
+  font-size: 0.8125rem;
+  font-style: italic;
+}
+
+/* Action: "Edit" Button (tint background, fills solid primary on hover) */
+.td-actions {
+  text-align: right;
+  padding-right: 1.25rem;
+  white-space: nowrap;
+}
+
+.btn-action-edit-tint {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.95rem;
+  border-radius: 7px;
+  background: #E0F4FE;
+  color: #6D28D9;
+  border: 1px solid #bae6fd;
+  font-size: 0.775rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-action-edit-tint:hover {
+  background: #6D28D9;
+  color: #ffffff;
+  border-color: #6D28D9;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(109, 40, 217, 0.25);
+}
+
+.btn-action-edit-tint:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #8B5CF6;
+}
+
+/* ==========================================================================
+   6. TOTAL ROW (Visually distinct background, bold "Total" spanning columns)
+   ========================================================================== */
+.total-highlight-row td {
+  background: #f1f5f9 !important;
+  border-top: 2px solid #cbd5e1;
+  border-bottom: none;
+  padding: 1.15rem 1.15rem;
+}
+
+.total-title-cell {
+  vertical-align: middle;
+}
+
+.total-badge-label {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0f172a;
+  margin-right: 0.45rem;
+}
+
+.total-desc-label {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.total-sum-cell {
+  text-align: right;
+  padding-right: 1.25rem;
+  white-space: nowrap;
+}
+
+.total-sum-figure {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #6D28D9;
+  font-variant-numeric: tabular-nums;
+}
+
+.total-empty-cell {
+  width: 90px;
+}
+
+/* ==========================================================================
+   7. LOADING SKELETONS & EMPTY STATES
+   ========================================================================== */
+.table-skeleton-wrapper {
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.skeleton-cell {
+  height: 20px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: skeletonPulse 1.5s infinite;
+}
+
+.w-15 { width: 15%; }
+.w-20 { width: 20%; }
+
+@keyframes skeletonPulse {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.empty-state-modern {
+  padding: 4rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-icon-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.empty-state-modern h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.35rem 0;
+}
+
+.empty-state-modern p {
+  font-size: 0.875rem;
+  color: #64748b;
+  max-width: 440px;
+  margin: 0 0 1.25rem 0;
+  line-height: 1.5;
+}
+
+.btn-clear-search-pill {
+  padding: 0.55rem 1.15rem;
+  background: #ffffff;
+  color: #6D28D9;
+  border: 1.5px solid #6D28D9;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-clear-search-pill:hover {
+  background: #E0F4FE;
+}
+
+/* ==========================================================================
+   8. MODALS (Edit Monthly Commissions Modal)
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal-overlay .commission-form-container {
+  max-width: 540px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: 0;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+  animation: modalSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.existing-commissions-section {
+  margin-bottom: 1.25rem;
+  padding: 1.15rem;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.existing-commissions-section h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.75rem 0;
+}
+
+.commissions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.commission-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.85rem;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  gap: 0.75rem;
+}
+
+.commission-month {
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 0.845rem;
+  flex: 1;
+}
+
+.commission-amount-value {
+  font-weight: 600;
+  color: #6D28D9;
+  font-size: 0.875rem;
+}
+
+.delete-commission-btn {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-size: 1rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-commission-btn:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   STATUS BADGES & PAY SALARY ACTION BUTTONS
+   ========================================================================== */
+.status-badge-paid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: 9999px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.775rem;
+  font-weight: 600;
+  border: 1px solid #bbf7d0;
+  letter-spacing: 0.01em;
+}
+
+.status-badge-unpaid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.32rem 0.85rem;
+  border-radius: 9999px;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 0.775rem;
+  font-weight: 600;
+  border: 1px solid #ffedd5;
+  letter-spacing: 0.01em;
+}
+
+.salary-actions-group {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-action-pay-green {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.95rem;
+  border-radius: 7px;
+  background: #16a34a;
+  color: #ffffff;
+  border: none;
+  font-size: 0.775rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-action-pay-green:hover {
+  background: #15803d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.35);
+}
+
+.btn-action-pay-green .pay-btn-icon {
+  font-size: 0.85rem;
+}
+
+.btn-action-paid-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.38rem 0.95rem;
+  border-radius: 7px;
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  font-size: 0.775rem;
+  font-weight: 600;
+  cursor: default;
+}
+
+.btn-action-slip-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #6D28D9;
+  border: 1.5px solid #6D28D9;
+  font-size: 0.775rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(109, 40, 217, 0.08);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-action-slip-download:hover {
+  background: #E0F4FE;
+  color: #075985;
+  border-color: #075985;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(109, 40, 217, 0.2);
+}
+
+.btn-action-slip-download:active {
+  transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   PAY SALARY MODAL (Bank Transfer & Cheque Confirmation)
+   ========================================================================== */
+.pay-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1.25rem;
+}
+
+.pay-salary-modal {
+  background: #ffffff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 530px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  padding: 2rem 2.25rem;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.pay-salary-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.pay-salary-modal::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.pay-salary-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.pay-modal-error-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.pay-modal-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.pay-section-heading {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 0.85rem 0;
+}
+
+/* Breakdown rows */
+.breakdown-rows-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.breakdown-label-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.breakdown-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #334155;
+}
+
+.breakdown-sublabel {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.breakdown-val {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.breakdown-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 0.5rem 0;
+}
+
+.breakdown-total-row {
+  align-items: center;
+}
+
+.breakdown-total-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.breakdown-total-val {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #6D28D9;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Teacher Classes & Revenue Breakdown in Modal */
+.teacher-classes-income-box {
+  margin-top: 1.25rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+}
+
+.teacher-classes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.classes-header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.825rem;
+  font-weight: 700;
+  color: #6D28D9;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.classes-total-income-pill {
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #E0F4FE;
+  color: #6D28D9;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  border: 1px solid #BAE6FD;
+}
+
+.classes-income-table-wrapper {
+  overflow-x: auto;
+}
+
+.classes-income-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.825rem;
+}
+
+.classes-income-table th {
+  text-align: left;
+  font-weight: 600;
+  color: #64748b;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid #cbd5e1;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.classes-income-table td {
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+}
+
+.class-subject-text {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.class-type-badge-sm {
+  margin-left: 0.4rem;
+  font-size: 0.7rem;
+  background: #f1f5f9;
+  color: #64748b;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.class-grade-pill {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  background: #eff6ff;
+  color: #6D28D9;
+  border: 1px solid #dbeafe;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.class-income-num {
+  font-weight: 700;
+  color: #6D28D9;
+}
+
+.classes-footer-title {
+  font-weight: 700;
+  color: #334155;
+  padding-top: 0.65rem !important;
+}
+
+.classes-footer-val {
+  font-weight: 800;
+  color: #6D28D9;
+  padding-top: 0.65rem !important;
+}
+
+.class-teacher-share-num {
+  font-weight: 700;
+  color: #16a34a;
+}
+
+.classes-footer-share-val {
+  font-weight: 800;
+  color: #16a34a;
+  padding-top: 0.65rem !important;
+}
+
+.classes-income-loading,
+.classes-income-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.25rem 0.5rem;
+  font-size: 0.825rem;
+  color: #64748b;
+}
+
+.classes-mini-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #cbd5e1;
+  border-top-color: #6D28D9;
+  border-radius: 50%;
+  animation: advanceSpin 0.6s linear infinite;
+}
+
+/* Payment Methods Grid */
+.payment-methods-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.payment-method-card {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 1.2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  user-select: none;
+}
+
+.payment-method-card:hover {
+  border-color: #8B5CF6;
+  background: #f8fafc;
+}
+
+.payment-method-card.is-selected {
+  background: #f0f9ff;
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 1px #8B5CF6;
+}
+
+.method-card-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.payment-method-card.is-selected .method-card-icon-circle {
+  background: #8B5CF6;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
+}
+
+.method-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.method-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.method-desc {
+  font-size: 0.775rem;
+  color: #64748b;
+}
+
+/* Bank Account Banner */
+.employee-bank-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.bank-banner-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6D28D9;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.bank-banner-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.bank-banner-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.bank-banner-account {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* Form Fields */
+.pay-method-fields-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pay-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pay-form-two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.pay-input-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.required-star {
+  color: #dc2626;
+}
+
+.pay-modal-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.pay-modal-input::placeholder {
+  color: #94a3b8;
+}
+
+.pay-modal-input:focus {
+  outline: none;
+  border-color: #6D28D9;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+}
+
+/* Modal Footer */
+.pay-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.btn-pay-cancel {
+  padding: 0.7rem 1.75rem;
+  border-radius: 9px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-pay-cancel:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.btn-pay-confirm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.75rem;
+  border-radius: 9px;
+  border: none;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-pay-confirm:hover:not(:disabled) {
+  background: #15803d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+}
+
+.btn-pay-confirm:disabled,
+.btn-pay-cancel:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   DARK MODE OVERRIDES — SalaryPage
+   ========================================================================== */
+
+html.dark .salary-page {
+  background: #16082D;
+  color: #E8EEF8;
+}
+
+html.dark .salary-content {
+  background: #16082D;
+}
+
+/* Page header text */
+html.dark .salary-title {
+  color: #E8EEF8 !important;
+}
+
+html.dark .salary-subtitle {
+  color: #7B93B3 !important;
+}
+
+html.dark .salary-breadcrumb,
+html.dark .breadcrumb-root {
+  color: #7B93B3 !important;
+}
+
+html.dark .breadcrumb-current {
+  color: #8B5CF6 !important;
+}
+
+/* Search input */
+html.dark .salary-search-input {
+  background: #1e2c42 !important;
+  border-color: #352052 !important;
+  color: #E8EEF8 !important;
+}
+
+html.dark .salary-search-input::placeholder {
+  color: #4d6580 !important;
+}
+
+html.dark .salary-search-input:focus {
+  border-color: #8B5CF6 !important;
+  box-shadow: 0 0 0 3px rgba(77, 163, 255, 0.15) !important;
+}
+
+html.dark .search-clear-btn {
+  color: #7B93B3 !important;
+}
+
+/* Generate Report outlined button */
+html.dark .btn-report-outlined {
+  background: #1e2c42 !important;
+  color: #8B5CF6 !important;
+  border-color: #8B5CF6 !important;
+}
+
+html.dark .btn-report-outlined:hover:not(:disabled) {
+  background: #352052 !important;
+  color: #7bc8ff !important;
+  border-color: #7bc8ff !important;
+}
+
+html.dark .btn-report-outlined:disabled {
+  background: #241044 !important;
+  color: #3d5470 !important;
+  border-color: #352052 !important;
+}
+
+/* Summary stat cards */
+html.dark .salary-stat-card {
+  background: #241044 !important;
+  border-color: #352052 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.dark .stat-card-label {
+  color: #7B93B3 !important;
+}
+
+html.dark .stat-card-value {
+  color: #E8EEF8 !important;
+}
+
+html.dark .stat-card-subtext {
+  color: #4d6580 !important;
+}
+
+html.dark .badge-primary {
+  background: #352052 !important;
+  color: #8B5CF6 !important;
+}
+
+html.dark .badge-green {
+  background: #0d2e1e !important;
+  color: #4ADE9A !important;
+}
+
+html.dark .badge-accent {
+  background: #0d2035 !important;
+  color: #60C3FF !important;
+}
+
+/* Filter section */
+html.dark .filter-section {
+  background: #241044 !important;
+  border-color: #352052 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.dark .filter-header-row {
+  border-bottom-color: #352052 !important;
+}
+
+html.dark .filter-sec-title {
+  color: #E8EEF8 !important;
+}
+
+html.dark .filter-sec-desc {
+  color: #7B93B3 !important;
+}
+
+html.dark .clear-filter-btn {
+  background: #1e2c42 !important;
+  color: #8B5CF6 !important;
+  border-color: #352052 !important;
+}
+
+html.dark .clear-filter-btn:hover {
+  background: #352052 !important;
+  color: #7bc8ff !important;
+}
+
+html.dark .month-checkbox-label {
+  background: #1e2c42 !important;
+  border-color: #352052 !important;
+  color: #B8C8E0 !important;
+}
+
+html.dark .month-checkbox-label span {
+  color: #B8C8E0 !important;
+}
+
+html.dark .month-checkbox-label:hover {
+  background: #352052 !important;
+  border-color: #2a4060 !important;
+}
+
+html.dark .month-checkbox-label:has(input[type="checkbox"]:checked) {
+  background: #352052 !important;
+  border-color: #8B5CF6 !important;
+}
+
+html.dark .month-checkbox-label input[type="checkbox"]:checked + span {
+  color: #8B5CF6 !important;
+}
+
+html.dark .selected-months-info {
+  background: #352052 !important;
+  border-color: #352052 !important;
+  color: #8B5CF6 !important;
+}
+
+/* Commission form */
+html.dark .commission-form-container {
+  background: #241044 !important;
+  border-color: #352052 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.dark .commission-form-container h2 {
+  color: #E8EEF8 !important;
+}
+
+html.dark .form-group label {
+  color: #B8C8E0 !important;
+}
+
+html.dark .form-group input,
+html.dark .form-group select {
+  background: #1e2c42 !important;
+  border-color: #352052 !important;
+  color: #E8EEF8 !important;
+}
+
+html.dark .form-group input:focus,
+html.dark .form-group select:focus {
+  border-color: #8B5CF6 !important;
+  box-shadow: 0 0 0 3px rgba(77, 163, 255, 0.15) !important;
+}
+
+html.dark .form-hint {
+  color: #4d6580 !important;
+}
+
+html.dark .cancel-btn {
+  background: #1e2c42 !important;
+  border-color: #352052 !important;
+  color: #B8C8E0 !important;
+}
+
+html.dark .cancel-btn:hover {
+  background: #352052 !important;
+}
+
+/* Salary table card */
+html.dark .salary-table-card {
+  background: #241044 !important;
+  border-color: #352052 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.dark .salary-table thead {
+  background: #0e1929 !important;
+}
+
+html.dark .salary-table th {
+  color: #7B93B3 !important;
+  border-bottom-color: #352052 !important;
+}
+
+/* CRITICAL: table td white background causes hidden text */
+html.dark .salary-table td {
+  background: #241044 !important;
+  color: #B8C8E0 !important;
+  border-bottom-color: #1a2840 !important;
+}
+
+html.dark .salary-table tbody tr:hover td {
+  background: #1a2840 !important;
+}
+
+html.dark .employee-name-text {
+  color: #E8EEF8 !important;
+}
+
+html.dark .currency-prefix {
+  color: #7B93B3 !important;
+}
+
+html.dark .td-amount {
+  color: #B8C8E0 !important;
+}
+
+html.dark .td-commission {
+  color: #8B5CF6 !important;
+}
+
+html.dark .td-total-salary,
+html.dark .bold-total-figure,
+html.dark .total-sum-figure {
+  color: #8B5CF6 !important;
+}
+
+html.dark .role-pill-green {
+  background: #0d2e1e !important;
+  color: #4ADE9A !important;
+  border-color: #1a4d32 !important;
+}
+
+html.dark .commission-month-chip {
+  background: #352052 !important;
+  color: #8B5CF6 !important;
+  border-color: #352052 !important;
+}
+
+html.dark .no-commissions-text {
+  color: #4d6580 !important;
+}
+
+html.dark .btn-action-edit-tint {
+  background: #352052 !important;
+  color: #8B5CF6 !important;
+  border-color: #352052 !important;
+}
+
+html.dark .btn-action-edit-tint:hover {
+  background: #8B5CF6 !important;
+  color: #ffffff !important;
+  border-color: #8B5CF6 !important;
+}
+
+/* Total row */
+html.dark .total-highlight-row td {
+  background: #0e1929 !important;
+  border-top-color: #352052 !important;
+}
+
+html.dark .total-badge-label {
+  color: #E8EEF8 !important;
+}
+
+html.dark .total-desc-label {
+  color: #7B93B3 !important;
+}
+
+/* Skeletons */
+html.dark .skeleton-row {
+  border-bottom-color: #1a2840 !important;
+}
+
+html.dark .skeleton-cell {
+  background: linear-gradient(90deg, #1e2c42 25%, #352052 50%, #1e2c42 75%) !important;
+  background-size: 200% 100% !important;
+}
+
+/* Empty state */
+html.dark .empty-icon-circle {
+  background: #1e2c42 !important;
+}
+
+html.dark .empty-state-modern h3 {
+  color: #E8EEF8 !important;
+}
+
+html.dark .empty-state-modern p {
+  color: #7B93B3 !important;
+}
+
+html.dark .btn-clear-search-pill {
+  background: #1e2c42 !important;
+  color: #8B5CF6 !important;
+  border-color: #8B5CF6 !important;
+}
+
+html.dark .btn-clear-search-pill:hover {
+  background: #352052 !important;
+}
+
+/* Modal */
+html.dark .modal-overlay {
+  background: rgba(0, 0, 0, 0.75) !important;
+}
+
+html.dark .existing-commissions-section {
+  background: #0e1929 !important;
+  border-color: #352052 !important;
+}
+
+html.dark .existing-commissions-section h3 {
+  color: #E8EEF8 !important;
+}
+
+html.dark .commission-item {
+  background: #1e2c42 !important;
+  border-color: #352052 !important;
+}
+
+html.dark .commission-month {
+  color: #E8EEF8 !important;
+}
+
+html.dark .commission-amount-value {
+  color: #8B5CF6 !important;
+}
+
+html.dark .delete-commission-btn {
+  background: #2a1010 !important;
+  color: #F87171 !important;
+}
+
+html.dark .delete-commission-btn:hover {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   9. RESPONSIVENESS
+   ========================================================================== */
+@media (max-width: 900px) {
+  .salary-content {
+    padding: 1rem;
+  }
+
+  .salary-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .salary-header-actions {
+    width: 100%;
+  }
+
+  .salary-search {
+    flex: 1;
+  }
+
+  .btn-filter-solid-green,
+  .btn-report-outlined,
+  .btn-add-commission-gradient,
+  .btn-add-advance-amber {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+@media (max-width: 860px) {
+  .salary-filters-controls-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .salary-filters-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filters-header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Dark mode for filter dropdowns */
+html.dark .salary-filters-card {
+  background: #241044 !important;
+  border-color: #352052 !important;
+}
+
+html.dark .salary-filters-header {
+  border-bottom-color: #352052 !important;
+}
+
+html.dark .filters-card-title {
+  color: #E8EEF8 !important;
+}
+
+html.dark .filters-card-subtitle {
+  color: #7B93B3 !important;
+}
+
+html.dark .filter-dropdown-label {
+  color: #B8C8E0 !important;
+}
+
+html.dark .salary-filter-select {
+  background: #1e2c42 !important;
+  border-color: #352052 !important;
+  color: #E8EEF8 !important;
+}
+
+html.dark .salary-filter-select:hover {
+  border-color: #8B5CF6 !important;
+}
+
+html.dark .salary-filter-select.is-active {
+  background: #352052 !important;
+  border-color: #8B5CF6 !important;
+  color: #8B5CF6 !important;
+}
+
+html.dark .filter-chevron-icon {
+  color: #7B93B3 !important;
+}
+
+html.dark .filters-count-pill {
+  background: #1e2c42 !important;
+  border-color: #352052 !important;
+  color: #B8C8E0 !important;
+}
+
+html.dark .salary-active-chips-row {
+  border-top-color: #352052 !important;
+}
+
+html.dark .active-chips-label {
+  color: #7B93B3 !important;
+}
+
+html.dark .filter-active-chip {
+  background: #352052 !important;
+  border-color: #352052 !important;
+  color: #8B5CF6 !important;
+}
+
+html.dark .filter-active-chip button {
+  color: #8B5CF6 !important;
+}
+
+/* Pay Salary Modal & Badges Dark Mode */
+html.dark .status-badge-paid {
+  background: #0d2e1e !important;
+  color: #4ADE9A !important;
+  border-color: #1a4d32 !important;
+}
+
+html.dark .status-badge-unpaid {
+  background: #2a1b0e !important;
+  color: #FB923C !important;
+  border-color: #432818 !important;
+}
+
+html.dark .btn-action-paid-pill {
+  background: #0d2e1e !important;
+  color: #4ADE9A !important;
+  border-color: #1a4d32 !important;
+}
+
+html.dark .pay-salary-modal {
+  background: #241044 !important;
+  border: 1px solid #352052 !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6) !important;
+}
+
+html.dark .pay-section-heading {
+  color: #7B93B3 !important;
+}
+
+html.dark .breakdown-label {
+  color: #B8C8E0 !important;
+}
+
+html.dark .breakdown-sublabel {
+  color: #7B93B3 !important;
+}
+
+html.dark .breakdown-val {
+  color: #E8EEF8 !important;
+}
+
+html.dark .breakdown-divider {
+  background: #352052 !important;
+}
+
+html.dark .breakdown-total-label {
+  color: #E8EEF8 !important;
+}
+
+html.dark .breakdown-total-val {
+  color: #8B5CF6 !important;
+}
+
+html.dark .payment-method-card {
+  background: #1e2c42 !important;
+  border-color: #352052 !important;
+}
+
+html.dark .payment-method-card:hover {
+  background: #352052 !important;
+  border-color: #8B5CF6 !important;
+}
+
+html.dark .payment-method-card.is-selected {
+  background: #352052 !important;
+  border-color: #8B5CF6 !important;
+  box-shadow: 0 0 0 1px #8B5CF6 !important;
+}
+
+html.dark .method-title {
+  color: #E8EEF8 !important;
+}
+
+html.dark .method-desc {
+  color: #7B93B3 !important;
+}
+
+html.dark .employee-bank-banner {
+  background: #352052 !important;
+  border-color: #352052 !important;
+}
+
+html.dark .bank-banner-icon {
+  background: #1e2c42 !important;
+  color: #8B5CF6 !important;
+}
+
+html.dark .bank-banner-name {
+  color: #E8EEF8 !important;
+}
+
+html.dark .bank-banner-account {
+  color: #7B93B3 !important;
+}
+
+html.dark .pay-input-label {
+  color: #B8C8E0 !important;
+}
+
+html.dark .pay-modal-input {
+  background: #1e2c42 !important;
+  border-color: #352052 !important;
+  color: #E8EEF8 !important;
+}
+
+html.dark .pay-modal-input:focus {
+  border-color: #8B5CF6 !important;
+  box-shadow: 0 0 0 3px rgba(77, 163, 255, 0.15) !important;
+}
+
+html.dark .btn-pay-cancel {
+  background: #1e2c42 !important;
+  border-color: #352052 !important;
+  color: #B8C8E0 !important;
+}
+
+html.dark .btn-pay-cancel:hover:not(:disabled) {
+  background: #352052 !important;
+  border-color: #7B93B3 !important;
+}
+
+html.dark .salary-employee-name {
+  color: #E8EEF8 !important;
+}
+
+html.dark .salary-employee-avatar {
+  background: #148de4 !important;
+  color: #ffffff !important;
+}
+
+html.dark .btn-action-slip-download {
+  background: #1e2c42 !important;
+  color: #8B5CF6 !important;
+  border-color: #8B5CF6 !important;
+}
+
+html.dark .btn-action-slip-download:hover {
+  background: #352052 !important;
+  color: #7bc8ff !important;
+  border-color: #7bc8ff !important;
+}
+
+html.dark .td-advance {
+  color: #94a3b8 !important;
+}
+
+html.dark .advance-figure-red {
+  color: #f87171 !important;
+}
+
+html.dark .teacher-classes-income-box {
+  background: #0f172a !important;
+  border-color: #352052 !important;
+}
+
+html.dark .classes-header-title {
+  color: #8B5CF6 !important;
+}
+
+html.dark .classes-total-income-pill {
+  background: #0e2439 !important;
+  border-color: #1e496e !important;
+  color: #8B5CF6 !important;
+}
+
+html.dark .classes-income-table th {
+  color: #94a3b8 !important;
+  border-bottom-color: #352052 !important;
+}
+
+html.dark .classes-income-table td {
+  border-bottom-color: #1e293b !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .class-subject-text {
+  color: #f1f5f9 !important;
+}
+
+html.dark .class-type-badge-sm {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+}
+
+html.dark .class-grade-pill {
+  background: #172554 !important;
+  color: #93c5fd !important;
+  border-color: #1e3a8a !important;
+}
+
+html.dark .class-income-num,
+html.dark .classes-footer-val {
+  color: #8B5CF6 !important;
+}
+
+html.dark .classes-footer-title {
+  color: #94a3b8 !important;
+}
+
+html.dark .class-teacher-share-num,
+html.dark .classes-footer-share-val {
+  color: #4ade80 !important;
+}
+
+/* ==========================================================================
+   PAY SALARY MULTI-METHOD PILLS & CARDS
+   ========================================================================== */
+
+/* Payment Method Pills Row (Matching ExpensesPage & Image 2) */
+.payment-method-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.method-pill-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: inherit;
+}
+
+.method-pill-item:hover {
+  border-color: #6D28D9;
+  color: #6D28D9;
+  background: #f0f9ff;
+}
+
+.method-pill-item.active {
+  background: #6D28D9;
+  border-color: #6D28D9;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(109, 40, 217, 0.25);
+}
+
+/* Method Fields Containers */
+.method-fields-container {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  animation: fadeInDown 0.2s ease-out;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+.method-fields-container.modal-compact {
+  padding: 0.85rem 1rem;
+  gap: 0.75rem;
+  background: #f8fafc;
+}
+
+.method-badge-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.785rem;
+  font-weight: 600;
+  color: #334155;
+  padding: 0.45rem 0.75rem;
+  border-radius: 7px;
+  background: #f1f5f9;
+}
+
+.method-fields-container.cash-container {
+  border-left: 4px solid #16a34a;
+}
+.method-fields-container.cash-container .method-badge-notice {
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.method-fields-container.bank-container {
+  border-left: 4px solid #8B5CF6;
+}
+.method-fields-container.bank-container .method-badge-notice {
+  background: #f0f9ff;
+  color: #6D28D9;
+}
+
+.method-fields-container.card-container {
+  border-left: 4px solid #8b5cf6;
+}
+.method-fields-container.card-container .method-badge-notice {
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.method-fields-container.online-container {
+  border-left: 4px solid #06b6d4;
+}
+.method-fields-container.online-container .method-badge-notice {
+  background: #ecfeff;
+  color: #0e7490;
+}
+
+.method-fields-container.cheque-container {
+  border-left: 4px solid #d97706;
+}
+.method-fields-container.cheque-container .method-badge-notice {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+/* Institute Cards Picker in Modal */
+.institute-cards-picker-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.85rem;
+}
+
+.picker-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.picker-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.picker-tag {
+  font-size: 0.685rem;
+  font-weight: 700;
+  color: #6D28D9;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.picker-heading {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.btn-add-new-card-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  background: #ffffff;
+  border: 1.5px dashed #6D28D9;
+  color: #6D28D9;
+  border-radius: 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-add-new-card-trigger:hover {
+  background: #e0f2fe;
+  border-style: solid;
+}
+
+/* CARDS CAROUSEL */
+.institute-cards-carousel {
+  display: flex;
+  gap: 0.85rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  padding-top: 0.2rem;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.institute-cards-carousel::-webkit-scrollbar {
+  height: 5px;
+}
+.institute-cards-carousel::-webkit-scrollbar-track {
+  background: #e2e8f0;
+  border-radius: 9999px;
+}
+.institute-cards-carousel::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+/* CARD WIDGET */
+.institute-card-widget {
+  min-width: 200px;
+  max-width: 200px;
+  height: 125px;
+  border-radius: 12px;
+  padding: 0.85rem 0.95rem;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  border: 2px solid transparent;
+}
+
+.institute-card-widget:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.institute-card-widget.is-selected {
+  border-color: #facc15;
+  box-shadow: 0 0 0 2px #facc15, 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.institute-card-widget.compact {
+  min-width: 185px;
+  max-width: 185px;
+  height: 115px;
+  padding: 0.75rem 0.85rem;
+}
+
+.institute-card-widget.color-blue {
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 50%, #075985 100%);
+}
+.institute-card-widget.color-navy {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 60%, #020617 100%);
+}
+.institute-card-widget.color-emerald {
+  background: linear-gradient(135deg, #059669 0%, #047857 60%, #064e3b 100%);
+}
+.institute-card-widget.color-purple {
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 60%, #4c1d95 100%);
+}
+.institute-card-widget.color-gold {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 60%, #78350f 100%);
+}
+.institute-card-widget.color-slate {
+  background: linear-gradient(135deg, #475569 0%, #334155 60%, #1e293b 100%);
+}
+
+.card-widget-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-bank-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-network-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.25);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+}
+
+.card-number-masked.compact-num {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.card-widget-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+}
+
+.card-holder-name {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 110px;
+}
+
+.card-expiry-val {
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.card-active-indicator {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  background: #facc15;
+  color: #854d0e;
+  font-size: 0.625rem;
+  font-weight: 800;
+  padding: 0.12rem 0.45rem;
+  border-radius: 9999px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Add Slot */
+.institute-card-add-slot {
+  min-width: 140px;
+  max-width: 140px;
+  height: 115px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: #f8fafc;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.institute-card-add-slot:hover {
+  border-color: #6D28D9;
+  color: #6D28D9;
+  background: #f0f9ff;
+}
+
+.add-slot-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.institute-card-add-slot:hover .add-slot-circle {
+  background: #6D28D9;
+  color: #ffffff;
+}
+
+.add-slot-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.selected-card-banner.compact {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #8B5CF6;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 7px;
+  padding: 0.4rem 0.65rem;
+  margin-top: 0.25rem;
+}
+
+/* Add Card Modal Styles */
+.expense-pay-modal-backdrop.add-card-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.expense-pay-modal-content.add-card-modal-content {
+  background: #ffffff;
+  border-radius: 18px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: scaleUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-card-preview-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0;
+}
+
+.modal-card-preview-wrapper .institute-card-widget {
+  min-width: 280px;
+  max-width: 280px;
+  height: 160px;
+}
+
+.color-picker-chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.color-chip-choice {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #cbd5e1;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.color-chip-choice:hover {
+  transform: scale(1.15);
+}
+
+.color-chip-choice.active {
+  box-shadow: 0 0 0 2px #6D28D9, 0 2px 6px rgba(0, 0, 0, 0.2);
+  transform: scale(1.15);
+}
+
+.add-card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.add-card-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.add-card-form label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.add-card-form input,
+.add-card-form select {
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-family: inherit;
+}
+
+.add-card-form input:focus,
+.add-card-form select:focus {
+  outline: none;
+  border-color: #6D28D9;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
+}
+
+/* Dark mode support */
+html.dark .method-pill-item {
+  background: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+html.dark .method-pill-item:hover {
+  background: #0f172a;
+  border-color: #8B5CF6;
+  color: #8B5CF6;
+}
+
+html.dark .method-pill-item.active {
+  background: #8B5CF6;
+  border-color: #8B5CF6;
+  color: #ffffff;
+}
+
+html.dark .method-fields-container {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+html.dark .method-fields-container.modal-compact {
+  background: #0f172a;
+}
+
+html.dark .method-badge-notice {
+  background: #1e293b;
+  color: #94a3b8;
+}
+
+html.dark .institute-cards-picker-section {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+html.dark .picker-heading {
+  color: #f1f5f9;
+}
+
+html.dark .btn-add-new-card-trigger {
+  background: #1e293b;
+  border-color: #8B5CF6;
+  color: #8B5CF6;
+}
+
+html.dark .institute-card-add-slot {
+  background: #1e293b;
+  border-color: #334155;
+  color: #94a3b8;
+}
+
+html.dark .expense-pay-modal-content.add-card-modal-content {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+html.dark .add-card-form input,
+html.dark .add-card-form select {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+/* ==========================================================================
+   SALARY PAYSLIP DOWNLOAD DROPDOWN
+   ========================================================================== */
+.slip-dropdown-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.btn-action-slip-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.75rem;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn-action-slip-download:hover,
+.btn-action-slip-download.is-active {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #166534;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.18);
+  transform: translateY(-1px);
+}
+
+.slip-caret {
+  font-size: 0.7rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.btn-action-slip-download.is-active .slip-caret {
+  transform: rotate(180deg);
+}
+
+.slip-menu-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 240px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.14), 0 4px 10px rgba(0, 0, 0, 0.06);
+  z-index: 9999;
+  padding: 0.45rem;
+  animation: slipPopIn 0.18s ease-out;
+}
+
+@keyframes slipPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.slip-menu-header {
+  padding: 0.35rem 0.65rem 0.4rem;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 0.3rem;
+}
+
+.slip-menu-header span {
+  font-size: 0.685rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+}
+
+.slip-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.7rem;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.slip-menu-item:hover {
+  background: #f8fafc;
+  transform: translateX(2px);
+}
+
+.slip-menu-item:first-of-type:hover {
+  background: #f0fdf4;
+}
+
+.slip-menu-item:last-of-type:hover {
+  background: #eff6ff;
+}
+
+.slip-item-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.slip-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.slip-item-text strong {
+  font-size: 0.835rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.slip-item-text small {
+  font-size: 0.715rem;
+  color: #64748b;
+  line-height: 1.2;
+}
+
+/* Dark Mode Overrides */
+html.dark .btn-action-slip-download {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.28);
+  color: #34d399;
+}
+
+html.dark .btn-action-slip-download:hover,
+html.dark .btn-action-slip-download.is-active {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+}
+
+html.dark .slip-menu-popover {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+html.dark .slip-menu-header {
+  border-bottom-color: #334155;
+}
+
+html.dark .slip-menu-header span {
+  color: #64748b;
+}
+
+html.dark .slip-menu-item:hover {
+  background: #0f172a;
+}
+
+html.dark .slip-menu-item:first-of-type:hover {
+  background: rgba(16, 185, 129, 0.12);
+}
+
+html.dark .slip-menu-item:last-of-type:hover {
+  background: rgba(109, 40, 217, 0.18);
+}
+
+html.dark .slip-item-text strong {
+  color: #f1f5f9;
+}
+
+html.dark .slip-item-text small {
+  color: #94a3b8;
+}
+
+

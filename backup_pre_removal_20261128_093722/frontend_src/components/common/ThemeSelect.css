@@ -1,0 +1,237 @@
+/* ==========================================================================
+   ThemeSelect.css - Custom Theme-Adaptive Dropdown Select Component
+   Replaces native browser <select> so dropdown items honor active theme color
+   ========================================================================== */
+
+.theme-select-container {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.theme-select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--card-bg, #ffffff);
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-main, #0f172a);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: inherit;
+  text-align: left;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.theme-select-trigger:hover:not(:disabled) {
+  border-color: #94a3b8;
+}
+
+.theme-select-trigger:focus,
+.theme-select-trigger.is-open {
+  outline: none;
+  border-color: var(--primary, #6D28D9) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft, rgba(109, 40, 217, 0.15)) !important;
+}
+
+.theme-select-trigger.active-filter {
+  background: var(--primary-soft, #f0fdf4);
+  border-color: var(--primary, #86efac);
+  color: var(--primary, #166534);
+  font-weight: 600;
+}
+
+.theme-select-trigger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f1f5f9;
+}
+
+.theme-select-value-text {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.theme-select-placeholder {
+  color: #94a3b8;
+}
+
+.theme-select-chevron {
+  flex-shrink: 0;
+  color: #94a3b8;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.2s ease, color 0.2s ease;
+}
+
+.theme-select-trigger:hover .theme-select-chevron,
+.theme-select-trigger.is-open .theme-select-chevron {
+  color: var(--primary, #6D28D9);
+  stroke: var(--primary, #6D28D9);
+}
+
+.theme-select-chevron.rotate-180 {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   DROPDOWN MENU
+   ========================================================================== */
+.theme-select-dropdown {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  width: max-content;
+  min-width: 100%;
+  max-width: min(90vw, 360px);
+  max-height: 260px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--card-bg, #ffffff);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.14), 0 4px 8px -2px rgba(15, 23, 42, 0.06);
+  z-index: 1000;
+  padding: 0.35rem;
+  box-sizing: border-box;
+  animation: themeSelectFadeSlide 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-select-dropdown.align-right {
+  left: auto;
+  right: 0;
+}
+
+.theme-select-dropdown.drop-up {
+  top: auto;
+  bottom: calc(100% + 5px);
+}
+
+@keyframes themeSelectFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.theme-select-dropdown::-webkit-scrollbar {
+  width: 5px;
+}
+
+.theme-select-dropdown::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   DROPDOWN OPTION ITEM
+   ========================================================================== */
+.theme-select-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-main, #0f172a);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  font-family: inherit;
+  text-align: left;
+  user-select: none;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.theme-select-option > span {
+  white-space: nowrap;
+  flex: 1;
+}
+
+/* Hover state: Theme Soft Background & Theme Primary Text */
+.theme-select-option:hover:not(.is-selected),
+.theme-select-option.is-focused:not(.is-selected) {
+  background: var(--primary-soft, #f0f9ff);
+  color: var(--primary, #6D28D9);
+}
+
+/* Selected state: Full Primary Theme Color & White Text */
+.theme-select-option.is-selected {
+  background: var(--primary, #6D28D9) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.theme-select-check-icon {
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.theme-select-empty-msg {
+  padding: 0.75rem;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   DARK MODE
+   ========================================================================== */
+html.dark .theme-select-trigger,
+body.dark-theme .theme-select-trigger,
+[data-theme="dark"] .theme-select-trigger {
+  background: #241044;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+html.dark .theme-select-trigger:hover:not(:disabled),
+body.dark-theme .theme-select-trigger:hover:not(:disabled),
+[data-theme="dark"] .theme-select-trigger:hover:not(:disabled) {
+  border-color: #475569;
+}
+
+html.dark .theme-select-dropdown,
+body.dark-theme .theme-select-dropdown,
+[data-theme="dark"] .theme-select-dropdown {
+  background: #241044;
+  border-color: #1e293b;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .theme-select-option,
+body.dark-theme .theme-select-option,
+[data-theme="dark"] .theme-select-option {
+  color: #e2e8f0;
+}
+
+html.dark .theme-select-option:hover:not(.is-selected),
+html.dark .theme-select-option.is-focused:not(.is-selected),
+body.dark-theme .theme-select-option:hover:not(.is-selected),
+[data-theme="dark"] .theme-select-option:hover:not(.is-selected) {
+  background: rgba(139, 92, 246, 0.16);
+  color: var(--primary, #8B5CF6);
+}
+
+html.dark .theme-select-dropdown::-webkit-scrollbar-thumb,
+body.dark-theme .theme-select-dropdown::-webkit-scrollbar-thumb,
+[data-theme="dark"] .theme-select-dropdown::-webkit-scrollbar-thumb {
+  background: #334155;
+}

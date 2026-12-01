@@ -1,0 +1,3249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Royal Dark Violet + Soft Lavender Theme */
+  --bg-page: #F7F4FC;
+  --bg-surface: #FFFFFF;
+  --border-color: #EDE5F5;
+  --text-main: #352052;
+  --text-muted: #475569;
+  --primary: #6D28D9;
+  --primary-hover: #8B5CF6;
+  --primary-soft: #EDE5F5;
+  --sidebar-bg: #241044;
+  --success: #0F7A4D;
+  --success-soft: #E2F5EC;
+  --warning: #9A5B00;
+  --warning-soft: #FFF1D6;
+  --danger: #C0392B;
+  --danger-soft: #FBE9E7;
+
+  /* Legacy aliases mapped to Royal Violet tokens */
+  --primary-navy: #6D28D9;
+  --primary-navy-hover: #8B5CF6;
+  --accent-blue: #8B5CF6;
+  --soft-tint: #EDE5F5;
+  --app-font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Dark theme tokens */
+html.dark {
+  --bg-page: #16082D;
+  --bg-surface: #241044;
+  --border-color: #352052;
+  --text-main: #E8EEF8;
+  --text-muted: #93A3BD;
+  --primary: #8B5CF6;
+  --primary-hover: #7C3AED;
+  --primary-soft: #352052;
+  --success: #4ADE9A;
+  --success-soft: #133326;
+  --warning: #FFC36B;
+  --warning-soft: #382a13;
+  --danger: #F87171;
+  --danger-soft: #381a1a;
+
+  /* Legacy aliases in dark mode */
+  --bg-primary: #16082D;
+  --bg-secondary: #241044;
+  --bg-card: #241044;
+  --bg-hover: #1e2c42;
+  --primary-navy: #8B5CF6;
+  --primary-navy-hover: #7C3AED;
+  --accent-blue: #3CC3D2;
+  --soft-tint: #352052;
+  color-scheme: dark;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body, button, input, select, textarea, optgroup, option {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark body {
+  background-color: #16082D;
+  color: #E8EEF8;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ==========================================================================
+   GLOBAL DARK MODE STYLES FOR ADMIN PORTAL (ALL FUNCTIONS & PAGES)
+   ========================================================================== */
+
+/* Topbar in Dark Mode */
+html.dark .topbar {
+  background: #0f172a !important;
+  border-bottom-color: #1e293b !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark .topbar-search-input {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .topbar-search-input:focus {
+  background: #0f172a !important;
+  border-color: #8B5CF6 !important;
+}
+
+html.dark .topbar-bell-btn {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .topbar-bell-btn:hover,
+html.dark .topbar-bell-btn.active {
+  background: #334155 !important;
+  border-color: #8B5CF6 !important;
+  color: #8B5CF6 !important;
+}
+
+html.dark .topbar-vertical-divider {
+  background: #334155 !important;
+}
+
+html.dark .topbar-profile-trigger:hover {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .profile-user-name {
+  color: #f8fafc !important;
+}
+
+html.dark .profile-user-role {
+  color: #94a3b8 !important;
+}
+
+html.dark .topbar-dropdown {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6) !important;
+}
+
+html.dark .dropdown-panel-header,
+html.dark .profile-dropdown-top {
+  background: #1e293b !important;
+  border-bottom-color: #334155 !important;
+}
+
+html.dark .panel-title,
+html.dark .meta-name {
+  color: #f8fafc !important;
+}
+
+html.dark .notif-item {
+  border-bottom-color: #1e293b !important;
+}
+
+html.dark .notif-item:hover {
+  background: #1e293b !important;
+}
+
+html.dark .notif-item.unread {
+  background: rgba(109, 40, 217, 0.15) !important;
+}
+
+html.dark .notif-title {
+  color: #f8fafc !important;
+}
+
+html.dark .notif-desc {
+  color: #cbd5e1 !important;
+}
+
+html.dark .dropdown-panel-footer {
+  background: #1e293b !important;
+  border-top-color: #334155 !important;
+}
+
+html.dark .dropdown-action-btn {
+  color: #cbd5e1 !important;
+}
+
+html.dark .dropdown-action-btn:hover {
+  background: #1e293b !important;
+  color: #8B5CF6 !important;
+}
+
+html.dark .dropdown-action-btn:hover svg {
+  stroke: #8B5CF6 !important;
+}
+
+html.dark .dropdown-panel-divider {
+  background: #334155 !important;
+}
+
+/* Admin Sidebar in Dark Mode */
+html.dark aside.sidebar {
+  border-right-color: #1e293b !important;
+}
+
+html.dark .nav-item.active {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark .nav-item.active .nav-icon {
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+}
+
+html.dark .nav-item:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Page Containers in Dark Mode (All Functions) */
+html.dark .admin-dashboard,
+html.dark .students-page,
+html.dark .classes-view-page,
+html.dark .class-page,
+html.dark .employee-page,
+html.dark .subjects-page,
+html.dark .payment-page,
+html.dark .expenses-page,
+html.dark .income-page,
+html.dark .extra-income-page,
+html.dark .salary-page,
+html.dark .marks-page,
+html.dark .exam-page,
+html.dark .ep-page,
+html.dark .student-activities-page,
+html.dark .activities-page,
+html.dark .profile-page,
+html.dark .social-analytics-page-root,
+html.dark .data-analytics-page-root {
+  background: #0b1120 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .admin-content,
+html.dark .students-content,
+html.dark .classes-view-content,
+html.dark .class-content,
+html.dark .employee-content,
+html.dark .subjects-content,
+html.dark .payment-container,
+html.dark .expenses-content,
+html.dark .income-content,
+html.dark .extra-income-content,
+html.dark .salary-content,
+html.dark .marks-content,
+html.dark .exam-content,
+html.dark .ep-content,
+html.dark .activities-content,
+html.dark .profile-content,
+html.dark .page-content,
+html.dark .social-analytics-container,
+html.dark .data-analytics-container,
+html.dark main {
+  background: #0b1120 !important;
+}
+
+/* Headers & Headings Across All Pages */
+html.dark .admin-header-row h1,
+html.dark .students-header h1,
+html.dark .classes-view-header h1,
+html.dark .class-header h1,
+html.dark .employee-header h1,
+html.dark .subjects-header h1,
+html.dark .payment-header h1,
+html.dark .expenses-header h1,
+html.dark .income-header h1,
+html.dark .extra-income-header h1,
+html.dark .salary-header h1,
+html.dark .marks-header h1,
+html.dark .exam-header h1,
+html.dark .ep-header h1,
+html.dark .activities-header h1,
+html.dark .profile-header h1,
+html.dark .section-title,
+html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6 {
+  color: #f8fafc !important;
+}
+
+html.dark .students-header-sub,
+html.dark .classes-view-subtitle,
+html.dark .class-subtitle,
+html.dark .payment-subtitle,
+html.dark .salary-subtitle,
+html.dark .ep-subtitle,
+html.dark .activities-header-sub,
+html.dark .profile-subtitle,
+html.dark .page-subtitle,
+html.dark .section-sub,
+html.dark p.subtitle {
+  color: #94a3b8 !important;
+}
+
+/* Search Bars & Filter Toolbars Across All Pages */
+html.dark .activities-filter-toolbar,
+html.dark .filter-section,
+html.dark .students-search,
+html.dark .classes-search,
+html.dark .marks-search,
+html.dark .exam-search,
+html.dark .expenses-search,
+html.dark .income-search,
+html.dark .extra-income-search,
+html.dark .employee-search,
+html.dark .subjects-search,
+html.dark .salary-search,
+html.dark .ep-search,
+html.dark .search-bar,
+html.dark .search-input-group,
+html.dark .classes-search-wrapper {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .filter-item label,
+html.dark .filter-group label,
+html.dark .status-filter-item label,
+html.dark .fee-type-filter-item label {
+  color: #cbd5e1 !important;
+}
+
+html.dark .filter-item select,
+html.dark .month-select,
+html.dark .status-filter-select,
+html.dark select {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .search-input-group input,
+html.dark .search-bar input,
+html.dark .students-search input,
+html.dark .classes-search input,
+html.dark .classes-search-input,
+html.dark .marks-search input,
+html.dark .exam-search input,
+html.dark .expenses-search input,
+html.dark .income-search input,
+html.dark .extra-income-search input,
+html.dark .employee-search input,
+html.dark .subjects-search input,
+html.dark .salary-search input,
+html.dark .ep-search input {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .search-input-group input:focus,
+html.dark .search-bar input:focus,
+html.dark .classes-search-input:focus {
+  border-color: #8B5CF6 !important;
+}
+
+html.dark .search-icon {
+  color: #94a3b8 !important;
+}
+
+/* ==========================================================================
+   FIX 1: SUBJECTS PAGE CARDS (Pic 2 Fix)
+   ========================================================================== */
+html.dark .subjects-grid .subject-card {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark .subject-image-container {
+  background: #0f172a !important;
+  border-bottom-color: #334155 !important;
+}
+
+html.dark .subject-name {
+  color: #f8fafc !important;
+  font-weight: 700 !important;
+}
+
+html.dark .subject-conductor {
+  color: #cbd5e1 !important;
+}
+
+html.dark .subject-conductor strong {
+  color: #f8fafc !important;
+}
+
+html.dark .subject-description {
+  color: #94a3b8 !important;
+}
+
+html.dark .subject-card-footer {
+  background: transparent !important;
+  border-top: 1px solid #334155 !important;
+  padding-top: 0.75rem !important;
+}
+
+html.dark .subject-card-footer .edit-btn,
+html.dark .subject-card-footer button.edit-btn {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #8B5CF6 !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+}
+
+html.dark .subject-card-footer .edit-btn:hover {
+  background: rgba(109, 40, 217, 0.45) !important;
+}
+
+html.dark .subject-card-footer .delete-btn,
+html.dark .subject-card-footer button.delete-btn {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+  border: 1px solid rgba(239, 68, 68, 0.3) !important;
+}
+
+html.dark .subject-card-footer .delete-btn:hover {
+  background: rgba(239, 68, 68, 0.35) !important;
+}
+
+/* ==========================================================================
+   FIX 2: PAYMENT RECORDS SECTION (Pic 3 Fix)
+   ========================================================================== */
+html.dark .payments-list-section {
+  background: #0f172a !important;
+  border: 1px solid #1e293b !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark .payments-list-header h2 {
+  color: #f8fafc !important;
+}
+
+html.dark .status-filter-pills,
+html.dark .fee-type-filter-pills {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .status-pill-btn {
+  color: #cbd5e1 !important;
+}
+
+html.dark .status-pill-btn:hover:not(.active) {
+  background: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .status-pill-btn.active {
+  background: #6D28D9 !important;
+  color: #ffffff !important;
+}
+
+html.dark .status-pill-btn.paid.active {
+  background: #15803d !important;
+  color: #ffffff !important;
+}
+
+html.dark .status-pill-btn.unpaid.active {
+  background: #d97706 !important;
+  color: #ffffff !important;
+}
+
+html.dark .status-pill-btn.fee-pill.active {
+  background: #8B5CF6 !important;
+  color: #ffffff !important;
+}
+
+html.dark .status-pill-btn .pill-badge {
+  background: rgba(0, 0, 0, 0.35) !important;
+  color: inherit !important;
+}
+
+html.dark .status-pill-btn.active .pill-badge {
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   FIX 3: STUDENT ATTENDANCE SECTION (Pic 5 Fix)
+   ========================================================================== */
+html.dark .student-attendance-search-section {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.dark .attendance-search-header h2 {
+  color: #f8fafc !important;
+}
+
+html.dark .attendance-search-subtitle {
+  color: #94a3b8 !important;
+}
+
+html.dark .attendance-search-input {
+  background: #0f172a !important;
+  border: 1.5px solid #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .attendance-search-input:focus {
+  border-color: #8B5CF6 !important;
+}
+
+html.dark .attendance-period-toggle {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+}
+
+html.dark .period-btn {
+  color: #cbd5e1 !important;
+}
+
+html.dark .period-btn:hover:not(.active) {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+html.dark .period-btn.active {
+  background: #6D28D9 !important;
+  color: #ffffff !important;
+}
+
+html.dark .class-page-tabs {
+  background: #241044 !important;
+  border: 1px solid #352052 !important;
+  border-radius: 12px !important;
+  padding: 0.35rem 0.45rem !important;
+}
+
+html.dark .class-tab-btn {
+  color: #94a3b8 !important;
+  border: none !important;
+  border-radius: 9px !important;
+}
+
+.class-tab-btn > span,
+.class-tab-text {
+  color: inherit;
+}
+
+.class-tab-btn.active > span:not(.class-tab-badge),
+.class-tab-btn.active .class-tab-text {
+  color: #ffffff !important;
+}
+
+html.dark .class-tab-btn:hover:not(.active) {
+  color: #f8fafc !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+html.dark .class-tab-btn:hover:not(.active) > span:not(.class-tab-badge),
+html.dark .class-tab-btn:hover:not(.active) .class-tab-text {
+  color: #f8fafc !important;
+}
+
+html.dark .class-tab-btn.active {
+  background: #8B5CF6 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 10px rgba(139, 92, 246, 0.35) !important;
+  border-radius: 9px !important;
+  border-bottom: none !important;
+}
+
+html.dark .class-tab-btn.active > span:not(.class-tab-badge),
+html.dark .class-tab-btn.active .class-tab-text {
+  color: #ffffff !important;
+}
+
+html.dark .class-tab-badge {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+}
+
+html.dark .class-tab-btn.active .class-tab-badge {
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   FIX 4: STUDENT REGISTRATION & ACTIVITIES TABLES (Pic 1 & Pic 4 Fixes)
+   ========================================================================== */
+html.dark .student-group-parent,
+html.dark .action-group-parent,
+html.dark .student-profile-td {
+  background: #0f172a !important;
+  border-color: #1e293b !important;
+}
+
+html.dark .student-row-group.group-sub-row {
+  background: #0f172a !important;
+  border-top-color: #1e293b !important;
+}
+
+html.dark .student-row-group.group-sub-row:hover {
+  background: #162032 !important;
+}
+
+html.dark .student-full-name,
+html.dark .name-primary {
+  color: #f8fafc !important;
+  font-weight: 700 !important;
+}
+
+html.dark .student-grade-tag,
+html.dark .username-sub,
+html.dark .teacher-sub,
+html.dark .schedule-loc,
+html.dark .relation-sub {
+  color: #94a3b8 !important;
+}
+
+html.dark .student-id-cell strong,
+html.dark .student-id-tag {
+  background: rgba(109, 40, 217, 0.3) !important;
+  color: #8B5CF6 !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+}
+
+html.dark .grade-badge {
+  background: #1e293b !important;
+  color: #cbd5e1 !important;
+  border: 1px solid #334155 !important;
+}
+
+html.dark .subject-cell-name {
+  color: #f8fafc !important;
+  font-weight: 600 !important;
+}
+
+html.dark .schedule-time {
+  color: #cbd5e1 !important;
+}
+
+html.dark .schedule-type-badge {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #8B5CF6 !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+}
+
+html.dark .contact-link {
+  color: #8B5CF6 !important;
+}
+
+html.dark .contact-link:hover {
+  color: #7dd3fc !important;
+}
+
+html.dark .table-drop-btn {
+  color: #f87171 !important;
+  background: rgba(239, 68, 68, 0.15) !important;
+  border-radius: 4px;
+}
+
+html.dark .table-drop-btn:hover {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+}
+
+html.dark .add-subject-btn {
+  background: #8B5CF6 !important;
+  color: #ffffff !important;
+}
+
+html.dark .add-subject-btn:hover {
+  background: #6D28D9 !important;
+}
+
+html.dark .edit-btn {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #8B5CF6 !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+}
+
+html.dark .edit-btn:hover {
+  background: rgba(109, 40, 217, 0.45) !important;
+}
+
+html.dark .delete-btn {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+  border: 1px solid rgba(239, 68, 68, 0.3) !important;
+}
+
+html.dark .delete-btn:hover {
+  background: rgba(239, 68, 68, 0.35) !important;
+}
+
+html.dark .status-pill.active {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #86efac !important;
+}
+
+html.dark .status-pill.inactive {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+}
+
+/* ==========================================================================
+   KPI CARDS & SUMMARY CARDS (Student Activities, Admin Dashboard, etc.)
+   ========================================================================== */
+html.dark .kpi-card,
+html.dark .metric-card,
+html.dark .dashboard-card,
+html.dark .summary-card {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.dark .kpi-label,
+html.dark .metric-label {
+  color: #94a3b8 !important;
+}
+
+html.dark .kpi-value,
+html.dark .metric-value {
+  color: #f8fafc !important;
+}
+
+html.dark .kpi-sub {
+  color: #94a3b8 !important;
+}
+
+html.dark .kpi-progress-bar {
+  background: #0f172a !important;
+}
+
+/* KPI Icon Wrappers in Dark Mode */
+html.dark .kpi-icon-wrapper.blue { background: rgba(109, 40, 217, 0.25) !important; color: #8B5CF6 !important; }
+html.dark .kpi-icon-wrapper.green { background: rgba(34, 197, 94, 0.2) !important; color: #4ade80 !important; }
+html.dark .kpi-icon-wrapper.purple { background: rgba(168, 85, 247, 0.2) !important; color: #c084fc !important; }
+html.dark .kpi-icon-wrapper.teal { background: rgba(20, 184, 166, 0.2) !important; color: #2dd4bf !important; }
+html.dark .kpi-icon-wrapper.amber { background: rgba(245, 158, 11, 0.2) !important; color: #fbbf24 !important; }
+
+/* Status & Mode Chips in KPI */
+html.dark .mode-chip.physical {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #86efac !important;
+  border-color: rgba(34, 197, 94, 0.4) !important;
+}
+
+html.dark .mode-chip.online {
+  background: rgba(139, 92, 246, 0.2) !important;
+  color: #7dd3fc !important;
+  border-color: rgba(139, 92, 246, 0.4) !important;
+}
+
+html.dark .kpi-status-badge.high { background: rgba(34, 197, 94, 0.2) !important; color: #86efac !important; }
+html.dark .kpi-status-badge.medium { background: rgba(245, 158, 11, 0.2) !important; color: #fde68a !important; }
+html.dark .kpi-status-badge.low { background: rgba(239, 68, 68, 0.2) !important; color: #fca5a5 !important; }
+
+/* Side-by-side Panels in Admin Dashboard */
+html.dark .dashboard-panel {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+  color: #f8fafc !important;
+}
+
+html.dark .dashboard-panel .panel-title {
+  color: #f8fafc !important;
+}
+
+html.dark .dashboard-panel .panel-subtitle {
+  color: #94a3b8 !important;
+}
+
+/* Donut chart inner circle */
+html.dark .top-courses-donut-inner {
+  background: #1e293b !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.dark .donut-center-label {
+  color: #94a3b8 !important;
+}
+
+html.dark .donut-center-amount {
+  color: #f8fafc !important;
+}
+
+/* Top Courses Legend in Admin Dashboard */
+html.dark .top-course-legend-item {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+html.dark .top-course-legend-item:hover {
+  background: #1a2234 !important;
+}
+
+html.dark .legend-course-name {
+  color: #f8fafc !important;
+}
+
+html.dark .legend-enrollment-count {
+  color: #94a3b8 !important;
+}
+
+/* Ongoing classes in Admin Dashboard */
+html.dark .ongoing-class-card {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+html.dark .ongoing-class-card:hover {
+  background: #1a2234 !important;
+  border-color: #475569 !important;
+}
+
+html.dark .ongoing-class-title {
+  color: #f8fafc !important;
+}
+
+html.dark .ongoing-class-category {
+  color: #8B5CF6 !important;
+}
+
+html.dark .ongoing-class-meta-item {
+  color: #94a3b8 !important;
+}
+
+html.dark .ongoing-class-meta-item svg {
+  stroke: #94a3b8 !important;
+}
+
+/* ==========================================================================
+   TABLES & CONTAINERS ACROSS ALL ADMIN PAGES
+   ========================================================================== */
+html.dark .activities-table-card,
+html.dark .classes-table-container,
+html.dark .students-table,
+html.dark .students-table-container,
+html.dark .payments-table-container,
+html.dark .table-container,
+html.dark .card,
+html.dark .dashboard-card,
+html.dark .student-form-container,
+html.dark .form-card,
+html.dark .form-section,
+html.dark .payment-form {
+  background: #0f172a !important;
+  border-color: #1e293b !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+  color: #f8fafc !important;
+}
+
+/* All Table Element Rules */
+html.dark table,
+html.dark .activities-table,
+html.dark .class-table,
+html.dark .payments-table {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+html.dark thead,
+html.dark thead tr {
+  background: #1e293b !important;
+}
+
+html.dark thead th,
+html.dark .activities-table thead th,
+html.dark .class-table th,
+html.dark .payments-table th,
+html.dark .students-table th {
+  background: #1e293b !important;
+  color: #cbd5e1 !important;
+  border-bottom-color: #334155 !important;
+}
+
+html.dark .activities-table thead th small {
+  color: #94a3b8 !important;
+}
+
+html.dark tbody tr,
+html.dark .activities-table tbody tr,
+html.dark .payments-table tbody tr,
+html.dark .students-table tbody tr,
+html.dark .class-table tbody tr {
+  border-bottom-color: #1e293b !important;
+  background: #0f172a !important;
+}
+
+html.dark tbody tr:hover,
+html.dark .activities-table tbody tr:hover,
+html.dark .payments-table tbody tr:hover,
+html.dark .class-table tbody tr:hover,
+html.dark .students-table tbody tr:hover {
+  background: #162032 !important;
+}
+
+html.dark tbody td,
+html.dark .activities-table tbody td,
+html.dark .class-table td,
+html.dark .payments-table td,
+html.dark .students-table td {
+  border-bottom-color: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+/* Table Text & Nested Info Components */
+html.dark .class-name,
+html.dark .class-subject-name,
+html.dark .amount-cell {
+  color: #f8fafc !important;
+}
+
+html.dark .class-teacher-name,
+html.dark .conducted-by,
+html.dark .no-classes-text,
+html.dark .attendance-counts,
+html.dark .attendance-sub-meta {
+  color: #94a3b8 !important;
+}
+
+html.dark .no-activity-text {
+  color: #64748b !important;
+}
+
+html.dark .class-item-row,
+html.dark .subject-card-compact {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .fee-amount-sub {
+  color: #cbd5e1 !important;
+}
+
+html.dark .fee-total-paid {
+  color: #4ade80 !important;
+}
+
+html.dark .student-subject-count-badge {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #8B5CF6 !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+}
+
+/* Badges & Pills in Dark Mode */
+html.dark .class-mode-badge.online,
+html.dark .mode-badge.online {
+  background: rgba(139, 92, 246, 0.2) !important;
+  color: #7dd3fc !important;
+  border-color: rgba(139, 92, 246, 0.4) !important;
+}
+
+html.dark .class-mode-badge.physical,
+html.dark .mode-badge.physical {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #86efac !important;
+  border-color: rgba(34, 197, 94, 0.4) !important;
+}
+
+html.dark .subject-day-pill,
+html.dark .subject-location-pill {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .fee-status-pill.paid {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #86efac !important;
+}
+
+html.dark .fee-status-pill.pending {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fde68a !important;
+}
+
+html.dark .month-tag {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #7dd3fc !important;
+}
+
+html.dark .month-tag.more {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+}
+
+html.dark .attendance-rate-badge.high { background: rgba(34, 197, 94, 0.2) !important; color: #86efac !important; }
+html.dark .attendance-rate-badge.medium { background: rgba(245, 158, 11, 0.2) !important; color: #fde68a !important; }
+html.dark .attendance-rate-badge.low { background: rgba(239, 68, 68, 0.2) !important; color: #fca5a5 !important; }
+
+html.dark .attendance-progress-track {
+  background: #0f172a !important;
+}
+
+/* ClassesView Specific Badges */
+html.dark .status-scheduled { background: rgba(245, 158, 11, 0.2) !important; color: #fde68a !important; }
+html.dark .status-ongoing { background: rgba(34, 197, 94, 0.2) !important; color: #86efac !important; }
+html.dark .status-completed { background: #1e293b !important; color: #94a3b8 !important; }
+html.dark .status-cancelled { background: rgba(239, 68, 68, 0.2) !important; color: #fca5a5 !important; }
+
+html.dark .break-status-badge.break-on-break { background: rgba(245, 158, 11, 0.2) !important; color: #fde68a !important; }
+html.dark .break-status-badge.break-class-starting { background: rgba(139, 92, 246, 0.2) !important; color: #7dd3fc !important; }
+html.dark .break-status-badge.break-none { background: #1e293b !important; color: #94a3b8 !important; }
+
+html.dark .break-current { color: #fde68a !important; }
+html.dark .break-total { color: #94a3b8 !important; }
+
+html.dark .attempt-count-link {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #8B5CF6 !important;
+}
+
+/* Payment Page Filter Badges & Strips */
+html.dark .active-filter-strip {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .filter-active-tag.paid { background: rgba(34, 197, 94, 0.2) !important; color: #86efac !important; }
+html.dark .filter-active-tag.unpaid { background: rgba(245, 158, 11, 0.2) !important; color: #fde68a !important; }
+html.dark .filter-active-tag.search { background: rgba(139, 92, 246, 0.2) !important; color: #7dd3fc !important; }
+html.dark .filter-active-tag.fee-type { background: rgba(109, 40, 217, 0.25) !important; color: #8B5CF6 !important; }
+
+html.dark .subjects-checkbox-list,
+html.dark .months-checkbox-list {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+html.dark .subject-checkbox-item,
+html.dark .month-checkbox-item {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .subject-checkbox-item:hover,
+html.dark .month-checkbox-item:hover {
+  background: #334155 !important;
+}
+
+html.dark .subject-checkbox-item span,
+html.dark .month-checkbox-item span {
+  color: #f8fafc !important;
+}
+
+html.dark .total-fee-display {
+  background: #0f172a !important;
+  border-color: #8B5CF6 !important;
+}
+
+html.dark .total-fee-display strong {
+  color: #f8fafc !important;
+}
+
+html.dark .subject-tag {
+  background: #1e293b !important;
+  color: #cbd5e1 !important;
+}
+
+/* ==========================================================================
+   BUTTONS IN DARK MODE
+   ========================================================================== */
+html.dark .refresh-btn {
+  background: #1e293b !important;
+  color: #8B5CF6 !important;
+  border-color: #8B5CF6 !important;
+}
+
+html.dark .refresh-btn:hover {
+  background: #334155 !important;
+}
+
+html.dark .reset-filters-btn {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+  border-color: #334155 !important;
+}
+
+html.dark .reset-filters-btn:hover {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+  border-color: #ef4444 !important;
+}
+
+html.dark .view-activity-btn {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .view-activity-btn:hover {
+  background: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .view-attendance-btn-small {
+  background: #1e293b !important;
+  color: #8B5CF6 !important;
+  border: 1px solid #334155 !important;
+}
+
+html.dark .view-attendance-btn-small:hover {
+  background: #334155 !important;
+}
+
+html.dark .edit-payment-btn {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #8B5CF6 !important;
+}
+
+html.dark .edit-payment-btn:hover {
+  background: rgba(109, 40, 217, 0.4) !important;
+}
+
+html.dark .delete-payment-btn {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+}
+
+html.dark .delete-payment-btn:hover {
+  background: rgba(239, 68, 68, 0.35) !important;
+}
+
+/* ==========================================================================
+   INPUTS, FORMS & MODALS
+   ========================================================================== */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  border-color: #8B5CF6 !important;
+  background: #0f172a !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+html.dark .readonly-input {
+  background: #0f172a !important;
+  color: #94a3b8 !important;
+}
+
+html.dark .form-group label {
+  color: #cbd5e1 !important;
+}
+
+/* Modals & Dialogs */
+html.dark .modal-content,
+html.dark .notification-modal,
+html.dark .confirm-modal,
+html.dark .activity-detail-modal,
+html.dark .attendance-mark-modal {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6) !important;
+}
+
+html.dark .modal-header,
+html.dark .modal-footer {
+  border-color: #334155 !important;
+}
+
+html.dark .modal-header h2,
+html.dark .modal-header h3 {
+  color: #f8fafc !important;
+}
+
+/* Modal Inner Elements */
+html.dark .attendance-student-row-card.neutral {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+html.dark .attendance-student-row-card.present {
+  background: rgba(34, 197, 94, 0.15) !important;
+  border-color: rgba(34, 197, 94, 0.4) !important;
+}
+
+html.dark .attendance-student-row-card.late {
+  background: rgba(245, 158, 11, 0.15) !important;
+  border-color: rgba(245, 158, 11, 0.4) !important;
+}
+
+html.dark .attendance-student-row-card.absent {
+  background: rgba(239, 68, 68, 0.15) !important;
+  border-color: rgba(239, 68, 68, 0.4) !important;
+}
+
+html.dark .attendance-student-name {
+  color: #f8fafc !important;
+}
+
+html.dark .attendance-segmented-control {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+}
+
+html.dark .segmented-btn {
+  color: #cbd5e1 !important;
+}
+
+html.dark .segmented-btn.active {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+/* Empty states */
+html.dark .empty-state,
+html.dark .activities-empty-state,
+html.dark .no-payments,
+html.dark .loading-message,
+html.dark .activities-loading-state {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #94a3b8 !important;
+}
+
+html.dark .activities-empty-state h3 {
+  color: #f8fafc !important;
+}
+
+/* ==========================================================================
+   EXPENSES PAGE DARK MODE OVERRIDES
+   ========================================================================== */
+html.dark .expenses-page,
+html.dark .expenses-content {
+  background: transparent !important;
+  color: #f8fafc !important;
+}
+
+html.dark .expenses-table-container,
+html.dark .expenses-table,
+html.dark .expenses-table thead,
+html.dark .expenses-table tbody,
+html.dark .expenses-table tr {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .expenses-table th {
+  background: #1e293b !important;
+  color: #cbd5e1 !important;
+  border-bottom: 2px solid #334155 !important;
+}
+
+html.dark .expenses-table td {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border-bottom: 1px solid #1e293b !important;
+}
+
+html.dark .expenses-table tbody tr:hover td {
+  background: #162032 !important;
+}
+
+/* Stark white total row fix */
+html.dark .total-row,
+html.dark tr.total-row,
+html.dark .total-row td,
+html.dark tr.total-row td {
+  background: #1e293b !important;
+  color: #8B5CF6 !important;
+  font-weight: 700 !important;
+  border-top: 2px solid #334155 !important;
+  border-bottom: 2px solid #334155 !important;
+}
+
+html.dark .total-row td span,
+html.dark .total-row td strong {
+  color: #8B5CF6 !important;
+}
+
+/* ==========================================================================
+   INCOME / FINANCE PAGE DARK MODE OVERRIDES
+   ========================================================================== */
+html.dark .income-page,
+html.dark .income-page-container,
+html.dark .income-container {
+  background: transparent !important;
+  color: #f8fafc !important;
+}
+
+html.dark .income-card,
+html.dark .income-breakdown,
+html.dark .breakdown-card,
+html.dark .expense-breakdown,
+html.dark .expense-item,
+html.dark .finance-summary,
+html.dark .student-reg-breakdown {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+  color: #f8fafc !important;
+}
+
+html.dark .card-content h3,
+html.dark .income-breakdown h2,
+html.dark .expense-breakdown h2,
+html.dark .student-reg-breakdown h2,
+html.dark .breakdown-card h3 {
+  color: #f8fafc !important;
+}
+
+html.dark .breakdown-row {
+  border-bottom: 1px solid #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+html.dark .breakdown-row.total {
+  border-top: 2px solid #475569 !important;
+  border-bottom: none !important;
+}
+
+html.dark .breakdown-label,
+html.dark .expense-type,
+html.dark .fee-label,
+html.dark .income-card-meta {
+  color: #94a3b8 !important;
+}
+
+html.dark .breakdown-row.total .breakdown-label,
+html.dark .breakdown-row.total .breakdown-value {
+  color: #8B5CF6 !important;
+  font-weight: 700 !important;
+}
+
+html.dark .expense-item {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+/* ==========================================================================
+   MARKS MANAGEMENT PAGE DARK MODE OVERRIDES
+   ========================================================================== */
+html.dark .marks-page-container,
+html.dark .marks-content {
+  background: transparent !important;
+  color: #f8fafc !important;
+}
+
+html.dark .marks-tab-switcher {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  padding: 4px !important;
+  border-radius: 10px !important;
+}
+
+html.dark .marks-tab-btn {
+  color: #cbd5e1 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+html.dark .marks-tab-btn.active {
+  background: #1e293b !important;
+  color: var(--primary, #8B5CF6) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark .marks-filter-toolbar,
+html.dark .marks-table-container,
+html.dark .marks-card {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+  color: #f8fafc !important;
+}
+
+html.dark .marks-student-name {
+  color: #f8fafc !important;
+}
+
+html.dark .marks-student-grade {
+  color: #94a3b8 !important;
+}
+
+html.dark .marks-subject-tag {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+html.dark .marks-exam-type-badge {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #8B5CF6 !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+}
+
+/* ==========================================================================
+   EXAM REGISTRATION PAGE DARK MODE OVERRIDES
+   ========================================================================== */
+html.dark .exam-records-section,
+html.dark .exam-table-container,
+html.dark .exam-container,
+html.dark .exam-form-container,
+html.dark .student-details-section,
+html.dark .exam-details {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+  color: #f8fafc !important;
+}
+
+html.dark .exam-records-section h2,
+html.dark .exam-records-section h3,
+html.dark .exam-form-container h2,
+html.dark .student-details-section h3,
+html.dark .detail-section h4 {
+  color: #f8fafc !important;
+}
+
+html.dark .exam-table {
+  background: transparent !important;
+  color: #f8fafc !important;
+}
+
+html.dark .exam-table thead,
+html.dark .exam-table thead tr,
+html.dark .exam-table th {
+  background: #0f172a !important;
+  color: #cbd5e1 !important;
+  border-bottom: 2px solid #334155 !important;
+}
+
+html.dark .exam-table td {
+  background: transparent !important;
+  color: #f8fafc !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+html.dark .exam-table tbody tr:hover td {
+  background: #162032 !important;
+}
+
+html.dark .student-name-cell {
+  color: #f8fafc !important;
+  font-weight: 600 !important;
+}
+
+html.dark .student-id-cell {
+  color: #8B5CF6 !important;
+}
+
+html.dark .exam-grade-badge {
+  background: #0f172a !important;
+  color: #cbd5e1 !important;
+  border: 1px solid #334155 !important;
+}
+
+html.dark .exam-table strong {
+  color: #8B5CF6 !important;
+}
+
+html.dark .exam-badge {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #8B5CF6 !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+}
+
+/* ==========================================================================
+   EXAM PAPERS PAGE DARK MODE OVERRIDES
+   ========================================================================== */
+html.dark .ep-filters,
+html.dark .ep-card,
+html.dark .ep-form-container,
+html.dark .ep-questions-section,
+html.dark .ep-question-card,
+html.dark .ep-modal {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+  color: #f8fafc !important;
+}
+
+html.dark .ep-card-title,
+html.dark .ep-form-container h2,
+html.dark .ep-questions-header h3,
+html.dark .ep-modal-header h2,
+html.dark .ep-modal-q-text {
+  color: #f8fafc !important;
+}
+
+html.dark .ep-subtitle,
+html.dark .ep-modal-header p,
+html.dark .ep-modal-q-marks {
+  color: #94a3b8 !important;
+}
+
+html.dark .ep-card-meta span,
+html.dark .ep-modal-meta,
+html.dark .ep-total-badge,
+html.dark .ep-modal-q,
+html.dark .ep-modal-option {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .ep-card-teacher {
+  color: #94a3b8 !important;
+}
+
+html.dark .ep-card-type-badge,
+html.dark .ep-modal-q-type {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #8B5CF6 !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+}
+
+html.dark .ep-modal-instructions {
+  background: rgba(245, 158, 11, 0.15) !important;
+  border: 1px solid rgba(245, 158, 11, 0.3) !important;
+  color: #fde68a !important;
+}
+
+html.dark .ep-view-btn,
+html.dark .ep-print-btn,
+html.dark .ep-edit-btn,
+html.dark .ep-delete-btn,
+html.dark .ep-modal-close {
+  border: 1px solid #334155 !important;
+}
+
+/* ==========================================================================
+   EXTRA INCOME PAGE DARK MODE OVERRIDES
+   ========================================================================== */
+html.dark .extra-income-page,
+html.dark .extra-income-content {
+  background: transparent !important;
+  color: #f8fafc !important;
+}
+
+html.dark .extra-income-table {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+  color: #f8fafc !important;
+}
+
+html.dark .total-display {
+  background: #1e293b !important;
+  color: #4ade80 !important;
+  border-bottom: 2px solid #22c55e !important;
+}
+
+html.dark .total-display strong {
+  color: #4ade80 !important;
+}
+
+html.dark .extra-income-table table {
+  background: transparent !important;
+  color: #f8fafc !important;
+}
+
+html.dark .extra-income-table thead,
+html.dark .extra-income-table thead tr,
+html.dark .extra-income-table th {
+  background: #0f172a !important;
+  color: #cbd5e1 !important;
+  border-bottom: 2px solid #334155 !important;
+}
+
+html.dark .extra-income-table td {
+  background: transparent !important;
+  color: #f8fafc !important;
+  border-top: 1px solid #1e293b !important;
+}
+
+html.dark .extra-income-table tbody tr:hover td {
+  background: #162032 !important;
+}
+
+html.dark .extra-income-form-container {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .extra-income-form-container h2 {
+  color: #f8fafc !important;
+}
+
+/* ==========================================================================
+   SALARY PAGE DARK MODE OVERRIDES
+   ========================================================================== */
+html.dark .salary-page,
+html.dark .salary-content {
+  background: transparent !important;
+  color: #f8fafc !important;
+}
+
+html.dark .salary-table-container,
+html.dark .commission-form-container,
+html.dark .existing-commissions-section {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+  color: #f8fafc !important;
+}
+
+html.dark .salary-table {
+  background: transparent !important;
+  color: #f8fafc !important;
+}
+
+html.dark .salary-table thead,
+html.dark .salary-table thead tr,
+html.dark .salary-table th {
+  background: #0f172a !important;
+  color: #cbd5e1 !important;
+  border-bottom: 2px solid #334155 !important;
+}
+
+html.dark .salary-table td {
+  background: transparent !important;
+  color: #f8fafc !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+html.dark .salary-table tbody tr:hover td {
+  background: #162032 !important;
+}
+
+html.dark .salary-amount {
+  color: #f8fafc !important;
+}
+
+html.dark .commission-amount {
+  color: #8B5CF6 !important;
+}
+
+html.dark .commission-month-badge {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #8B5CF6 !important;
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+html.dark .role-badge {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #86efac !important;
+}
+
+html.dark .salary-table .total-row,
+html.dark .salary-table tr.total-row,
+html.dark .salary-table .total-row td {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border-top: 2px solid #334155 !important;
+}
+
+html.dark .total-salary-amount,
+html.dark .total-amount-cell {
+  color: #4ade80 !important;
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   SUBJECTS PAGE DARK MODE OVERRIDES
+   ========================================================================== */
+html.dark .subjects-page,
+html.dark .subjects-content {
+  background: transparent !important;
+  color: #f8fafc !important;
+}
+
+html.dark .subject-card {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+  color: #f8fafc !important;
+}
+
+html.dark .subject-image-container {
+  background: #0f172a !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+html.dark .subject-name {
+  color: #f8fafc !important;
+}
+
+html.dark .subject-conductor {
+  color: #94a3b8 !important;
+}
+
+html.dark .subject-conductor strong {
+  color: #f8fafc !important;
+}
+
+html.dark .subject-description {
+  color: #cbd5e1 !important;
+}
+
+html.dark .subject-card-footer {
+  border-top: 1px solid #334155 !important;
+}
+
+/* ==========================================================================
+   EMPLOYEES PAGE REDESIGN DARK MODE OVERRIDES
+   ========================================================================== */
+html.dark .employee-page-title {
+  color: #f8fafc !important;
+}
+
+html.dark .employee-page-subtitle {
+  color: #94a3b8 !important;
+}
+
+html.dark .breadcrumb-separator {
+  color: #475569 !important;
+}
+
+html.dark .breadcrumb-current {
+  color: #94a3b8 !important;
+}
+
+html.dark .report-btn-outlined {
+  background: #1e293b !important;
+  color: #8B5CF6 !important;
+  border-color: #6D28D9 !important;
+}
+
+html.dark .report-btn-outlined:hover:not(:disabled) {
+  background: rgba(109, 40, 217, 0.25) !important;
+  border-color: #8B5CF6 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .summary-metric-card {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.dark .summary-metric-label {
+  color: #94a3b8 !important;
+}
+
+html.dark .summary-metric-value {
+  color: #f8fafc !important;
+}
+
+html.dark .summary-icon-badge.sky {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #8B5CF6 !important;
+}
+
+html.dark .summary-icon-badge.green {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #4ade80 !important;
+}
+
+html.dark .summary-icon-badge.lavender {
+  background: rgba(124, 58, 237, 0.2) !important;
+  color: #c084fc !important;
+}
+
+html.dark .employee-table-card {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark .employee-table-toolbar {
+  background: #1e293b !important;
+  border-bottom-color: #334155 !important;
+}
+
+html.dark .toolbar-search-input {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .toolbar-search-input:focus {
+  border-color: #8B5CF6 !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2) !important;
+}
+
+html.dark .toolbar-filter-label {
+  color: #94a3b8 !important;
+}
+
+html.dark .toolbar-role-select {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .employee-modern-table thead {
+  background: #0f172a !important;
+}
+
+html.dark .employee-modern-table th {
+  color: #94a3b8 !important;
+  border-bottom-color: #334155 !important;
+}
+
+html.dark .employee-modern-table td {
+  border-bottom-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .employee-table-row:hover {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+html.dark .employee-full-name {
+  color: #f8fafc !important;
+}
+
+html.dark .salary-tabular-value {
+  color: #f8fafc !important;
+}
+
+html.dark .employee-table-footer {
+  background: #1e293b !important;
+  border-top-color: #334155 !important;
+}
+
+html.dark .footer-pagination-info {
+  color: #94a3b8 !important;
+}
+
+html.dark .footer-pagination-info strong {
+  color: #f8fafc !important;
+}
+
+html.dark .pagination-nav-btn {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .pagination-nav-btn:hover:not(:disabled) {
+  background: #6D28D9 !important;
+  color: #ffffff !important;
+  border-color: #6D28D9 !important;
+}
+
+html.dark .pagination-page-btn {
+  color: #cbd5e1 !important;
+}
+
+html.dark .pagination-page-btn:hover:not(.active) {
+  background: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .employee-empty-state h3 {
+  color: #f8fafc !important;
+}
+
+html.dark .employee-empty-state p {
+  color: #94a3b8 !important;
+}
+
+/* ==========================================================================
+   STUDENT REGISTRATION REDESIGN: DARK MODE STYLES
+   ========================================================================== */
+html.dark .students-page-title {
+  color: #f8fafc !important;
+}
+
+html.dark .students-page-subtitle {
+  color: #94a3b8 !important;
+}
+
+html.dark .report-btn-outlined {
+  background: transparent !important;
+  color: #8B5CF6 !important;
+  border-color: #8B5CF6 !important;
+}
+
+html.dark .report-btn-outlined:hover:not(:disabled) {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #7dd3fc !important;
+  border-color: #8B5CF6 !important;
+}
+
+html.dark .student-table-card {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.dark .student-table-toolbar {
+  background: #1e293b !important;
+  border-bottom-color: #334155 !important;
+}
+
+html.dark .toolbar-search-input {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .toolbar-search-input:focus {
+  background: #0f172a !important;
+  border-color: #8B5CF6 !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2) !important;
+}
+
+html.dark .toolbar-filter-select {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .toolbar-filter-select:focus {
+  border-color: #8B5CF6 !important;
+}
+
+html.dark .student-modern-table thead,
+html.dark .student-modern-table th {
+  background: #0f172a !important;
+  color: #94a3b8 !important;
+  border-bottom-color: #334155 !important;
+}
+
+html.dark .student-modern-table td {
+  border-bottom-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .student-table-row:hover {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+html.dark .student-id-mono-badge {
+  background: rgba(109, 40, 217, 0.3) !important;
+  color: #8B5CF6 !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+}
+
+html.dark .student-name-bold {
+  color: #f8fafc !important;
+}
+
+html.dark .student-subtext {
+  color: #94a3b8 !important;
+}
+
+html.dark .grade-pill-chip {
+  background: #0f172a !important;
+  color: #cbd5e1 !important;
+  border-color: #334155 !important;
+}
+
+html.dark .subject-title-text {
+  color: #f8fafc !important;
+}
+
+html.dark .teacher-subtitle {
+  color: #94a3b8 !important;
+}
+
+html.dark .schedule-mode-chip.mode-physical {
+  background: rgba(109, 40, 217, 0.3) !important;
+  color: #8B5CF6 !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+}
+
+html.dark .schedule-mode-chip.mode-online {
+  background: rgba(124, 58, 237, 0.25) !important;
+  color: #c084fc !important;
+  border: 1px solid rgba(192, 132, 252, 0.3) !important;
+}
+
+html.dark .schedule-time-row {
+  color: #e2e8f0 !important;
+}
+
+html.dark .schedule-location-row {
+  color: #94a3b8 !important;
+}
+
+html.dark .parent-name {
+  color: #f8fafc !important;
+}
+
+html.dark .parent-relation {
+  color: #94a3b8 !important;
+}
+
+html.dark .student-contact-link {
+  color: #8B5CF6 !important;
+}
+
+html.dark .student-contact-link:hover {
+  color: #7dd3fc !important;
+}
+
+html.dark .reg-date-text {
+  color: #94a3b8 !important;
+}
+
+html.dark .student-status-chip.status-active {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #86efac !important;
+}
+
+html.dark .student-status-chip.status-inactive {
+  background: #0f172a !important;
+  color: #94a3b8 !important;
+}
+
+html.dark .action-btn-edit-student {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #8B5CF6 !important;
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+html.dark .action-btn-edit-student:hover {
+  background: #6D28D9 !important;
+  color: #ffffff !important;
+}
+
+html.dark .action-btn-delete-student {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+html.dark .action-btn-delete-student:hover {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+html.dark .student-table-footer {
+  background: #1e293b !important;
+  border-top-color: #334155 !important;
+}
+
+html.dark .student-empty-state h3 {
+  color: #f8fafc !important;
+}
+
+html.dark .student-empty-state p {
+  color: #94a3b8 !important;
+}
+
+/* ==========================================================================
+   SUBJECTS PAGE REDESIGN: DARK MODE STYLES
+   ========================================================================== */
+html.dark .subjects-page-title {
+  color: #f8fafc !important;
+}
+
+html.dark .subjects-page-subtitle {
+  color: #94a3b8 !important;
+}
+
+html.dark .subjects-search-input {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .subjects-search-input:focus {
+  background: #0f172a !important;
+  border-color: #8B5CF6 !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2) !important;
+}
+
+html.dark .modern-subject-card {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.dark .modern-subject-card:hover {
+  border-color: #8B5CF6 !important;
+  box-shadow: 0 12px 28px rgba(109, 40, 217, 0.3) !important;
+}
+
+html.dark .subject-card-title {
+  color: #f8fafc !important;
+}
+
+html.dark .lecturer-label {
+  color: #94a3b8 !important;
+}
+
+html.dark .lecturer-name {
+  color: #e2e8f0 !important;
+}
+
+html.dark .subject-card-dashed-divider {
+  border-top-color: #334155 !important;
+}
+
+html.dark .enrolled-label {
+  color: #94a3b8 !important;
+}
+
+html.dark .enrolled-badge {
+  background: rgba(109, 40, 217, 0.3) !important;
+  color: #8B5CF6 !important;
+}
+
+html.dark .subject-action-btn.edit {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #8B5CF6 !important;
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+html.dark .subject-action-btn.edit:hover {
+  background: #6D28D9 !important;
+  color: #ffffff !important;
+  border-color: #6D28D9 !important;
+}
+
+html.dark .subject-action-btn.delete {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+html.dark .subject-action-btn.delete:hover {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border-color: #dc2626 !important;
+}
+
+html.dark .subject-add-dashed-card {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+html.dark .subject-add-dashed-card:hover {
+  background: rgba(109, 40, 217, 0.15) !important;
+  border-color: #8B5CF6 !important;
+}
+
+html.dark .add-dashed-title {
+  color: #f8fafc !important;
+}
+
+html.dark .add-dashed-icon-circle {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #8B5CF6 !important;
+}
+
+html.dark .subject-add-dashed-card:hover .add-dashed-icon-circle {
+  background: #6D28D9 !important;
+  color: #ffffff !important;
+}
+
+html.dark .subject-empty-state {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .subject-empty-state h3 {
+  color: #f8fafc !important;
+}
+
+html.dark .subject-empty-state p {
+  color: #94a3b8 !important;
+}
+
+html.dark .subject-card-skeleton {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .skeleton-image,
+html.dark .skeleton-title,
+html.dark .skeleton-lecturer,
+html.dark .skeleton-enrolled,
+html.dark .skeleton-actions {
+  background: #334155 !important;
+}
+
+html.dark .shimmer {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%) !important;
+  background-size: 200% 100% !important;
+}
+
+html.dark .cover-category-pill {
+  background: #0f172a !important;
+  color: #8B5CF6 !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+}
+
+/* ==========================================================================
+   Payment Page Redesign - Dark Mode Support
+   ========================================================================== */
+html.dark .payment-page {
+  background: #0b1120 !important;
+}
+
+html.dark .payment-page-title,
+html.dark .record-header-title h2,
+html.dark .records-title-top h2,
+html.dark .student-card-name,
+html.dark .subject-item-title,
+html.dark .meta-value,
+html.dark .total-amount-val,
+html.dark .student-name-text,
+html.dark .no-payments h3 {
+  color: #f8fafc !important;
+}
+
+html.dark .payment-page-subtitle,
+html.dark .record-header-title p,
+html.dark .records-title-desc,
+html.dark .input-helper-text,
+html.dark .meta-label,
+html.dark .table-footer-info,
+html.dark .payment-date-text,
+html.dark .month-label,
+html.dark .no-payments p,
+html.dark .payment-loading-state p {
+  color: #94a3b8 !important;
+}
+
+html.dark .payment-record-card,
+html.dark .payments-list-section,
+html.dark .summary-metric-card,
+html.dark .modal-content.payment-edit-modal {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.dark .summary-metric-value {
+  color: #f8fafc !important;
+}
+
+html.dark .payment-record-header,
+html.dark .payments-toolbar {
+  border-bottom-color: #334155 !important;
+}
+
+html.dark .record-header-icon {
+  background: rgba(109, 40, 217, 0.25) !important;
+}
+
+html.dark .student-search-input-wrapper input,
+html.dark .fee-input-wrapper input,
+html.dark .form-group select,
+html.dark .form-group input[type="date"],
+html.dark .payments-search-input,
+html.dark .status-filter-select {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .student-info-card {
+  background: rgba(109, 40, 217, 0.12) !important;
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+html.dark .student-info-grid {
+  border-top-color: rgba(139, 92, 246, 0.2) !important;
+}
+
+html.dark .student-suggestions-dropdown {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.dark .suggestions-header {
+  background: #0f172a !important;
+  border-bottom-color: #334155 !important;
+  color: #94a3b8 !important;
+}
+
+html.dark .suggestion-item {
+  border-bottom-color: #334155 !important;
+}
+
+html.dark .suggestion-item:hover {
+  background: rgba(109, 40, 217, 0.2) !important;
+}
+
+html.dark .suggestion-name {
+  color: #f8fafc !important;
+}
+
+html.dark .suggestion-badge {
+  background: #334155 !important;
+  color: #8B5CF6 !important;
+}
+
+html.dark .subjects-checkbox-list {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+html.dark .subject-checkbox-item {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .subject-checkbox-item:hover {
+  background: #334155 !important;
+}
+
+html.dark .segmented-filters-container {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+html.dark .cluster-pills {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .status-pill-btn {
+  color: #94a3b8 !important;
+}
+
+html.dark .status-pill-btn:hover:not(.active) {
+  background: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .payments-table-container {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .payments-table thead {
+  background: #0f172a !important;
+  border-bottom-color: #334155 !important;
+}
+
+html.dark .payments-table th {
+  color: #94a3b8 !important;
+}
+
+html.dark .payments-table tbody tr {
+  border-bottom-color: #334155 !important;
+}
+
+html.dark .payments-table tbody tr:hover {
+  background: rgba(109, 40, 217, 0.15) !important;
+}
+
+html.dark .payments-table td {
+  color: #f8fafc !important;
+}
+
+html.dark .subject-tag {
+  background: #0f172a !important;
+  color: #cbd5e1 !important;
+  border-color: #334155 !important;
+}
+
+html.dark .student-id-badge {
+  background: rgba(109, 40, 217, 0.25) !important;
+  color: #8B5CF6 !important;
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+html.dark .payment-method-chip {
+  background: #0f172a !important;
+  color: #cbd5e1 !important;
+  border-color: #334155 !important;
+}
+
+html.dark .pagination-btn {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .pagination-btn:hover:not(:disabled) {
+  background: #6D28D9 !important;
+  color: #ffffff !important;
+  border-color: #6D28D9 !important;
+}
+
+html.dark .pagination-page-number {
+  color: #94a3b8 !important;
+}
+
+html.dark .pagination-page-number:hover:not(.active) {
+  background: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .active-filter-strip {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #94a3b8 !important;
+}
+
+html.dark .clear-all-filters-btn {
+  background: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .total-amount-summary-box {
+  background: rgba(22, 163, 74, 0.15) !important;
+  border-color: rgba(34, 197, 94, 0.3) !important;
+}
+
+html.dark .total-summary-label {
+  color: #4ade80 !important;
+}
+
+html.dark .total-summary-value {
+  color: #86efac !important;
+}
+
+/* =========================================================
+   Student Activities Redesign - Dark Mode Support
+   ========================================================= */
+html.dark .activities-page {
+  background: #0b1120 !important;
+}
+
+html.dark .activities-page-title,
+html.dark .class-subject-name,
+html.dark .student-full-name,
+html.dark .activities-empty-state h3 {
+  color: #f8fafc !important;
+}
+
+html.dark .activities-page-subtitle,
+html.dark .activities-empty-state p,
+html.dark .class-teacher-name,
+html.dark .student-grade-tag,
+html.dark .kv-label {
+  color: #94a3b8 !important;
+}
+
+html.dark .activities-summary-cards .summary-metric-card,
+html.dark .activities-filter-card,
+html.dark .activities-table-card {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.dark .activities-search-input,
+html.dark .filter-dropdown-field select {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .activities-table thead th {
+  background: #0f172a !important;
+  border-bottom-color: #334155 !important;
+  color: #94a3b8 !important;
+}
+
+html.dark .activities-table tbody tr {
+  border-bottom-color: #334155 !important;
+}
+
+html.dark .activities-table tbody tr:hover {
+  background: rgba(109, 40, 217, 0.15) !important;
+}
+
+html.dark .student-group-parent,
+html.dark .action-group-parent {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .student-row-group.group-sub-row {
+  background: #192437 !important;
+  border-top-color: #334155 !important;
+}
+
+html.dark .activities-table td {
+  color: #f8fafc !important;
+}
+
+html.dark .subject-day-pill,
+html.dark .subject-location-pill {
+  background: #0f172a !important;
+  color: #cbd5e1 !important;
+  border-color: #334155 !important;
+}
+
+html.dark .student-subject-count-badge {
+  background: #0f172a !important;
+  color: #8B5CF6 !important;
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+html.dark .reset-filters-btn {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .reset-filters-btn:hover {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+html.dark .kv-val {
+  color: #cbd5e1 !important;
+}
+
+html.dark .kv-val-bold {
+  color: #f8fafc !important;
+}
+
+html.dark .attendance-progress-track,
+html.dark .summary-thin-progress {
+  background: #0f172a !important;
+}
+
+html.dark .attendance-sub-meta {
+  color: #94a3b8 !important;
+}
+
+html.dark .attendance-sub-meta strong {
+  color: #f8fafc !important;
+}
+
+html.dark .shimmer {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%) !important;
+  background-size: 200% 100% !important;
+}
+
+/* ==========================================================================
+   GLOBAL RESPONSIVE HORIZONTAL SCROLLBAR SYSTEM FOR ALL TABLES
+   Ensures every table across all current and future admin functions is 
+   horizontally scrollable without breaking UI layouts.
+   ========================================================================== */
+
+/* 1. All table containers have auto overflow-x, full width, and touch scrolling */
+.table-responsive,
+.table-responsive-wrapper,
+.student-table-responsive,
+.class-table-responsive,
+.classes-table-container,
+.employee-table-responsive,
+.exam-table-container,
+.payments-table-container,
+.finance-summary-table-wrapper,
+.marks-table-wrapper,
+.marks-table,
+.attempts-list,
+.attendance-list-container,
+.modal-table-wrap,
+[class*="-table-wrapper"],
+[class*="-table-container"],
+[class*="-table-responsive"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: visible;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+}
+
+/* 2. Custom modern scrollbar styling for all table wrapper containers (Webkit) */
+.table-responsive::-webkit-scrollbar,
+.table-responsive-wrapper::-webkit-scrollbar,
+.student-table-responsive::-webkit-scrollbar,
+.class-table-responsive::-webkit-scrollbar,
+.classes-table-container::-webkit-scrollbar,
+.employee-table-responsive::-webkit-scrollbar,
+.exam-table-container::-webkit-scrollbar,
+.payments-table-container::-webkit-scrollbar,
+.finance-summary-table-wrapper::-webkit-scrollbar,
+.marks-table-wrapper::-webkit-scrollbar,
+.marks-table::-webkit-scrollbar,
+.attempts-list::-webkit-scrollbar,
+.attendance-list-container::-webkit-scrollbar,
+.modal-table-wrap::-webkit-scrollbar,
+[class*="-table-wrapper"]::-webkit-scrollbar,
+[class*="-table-container"]::-webkit-scrollbar,
+[class*="-table-responsive"]::-webkit-scrollbar {
+  height: 8px !important;
+  width: 8px !important;
+}
+
+.table-responsive::-webkit-scrollbar-track,
+.table-responsive-wrapper::-webkit-scrollbar-track,
+.student-table-responsive::-webkit-scrollbar-track,
+.class-table-responsive::-webkit-scrollbar-track,
+.classes-table-container::-webkit-scrollbar-track,
+.employee-table-responsive::-webkit-scrollbar-track,
+.exam-table-container::-webkit-scrollbar-track,
+.payments-table-container::-webkit-scrollbar-track,
+.finance-summary-table-wrapper::-webkit-scrollbar-track,
+.marks-table-wrapper::-webkit-scrollbar-track,
+.marks-table::-webkit-scrollbar-track,
+.attempts-list::-webkit-scrollbar-track,
+.attendance-list-container::-webkit-scrollbar-track,
+.modal-table-wrap::-webkit-scrollbar-track,
+[class*="-table-wrapper"]::-webkit-scrollbar-track,
+[class*="-table-container"]::-webkit-scrollbar-track,
+[class*="-table-responsive"]::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb,
+.table-responsive-wrapper::-webkit-scrollbar-thumb,
+.student-table-responsive::-webkit-scrollbar-thumb,
+.class-table-responsive::-webkit-scrollbar-thumb,
+.classes-table-container::-webkit-scrollbar-thumb,
+.employee-table-responsive::-webkit-scrollbar-thumb,
+.exam-table-container::-webkit-scrollbar-thumb,
+.payments-table-container::-webkit-scrollbar-thumb,
+.finance-summary-table-wrapper::-webkit-scrollbar-thumb,
+.marks-table-wrapper::-webkit-scrollbar-thumb,
+.marks-table::-webkit-scrollbar-thumb,
+.attempts-list::-webkit-scrollbar-thumb,
+.attendance-list-container::-webkit-scrollbar-thumb,
+.modal-table-wrap::-webkit-scrollbar-thumb,
+[class*="-table-wrapper"]::-webkit-scrollbar-thumb,
+[class*="-table-container"]::-webkit-scrollbar-thumb,
+[class*="-table-responsive"]::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid #f1f5f9;
+  transition: background 0.2s ease;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover,
+.table-responsive-wrapper::-webkit-scrollbar-thumb:hover,
+.student-table-responsive::-webkit-scrollbar-thumb:hover,
+.class-table-responsive::-webkit-scrollbar-thumb:hover,
+.classes-table-container::-webkit-scrollbar-thumb:hover,
+.employee-table-responsive::-webkit-scrollbar-thumb:hover,
+.exam-table-container::-webkit-scrollbar-thumb:hover,
+.payments-table-container::-webkit-scrollbar-thumb:hover,
+.finance-summary-table-wrapper::-webkit-scrollbar-thumb:hover,
+.marks-table-wrapper::-webkit-scrollbar-thumb:hover,
+.marks-table::-webkit-scrollbar-thumb:hover,
+.attempts-list::-webkit-scrollbar-thumb:hover,
+.attendance-list-container::-webkit-scrollbar-thumb:hover,
+.modal-table-wrap::-webkit-scrollbar-thumb:hover,
+[class*="-table-wrapper"]::-webkit-scrollbar-thumb:hover,
+[class*="-table-container"]::-webkit-scrollbar-thumb:hover,
+[class*="-table-responsive"]::-webkit-scrollbar-thumb:hover {
+  background: #6D28D9;
+}
+
+/* 3. Dark mode scrollbar theme */
+html.dark .table-responsive,
+html.dark .table-responsive-wrapper,
+html.dark .student-table-responsive,
+html.dark .class-table-responsive,
+html.dark .classes-table-container,
+html.dark .employee-table-responsive,
+html.dark .exam-table-container,
+html.dark .payments-table-container,
+html.dark .finance-summary-table-wrapper,
+html.dark .marks-table-wrapper,
+html.dark .marks-table,
+html.dark .attempts-list,
+html.dark .attendance-list-container,
+html.dark .modal-table-wrap,
+html.dark [class*="-table-wrapper"],
+html.dark [class*="-table-container"],
+html.dark [class*="-table-responsive"] {
+  scrollbar-color: #475569 #0f172a;
+}
+
+html.dark .table-responsive::-webkit-scrollbar-track,
+html.dark .table-responsive-wrapper::-webkit-scrollbar-track,
+html.dark .student-table-responsive::-webkit-scrollbar-track,
+html.dark .class-table-responsive::-webkit-scrollbar-track,
+html.dark .classes-table-container::-webkit-scrollbar-track,
+html.dark .employee-table-responsive::-webkit-scrollbar-track,
+html.dark .exam-table-container::-webkit-scrollbar-track,
+html.dark .payments-table-container::-webkit-scrollbar-track,
+html.dark .finance-summary-table-wrapper::-webkit-scrollbar-track,
+html.dark .marks-table-wrapper::-webkit-scrollbar-track,
+html.dark .marks-table::-webkit-scrollbar-track,
+html.dark .attempts-list::-webkit-scrollbar-track,
+html.dark .attendance-list-container::-webkit-scrollbar-track,
+html.dark .modal-table-wrap::-webkit-scrollbar-track,
+html.dark [class*="-table-wrapper"]::-webkit-scrollbar-track,
+html.dark [class*="-table-container"]::-webkit-scrollbar-track,
+html.dark [class*="-table-responsive"]::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+html.dark .table-responsive::-webkit-scrollbar-thumb,
+html.dark .table-responsive-wrapper::-webkit-scrollbar-thumb,
+html.dark .student-table-responsive::-webkit-scrollbar-thumb,
+html.dark .class-table-responsive::-webkit-scrollbar-thumb,
+html.dark .classes-table-container::-webkit-scrollbar-thumb,
+html.dark .employee-table-responsive::-webkit-scrollbar-thumb,
+html.dark .exam-table-container::-webkit-scrollbar-thumb,
+html.dark .payments-table-container::-webkit-scrollbar-thumb,
+html.dark .finance-summary-table-wrapper::-webkit-scrollbar-thumb,
+html.dark .marks-table-wrapper::-webkit-scrollbar-thumb,
+html.dark .marks-table::-webkit-scrollbar-thumb,
+html.dark .attempts-list::-webkit-scrollbar-thumb,
+html.dark .attendance-list-container::-webkit-scrollbar-thumb,
+html.dark .modal-table-wrap::-webkit-scrollbar-thumb,
+html.dark [class*="-table-wrapper"]::-webkit-scrollbar-thumb,
+html.dark [class*="-table-container"]::-webkit-scrollbar-thumb,
+html.dark [class*="-table-responsive"]::-webkit-scrollbar-thumb {
+  background: #334155;
+  border: 2px solid #0f172a;
+}
+
+html.dark .table-responsive::-webkit-scrollbar-thumb:hover,
+html.dark .table-responsive-wrapper::-webkit-scrollbar-thumb:hover,
+html.dark .student-table-responsive::-webkit-scrollbar-thumb:hover,
+html.dark .class-table-responsive::-webkit-scrollbar-thumb:hover,
+html.dark .classes-table-container::-webkit-scrollbar-thumb:hover,
+html.dark .employee-table-responsive::-webkit-scrollbar-thumb:hover,
+html.dark .exam-table-container::-webkit-scrollbar-thumb:hover,
+html.dark .payments-table-container::-webkit-scrollbar-thumb:hover,
+html.dark .finance-summary-table-wrapper::-webkit-scrollbar-thumb:hover,
+html.dark .marks-table-wrapper::-webkit-scrollbar-thumb:hover,
+html.dark .marks-table::-webkit-scrollbar-thumb:hover,
+html.dark .attempts-list::-webkit-scrollbar-thumb:hover,
+html.dark .attendance-list-container::-webkit-scrollbar-thumb:hover,
+html.dark .modal-table-wrap::-webkit-scrollbar-thumb:hover,
+html.dark [class*="-table-wrapper"]::-webkit-scrollbar-thumb:hover,
+html.dark [class*="-table-container"]::-webkit-scrollbar-thumb:hover,
+html.dark [class*="-table-responsive"]::-webkit-scrollbar-thumb:hover {
+  background: #8B5CF6;
+}
+
+div:has(> table) {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+}
+
+html.dark div:has(> table) {
+  scrollbar-color: #475569 #0f172a;
+}
+
+div:has(> table)::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+div:has(> table)::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+
+html.dark div:has(> table)::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+div:has(> table)::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid #f1f5f9;
+  transition: background 0.2s ease;
+}
+
+html.dark div:has(> table)::-webkit-scrollbar-thumb {
+  background: #334155;
+  border: 2px solid #0f172a;
+}
+
+div:has(> table)::-webkit-scrollbar-thumb:hover {
+  background: #6D28D9;
+}
+
+html.dark div:has(> table)::-webkit-scrollbar-thumb:hover {
+  background: #8B5CF6;
+}
+
+/* 5. Force minimum display widths on all data tables so they naturally overflow & scroll */
+.table-responsive > table,
+.table-responsive-wrapper > table,
+.student-table-responsive > table,
+.class-table-responsive > table,
+.classes-table-container > table,
+.employee-table-responsive > table,
+.exam-table-container > table,
+.payments-table-container > table,
+.marks-table-wrapper > table,
+.marks-table > table,
+.attempts-list > table,
+.attendance-list-container > table,
+.modal-table-wrap > table {
+  min-width: 880px !important;
+}
+
+/* For smaller summary tables (like Income overview details) */
+.finance-summary-table-wrapper > table {
+  min-width: 520px !important;
+}
+
+/* ==========================================================================
+   GLOBAL BULLETPROOF DARK MODE SHIELD
+   Ensures no hidden fonts or broken charts anywhere in the admin portal
+   ========================================================================== */
+
+/* 1. Global Form Inputs Contrast */
+html.dark input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]),
+html.dark textarea,
+html.dark select {
+  background-color: #16082D !important;
+  color: #E8EEF8 !important;
+  border-color: #352052 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+html.dark input:focus:not([type="checkbox"]):not([type="radio"]),
+html.dark textarea:focus,
+html.dark select:focus {
+  border-color: #8B5CF6 !important;
+  outline: none !important;
+}
+
+html.dark input:disabled,
+html.dark textarea:disabled,
+html.dark select:disabled {
+  background-color: #0e1726 !important;
+  color: #64748b !important;
+  border-color: #1e293b !important;
+}
+
+/* 2. Global Modal & Popover Contrast */
+html.dark .modal,
+html.dark .modal-container,
+html.dark .modal-content,
+html.dark .modal-card,
+html.dark .modal-box,
+html.dark [class*="-modal-content"],
+html.dark [class*="-modal-card"],
+html.dark [class*="-modal-box"] {
+  background-color: #241044 !important;
+  color: #E8EEF8 !important;
+  border-color: #352052 !important;
+}
+
+html.dark .modal-header,
+html.dark [class*="-modal-header"] {
+  border-bottom-color: #352052 !important;
+}
+
+html.dark .modal-footer,
+html.dark [class*="-modal-footer"] {
+  border-top-color: #352052 !important;
+}
+
+html.dark .modal-header h2,
+html.dark .modal-header h3,
+html.dark [class*="-modal-header"] h2,
+html.dark [class*="-modal-header"] h3 {
+  color: #E8EEF8 !important;
+}
+
+html.dark .modal-header p,
+html.dark [class*="-modal-header"] p {
+  color: #94a3b8 !important;
+}
+
+/* 3. Global Table Cells Contrast */
+html.dark table th {
+  background-color: #352052 !important;
+  color: #E8EEF8 !important;
+  border-color: #352052 !important;
+}
+
+html.dark table td {
+  border-color: #352052 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark table tr:hover td {
+  background-color: #182844 !important;
+}
+
+/* 4. Global Card Backgrounds & Borders */
+html.dark [class*="-card"]:not(.metric-icon-badge):not(.status-badge):not(.badge) {
+  border-color: #352052 !important;
+}
+
+/* 5. Chart Texts, Donut Centers, and Tooltips */
+html.dark .donut-center-amount,
+html.dark [class*="donut-center-amount"] {
+  color: #E8EEF8 !important;
+}
+
+html.dark .donut-center-label,
+html.dark [class*="donut-center-label"] {
+  color: #94a3b8 !important;
+}
+
+html.dark .chart-y-axis span,
+html.dark .chart-month-label,
+html.dark .chart-legend-text {
+  color: #94a3b8 !important;
+}
+
+html.dark .chart-gridline {
+  border-top-color: #352052 !important;
+}
+
+/* 6. Empty States */
+html.dark .empty-state,
+html.dark [class*="-empty"] {
+  background-color: #16082D !important;
+  border-color: #352052 !important;
+  color: #94a3b8 !important;
+}
+
+/* ==========================================================================
+   UNIVERSAL DARK MODE SHIELD FOR ALL ADMIN CARDS, TOOLBARS & FORMS
+   ========================================================================== */
+html.dark [class*="-filter-toolbar"],
+body.dark-theme [class*="-filter-toolbar"],
+[data-theme="dark"] [class*="-filter-toolbar"],
+html.dark [class*="-toolbar-container"],
+body.dark-theme [class*="-toolbar-container"],
+[data-theme="dark"] [class*="-toolbar-container"],
+html.dark .filter-section,
+body.dark-theme .filter-section,
+[data-theme="dark"] .filter-section,
+html.dark .subjects-filter-toolbar,
+body.dark-theme .subjects-filter-toolbar,
+[data-theme="dark"] .subjects-filter-toolbar,
+html.dark .classes-toolbar-container,
+body.dark-theme .classes-toolbar-container,
+[data-theme="dark"] .classes-toolbar-container,
+html.dark .exam-filter-toolbar,
+body.dark-theme .exam-filter-toolbar,
+[data-theme="dark"] .exam-filter-toolbar,
+html.dark .expenses-filter-toolbar,
+body.dark-theme .expenses-filter-toolbar,
+[data-theme="dark"] .expenses-filter-toolbar {
+  background: #241044 !important;
+  border-color: #352052 !important;
+  color: #f8fafc !important;
+}
+
+html.dark [class*="-filter-toolbar"] select,
+body.dark-theme [class*="-filter-toolbar"] select,
+[data-theme="dark"] [class*="-filter-toolbar"] select,
+html.dark [class*="-toolbar-container"] select,
+body.dark-theme [class*="-toolbar-container"] select,
+[data-theme="dark"] [class*="-toolbar-container"] select,
+html.dark [class*="-filter-toolbar"] input,
+body.dark-theme [class*="-filter-toolbar"] input,
+[data-theme="dark"] [class*="-filter-toolbar"] input,
+html.dark [class*="-toolbar-container"] input,
+body.dark-theme [class*="-toolbar-container"] input,
+[data-theme="dark"] [class*="-toolbar-container"] input {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark [class*="-filter-toolbar"] label,
+body.dark-theme [class*="-filter-toolbar"] label,
+[data-theme="dark"] [class*="-filter-toolbar"] label,
+html.dark [class*="-toolbar-container"] label,
+body.dark-theme [class*="-toolbar-container"] label,
+[data-theme="dark"] [class*="-toolbar-container"] label {
+  color: #cbd5e1 !important;
+}
+
+/* Stat & Summary Cards Universal */
+html.dark [class*="-summary-card"],
+body.dark-theme [class*="-summary-card"],
+[data-theme="dark"] [class*="-summary-card"],
+html.dark [class*="-stat-card"],
+body.dark-theme [class*="-stat-card"],
+[data-theme="dark"] [class*="-stat-card"],
+html.dark .summary-metric-card,
+body.dark-theme .summary-metric-card,
+[data-theme="dark"] .summary-metric-card,
+html.dark .exam-summary-card,
+body.dark-theme .exam-summary-card,
+[data-theme="dark"] .exam-summary-card,
+html.dark .expense-stat-card,
+body.dark-theme .expense-stat-card,
+[data-theme="dark"] .expense-stat-card {
+  background: #241044 !important;
+  border-color: #352052 !important;
+}
+
+/* Form Containers Universal */
+html.dark [class*="-form-container"],
+body.dark-theme [class*="-form-container"],
+[data-theme="dark"] [class*="-form-container"],
+html.dark .employee-form-container,
+body.dark-theme .employee-form-container,
+[data-theme="dark"] .employee-form-container,
+html.dark .subject-form-container,
+body.dark-theme .subject-form-container,
+[data-theme="dark"] .subject-form-container,
+html.dark .exam-form-container,
+body.dark-theme .exam-form-container,
+[data-theme="dark"] .exam-form-container,
+html.dark .expense-form-container,
+body.dark-theme .expense-form-container,
+[data-theme="dark"] .expense-form-container {
+  background: #241044 !important;
+  border-color: #352052 !important;
+  color: #f8fafc !important;
+}
+
+html.dark [class*="-form-container"] h2,
+body.dark-theme [class*="-form-container"] h2,
+[data-theme="dark"] [class*="-form-container"] h2,
+html.dark [class*="-form-container"] h3,
+body.dark-theme [class*="-form-container"] h3,
+[data-theme="dark"] [class*="-form-container"] h3 {
+  color: #f8fafc !important;
+}
+
+html.dark [class*="-form-container"] p,
+body.dark-theme [class*="-form-container"] p,
+[data-theme="dark"] [class*="-form-container"] p {
+  color: #94a3b8 !important;
+}
+
+html.dark [class*="-form-container"] label,
+body.dark-theme [class*="-form-container"] label,
+[data-theme="dark"] [class*="-form-container"] label {
+  color: #cbd5e1 !important;
+}
+
+html.dark [class*="-form-container"] input,
+body.dark-theme [class*="-form-container"] input,
+[data-theme="dark"] [class*="-form-container"] input,
+html.dark [class*="-form-container"] select,
+body.dark-theme [class*="-form-container"] select,
+[data-theme="dark"] [class*="-form-container"] select,
+html.dark [class*="-form-container"] textarea,
+body.dark-theme [class*="-form-container"] textarea,
+[data-theme="dark"] [class*="-form-container"] textarea {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+/* Sidebar Active Items & Labels */
+html.dark .nav-item.active .nav-label,
+body.dark-theme .nav-item.active .nav-label,
+[data-theme="dark"] .nav-item.active .nav-label {
+  color: #8B5CF6 !important;
+}
+
+html.dark .nav-item.active .nav-icon,
+body.dark-theme .nav-item.active .nav-icon,
+[data-theme="dark"] .nav-item.active .nav-icon {
+  stroke: #8B5CF6 !important;
+  color: #8B5CF6 !important;
+}
+
+/* Breakdown Section Cards & Income Calculation */
+html.dark .income-breakdown-wrapper,
+body.dark-theme .income-breakdown-wrapper,
+[data-theme="dark"] .income-breakdown-wrapper,
+html.dark .breakdown-section-card,
+body.dark-theme .breakdown-section-card,
+[data-theme="dark"] .breakdown-section-card,
+html.dark .finance-summary-card,
+body.dark-theme .finance-summary-card,
+[data-theme="dark"] .finance-summary-card,
+html.dark .total-extra-income-banner,
+body.dark-theme .total-extra-income-banner,
+[data-theme="dark"] .total-extra-income-banner,
+html.dark .exam-records-card-header,
+body.dark-theme .exam-records-card-header,
+[data-theme="dark"] .exam-records-card-header {
+  background: #241044 !important;
+  border-color: #352052 !important;
+}
+
+html.dark .calc-main-label,
+body.dark-theme .calc-main-label,
+[data-theme="dark"] .calc-main-label {
+  color: #f8fafc !important;
+}
+
+html.dark .calc-sub-note,
+body.dark-theme .calc-sub-note,
+[data-theme="dark"] .calc-sub-note {
+  color: #94a3b8 !important;
+}
+
+/* Income Breakdown Items & Extra Income Text Fixes */
+html.dark .breakdown-item-card,
+body.dark-theme .breakdown-item-card,
+[data-theme="dark"] .breakdown-item-card {
+  background: #0f172a !important;
+  border-color: #352052 !important;
+}
+
+html.dark .breakdown-item-primary,
+body.dark-theme .breakdown-item-primary,
+[data-theme="dark"] .breakdown-item-primary,
+html.dark .breakdown-item-primary span,
+body.dark-theme .breakdown-item-primary span,
+[data-theme="dark"] .breakdown-item-primary span {
+  color: #f8fafc !important;
+}
+
+html.dark .breakdown-item-subtags,
+body.dark-theme .breakdown-item-subtags,
+[data-theme="dark"] .breakdown-item-subtags {
+  color: #8B5CF6 !important;
+}
+
+html.dark .breakdown-item-secondary,
+body.dark-theme .breakdown-item-secondary,
+[data-theme="dark"] .breakdown-item-secondary,
+html.dark .breakdown-item-secondary span,
+body.dark-theme .breakdown-item-secondary span,
+[data-theme="dark"] .breakdown-item-secondary span {
+  color: #94a3b8 !important;
+}
+
+html.dark .breakdown-item-status-pill,
+body.dark-theme .breakdown-item-status-pill,
+[data-theme="dark"] .breakdown-item-status-pill {
+  background: #1e293b !important;
+  color: #cbd5e1 !important;
+  border: 1px solid #334155 !important;
+}
+
+html.dark .breakdown-item-status-pill.paid,
+body.dark-theme .breakdown-item-status-pill.paid,
+[data-theme="dark"] .breakdown-item-status-pill.paid {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #4ade80 !important;
+  border: 1px solid rgba(34, 197, 94, 0.3) !important;
+}
+
+html.dark .income-title-text,
+body.dark-theme .income-title-text,
+[data-theme="dark"] .income-title-text {
+  color: #f8fafc !important;
+}
+
+html.dark .income-desc-text,
+body.dark-theme .income-desc-text,
+[data-theme="dark"] .income-desc-text {
+  color: #cbd5e1 !important;
+}
+
+html.dark .month-plain-text,
+body.dark-theme .month-plain-text,
+[data-theme="dark"] .month-plain-text {
+  color: #f8fafc !important;
+}
+
+html.dark .year-pill-soft,
+body.dark-theme .year-pill-soft,
+[data-theme="dark"] .year-pill-soft {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  color: #8B5CF6 !important;
+}
+
+html.dark .extra-income-table td,
+body.dark-theme .extra-income-table td,
+[data-theme="dark"] .extra-income-table td,
+html.dark .extra-income-table tbody td,
+body.dark-theme .extra-income-table tbody td,
+[data-theme="dark"] .extra-income-table tbody td {
+  background: #241044 !important;
+  border-bottom: 1px solid #1e293b !important;
+  color: #cbd5e1 !important;
+}
+
+/* ==========================================================================
+   GLOBAL FORM CONTROLS & SELECT DROPDOWN OPTIONS THEME
+   ========================================================================== */
+select,
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--primary, #6D28D9);
+}
+
+select:focus,
+.toolbar-filter-select:focus,
+.status-filter-select:focus,
+.leave-filter-select:focus,
+.filter-select-wrapper select:focus,
+.form-select:focus,
+.custom-select:focus {
+  border-color: var(--primary, #6D28D9);
+  outline-color: var(--primary, #6D28D9);
+  box-shadow: 0 0 0 3px var(--primary-soft, rgba(109, 40, 217, 0.15));
+}
+
+select option {
+  background-color: var(--card-bg, #ffffff);
+  color: var(--text-main, #0f172a);
+  padding: 8px 12px;
+}
+
+select option:checked {
+  background-color: var(--primary, #6D28D9) !important;
+  background: var(--primary, #6D28D9) linear-gradient(0deg, var(--primary, #6D28D9) 0%, var(--primary, #6D28D9) 100%) !important;
+  color: #ffffff !important;
+}
+
+select option:hover,
+select option:focus {
+  background-color: var(--primary-soft, #EDE5F5) !important;
+  color: var(--primary, #6D28D9) !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+

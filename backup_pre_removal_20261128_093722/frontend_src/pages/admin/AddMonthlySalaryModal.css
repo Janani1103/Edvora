@@ -1,0 +1,842 @@
+/* ==========================================================================
+   AddMonthlySalaryModal.css
+   Modern, responsive styling for Monthly Salary Auto-Calculation Modal
+   Educo Institute LMS Admin Portal
+   Theme: #6D28D9 (Primary), #075985 (Hover), #10b981 (Success), #ef4444 (Danger)
+   ========================================================================== */
+
+.monthly-salary-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  overflow-y: auto;
+  animation: fadeInModalOverlay 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInModalOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.monthly-salary-modal {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(226, 232, 240, 0.8);
+  width: 100%;
+  max-width: 980px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUpMonthlyModal 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1e293b;
+}
+
+@keyframes slideUpMonthlyModal {
+  from {
+    transform: translateY(24px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Modal Header */
+.monthly-salary-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, var(--primary-soft, #f0f9ff) 0%, #ffffff 100%);
+  position: relative;
+}
+
+.modal-header-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary, #8B5CF6) 0%, var(--primary-hover, #6D28D9) 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px var(--primary-soft, rgba(109, 40, 217, 0.25));
+  flex-shrink: 0;
+}
+
+.modal-header-text {
+  flex: 1;
+}
+
+.monthly-salary-modal-header .modal-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.monthly-salary-modal-header .modal-subtitle {
+  font-size: 0.8125rem;
+  color: #64748b;
+  margin: 0.2rem 0 0 0;
+  line-height: 1.35;
+}
+
+.modal-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.modal-close-btn:hover {
+  background: #fee2e2;
+  color: #dc2626;
+  border-color: #fca5a5;
+  transform: rotate(90deg);
+}
+
+/* Error Banner */
+.monthly-salary-error-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 1rem 1.75rem 0 1.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Modal Form Container */
+.monthly-salary-form {
+  padding: 1.25rem 1.75rem 1.5rem 1.75rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-height: calc(92vh - 90px);
+}
+
+/* Top Selection Bar: Month, Year, Employee */
+.monthly-salary-top-bar {
+  display: grid;
+  grid-template-columns: 160px 120px 1fr;
+  gap: 1rem;
+  background: #f8fafc;
+  padding: 1rem 1.25rem;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+}
+
+.top-bar-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field-label {
+  font-size: 0.775rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+}
+
+.field-select {
+  height: 42px;
+  padding: 0 0.85rem;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.field-select:focus {
+  border-color: var(--primary, #8B5CF6);
+  box-shadow: 0 0 0 3px var(--primary-soft, rgba(139, 92, 246, 0.15));
+}
+
+.field-select-highlight {
+  border-color: var(--primary, #8B5CF6);
+  background: var(--primary-soft, #f0f9ff);
+  font-weight: 600;
+  color: var(--primary-hover, #6D28D9);
+}
+
+/* Selected Employee Overview Banner */
+.emp-overview-card {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.9rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid #e0f2fe;
+  box-shadow: 0 2px 8px var(--primary-soft, rgba(109, 40, 217, 0.06));
+  border-radius: 12px;
+  border-left: 4px solid var(--primary, #8B5CF6);
+}
+
+.emp-avatar-initials {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary, #8B5CF6) 0%, var(--primary-hover, #6D28D9) 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px var(--primary-soft, rgba(109, 40, 217, 0.2));
+}
+
+.emp-avatar-img {
+  object-fit: cover;
+}
+
+.emp-avatar-initials.avatar-hidden,
+.emp-avatar-initials[style*="display: none"] {
+  display: none !important;
+}
+
+.emp-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.emp-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.emp-name-text {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.emp-role-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.role-teacher {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.role-staff {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.emp-paid-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 0.725rem;
+  font-weight: 600;
+  border: 1px solid #86efac;
+}
+
+.emp-unpaid-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.725rem;
+  font-weight: 600;
+  border: 1px solid #fde68a;
+}
+
+.emp-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.775rem;
+  color: #64748b;
+  flex-wrap: wrap;
+}
+
+/* Two-column Calculation Grid */
+.monthly-calculation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* Left Column: Calculation Breakdown Items */
+.calc-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.calc-item-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: all 0.15s ease;
+}
+
+.calc-item-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.card-deduction-active {
+  background: #fffafa;
+  border-color: #fecaca;
+}
+
+.calc-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.calc-item-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.calc-amount-val {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.calc-val-green {
+  color: #15803d;
+}
+
+.calc-val-red {
+  color: #dc2626;
+}
+
+.calc-sub-note {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.text-green {
+  color: #16a34a !important;
+}
+
+.text-amber {
+  color: #d97706 !important;
+}
+
+.text-red {
+  color: #dc2626 !important;
+}
+
+/* Teacher Class Revenue Card */
+.teacher-income-card {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.teacher-share-title-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.share-pct-pill {
+  background: #22c55e;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.teacher-income-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.775rem;
+  color: #15803d;
+  padding: 0.4rem 0;
+}
+
+.mini-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(22, 163, 74, 0.2);
+  border-top-color: #16a34a;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.teacher-classes-mini-table {
+  background: #ffffff;
+  border: 1px solid #dcfce7;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 0.35rem;
+  font-size: 0.725rem;
+}
+
+.mini-table-head {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.2fr 1.2fr;
+  padding: 0.4rem 0.65rem;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-weight: 600;
+  color: #475569;
+}
+
+.mini-table-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.2fr 1.2fr;
+  padding: 0.35rem 0.65rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+  align-items: center;
+}
+
+.mini-table-row:last-child {
+  border-bottom: none;
+}
+
+.cls-name-txt {
+  font-weight: 600;
+}
+
+.cls-count-txt {
+  color: #64748b;
+}
+
+.cls-rev-txt {
+  color: #475569;
+}
+
+.cls-share-txt {
+  font-weight: 700;
+  color: #15803d;
+}
+
+.mini-table-footer {
+  padding: 0.4rem 0.65rem;
+  background: #f0fdf4;
+  border-top: 1px solid #dcfce7;
+  font-size: 0.725rem;
+  color: #166534;
+}
+
+/* Input wrap for bonus */
+.calc-input-wrap {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+  max-width: 140px;
+}
+
+.input-prefix {
+  padding: 0 0.5rem;
+  font-size: 0.725rem;
+  font-weight: 700;
+  color: #64748b;
+  background: #f1f5f9;
+  border-right: 1px solid #e2e8f0;
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.calc-mini-input {
+  width: 100%;
+  height: 32px;
+  border: none;
+  padding: 0 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0f172a;
+  outline: none;
+  font-family: inherit;
+}
+
+/* Leave Deduction Info Box */
+.deduction-title-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.deduction-pill-red {
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid #fca5a5;
+}
+
+.deduction-pill-ok {
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+}
+
+.leave-details-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  background: #f8fafc;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid #f1f5f9;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.leave-detail-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.leave-detail-stat .lbl {
+  color: #64748b;
+  font-size: 0.7rem;
+}
+
+.leave-rule-hint {
+  font-size: 0.75rem;
+  color: #dc2626;
+  font-weight: 500;
+  margin: 0.25rem 0 0 0;
+  line-height: 1.35;
+}
+
+/* Right Column: Net Salary Banner & Payment Method Form */
+.calc-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Net Salary Banner Card */
+.net-salary-banner-card {
+  background: linear-gradient(135deg, var(--primary, #8B5CF6) 0%, var(--primary-hover, #6D28D9) 100%);
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  box-shadow: 0 8px 24px -4px var(--primary-soft, rgba(109, 40, 217, 0.35));
+}
+
+.net-banner-label {
+  font-size: 0.725rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.net-banner-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.net-banner-amount .currency {
+  font-size: 1.15rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.net-banner-amount .figure {
+  font-size: 2.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.net-banner-formula {
+  font-size: 0.725rem;
+  opacity: 0.85;
+  line-height: 1.35;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 0.5rem;
+}
+
+/* Payment Disbursement Details Card */
+.payment-details-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.payment-card-heading {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #475569;
+  margin: 0;
+}
+
+.payment-method-tabs {
+  display: flex;
+  gap: 0.4rem;
+  background: #f1f5f9;
+  padding: 0.25rem;
+  border-radius: 10px;
+}
+
+.pm-tab-btn {
+  flex: 1;
+  padding: 0.45rem 0.25rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  text-align: center;
+}
+
+.pm-tab-btn:hover {
+  color: #0f172a;
+}
+
+.pm-tab-btn.is-active {
+  background: #ffffff;
+  color: var(--primary, #6D28D9);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.pay-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.pay-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.pay-field-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.pay-lbl {
+  font-size: 0.725rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.pay-input {
+  height: 38px;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.8125rem;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.pay-input:focus {
+  border-color: var(--primary, #8B5CF6);
+  box-shadow: 0 0 0 3px var(--primary-soft, rgba(139, 92, 246, 0.12));
+}
+
+/* Modal Action Bar */
+.modal-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.btn-modal-cancel {
+  padding: 0.65rem 1.25rem;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.btn-modal-cancel:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.btn-modal-confirm-pay {
+  padding: 0.65rem 1.4rem;
+  border-radius: 10px;
+  border: 1px solid var(--primary, #6D28D9);
+  background: linear-gradient(135deg, var(--primary, #6D28D9) 0%, var(--primary-hover, #5B21B6) 100%);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.28);
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.btn-modal-confirm-pay:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--primary-hover, #5B21B6) 0%, var(--primary, #6D28D9) 100%);
+  border-color: var(--primary-hover, #5B21B6);
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.38);
+  transform: translateY(-1px);
+}
+
+.btn-modal-confirm-pay:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* No employee selected state */
+.no-emp-selected-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.empty-state-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.no-emp-selected-state h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.no-emp-selected-state p {
+  font-size: 0.85rem;
+  color: #64748b;
+  max-width: 420px;
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* Responsive adjustments */
+@media (max-width: 860px) {
+  .monthly-calculation-grid {
+    grid-template-columns: 1fr;
+  }
+  .monthly-salary-top-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .top-bar-emp-field {
+    grid-column: 1 / -1;
+  }
+}

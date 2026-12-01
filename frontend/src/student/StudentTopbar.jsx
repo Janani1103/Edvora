@@ -1,0 +1,95 @@
+import React from 'react';
+import { Search, Bell, Menu, User } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+
+export default function StudentTopbar({ onToggleSidebar, onOpenMobile, breadcrumb }) {
+  const navigate = useNavigate();
+
+  let studentName = 'Nimal Perera';
+  try {
+    const stored = localStorage.getItem('studentUser') || localStorage.getItem('user');
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      if (parsed?.name) studentName = parsed.name;
+    }
+  } catch {
+    // ignore parse errors
+  }
+
+  return (
+    <header className="h-16 bg-white/85 backdrop-blur-md border-b border-[#EDE5F5] flex items-center justify-between px-4 sm:px-6 sticky top-0 z-20 shadow-xs">
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={onOpenMobile}
+          className="p-2 rounded-lg text-[#352052] hover:bg-[#F7F4FC] md:hidden"
+          title="Open Menu"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
+        <button
+          type="button"
+          onClick={onToggleSidebar}
+          className="p-2 rounded-lg text-[#352052] hover:bg-[#F7F4FC] hidden md:inline-flex"
+          title="Toggle Sidebar"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
+        <div className="text-xs text-slate-500 font-medium hidden sm:flex items-center gap-1.5">
+          <span>Student</span>
+          <span className="text-slate-300">/</span>
+          <span className="text-[#352052] font-semibold">{breadcrumb || 'Dashboard / Learning Overview'}</span>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-3">
+        <div className="relative hidden md:block w-64">
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <input
+            type="text"
+            placeholder="Search courses, materials..."
+            className="w-full bg-[#F7F4FC] border border-[#EDE5F5] rounded-lg pl-9 pr-3 py-1.5 text-xs text-[#352052] placeholder:text-slate-400 focus:outline-none focus:border-[#8B5CF6] focus:ring-1 focus:ring-[#8B5CF6]"
+          />
+        </div>
+
+        <button
+          type="button"
+          onClick={() => navigate('/student/notifications/announcements')}
+          className="relative p-2 rounded-lg text-[#352052] hover:bg-[#F7F4FC] transition-colors"
+          title="Notifications (2)"
+        >
+          <Bell className="w-5 h-5" />
+          <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-[#6D28D9] text-white text-[10px] font-bold rounded-full flex items-center justify-center ring-2 ring-white">
+            2
+          </span>
+        </button>
+
+        <div className="flex items-center gap-2 pl-2 border-l border-[#EDE5F5]">
+          <button
+            type="button"
+            onClick={() => navigate('/student/account/profile')}
+            className="flex items-center gap-2 hover:bg-[#F7F4FC] rounded-lg p-1 transition-colors"
+          >
+            <div className="w-8 h-8 rounded-full bg-[#EDE5F5] text-[#6D28D9] flex items-center justify-center font-bold text-xs">
+              <User className="w-4 h-4" />
+            </div>
+            <div className="hidden lg:block text-left">
+              <div className="text-xs font-semibold text-slate-800 leading-tight">{studentName}</div>
+              <div className="text-[10px] text-slate-400">Grade 10-A · S01</div>
+            </div>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              localStorage.clear();
+              navigate('/');
+            }}
+            className="text-xs text-red-600 hover:underline ml-1 hidden sm:inline"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}

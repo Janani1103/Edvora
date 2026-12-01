@@ -1,0 +1,488 @@
+/* ==========================================================================
+   SuperAdminDashboard.css - Premium Institute LMS Executive Dashboard
+   Theme: Primary #3730A3 (Indigo 800) | Secondary #EEF2FF | Surface #FFFFFF | Bg #F8FAFC
+   ========================================================================== */
+
+:root {
+  --sad-primary: #3730A3;
+  --sad-primary-hover: #312E81;
+  --sad-secondary: #EEF2FF;
+  --sad-accent: #6366F1;
+  --sad-accent-light: #C7D2FE;
+  --sad-surface: #FFFFFF;
+  --sad-background: #F8FAFC;
+  --sad-border: #E2E8F0;
+  --sad-border-hover: #CBD5E1;
+  --sad-text-main: #0F172A;
+  --sad-text-muted: #475569;
+  --sad-text-subtle: #64748B;
+  --sad-success: #10B981;
+  --sad-success-bg: #ECFDF5;
+  --sad-success-border: #A7F3D0;
+  --sad-warning: #F59E0B;
+  --sad-warning-bg: #FFFBEB;
+  --sad-warning-border: #FDE68A;
+  --sad-danger: #EF4444;
+  --sad-danger-bg: #FEF2F2;
+  --sad-danger-border: #FECACA;
+  --sad-radius: 12px;
+  --sad-radius-sm: 8px;
+  --sad-shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.05);
+  --sad-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+  --sad-shadow-hover: 0 10px 25px -3px rgba(55, 48, 163, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+}
+
+.sad-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--sad-text-main);
+  background-color: var(--sad-background);
+  width: 100%;
+}
+
+/* Header Banner */
+.sad-header {
+  background: var(--sad-surface);
+  border: 1px solid var(--sad-border);
+  border-radius: var(--sad-radius);
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  box-shadow: var(--sad-shadow-sm);
+}
+
+.sad-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sad-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--sad-secondary);
+  color: var(--sad-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  width: fit-content;
+  border: 1px solid var(--sad-accent-light);
+}
+
+.sad-title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--sad-primary);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.sad-subtitle {
+  font-size: 0.88rem;
+  color: var(--sad-text-muted);
+  margin: 0;
+}
+
+.sad-header-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.sad-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--sad-radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
+}
+
+.sad-btn-primary {
+  background: var(--sad-primary);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(55, 48, 163, 0.25);
+}
+
+.sad-btn-primary:hover {
+  background: var(--sad-primary-hover);
+  box-shadow: 0 4px 12px rgba(55, 48, 163, 0.35);
+  transform: translateY(-1px);
+}
+
+.sad-btn-secondary {
+  background: var(--sad-secondary);
+  color: var(--sad-primary);
+  border-color: var(--sad-accent-light);
+}
+
+.sad-btn-secondary:hover {
+  background: #E0E7FF;
+  border-color: var(--sad-accent);
+}
+
+.sad-btn-outline {
+  background: var(--sad-surface);
+  color: var(--sad-text-main);
+  border-color: var(--sad-border);
+}
+
+.sad-btn-outline:hover {
+  background: #F1F5F9;
+  border-color: var(--sad-border-hover);
+}
+
+/* Tab Navigation Bar */
+.sad-tabs-nav {
+  display: flex;
+  gap: 0.5rem;
+  background: var(--sad-surface);
+  border: 1px solid var(--sad-border);
+  border-radius: var(--sad-radius);
+  padding: 0.4rem;
+  overflow-x: auto;
+  box-shadow: var(--sad-shadow-sm);
+}
+
+.sad-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--sad-text-subtle);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.sad-tab-btn:hover {
+  background: #F1F5F9;
+  color: var(--sad-text-main);
+}
+
+.sad-tab-btn.active {
+  background: var(--sad-primary);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(55, 48, 163, 0.25);
+}
+
+.sad-tab-badge {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.2);
+  color: inherit;
+}
+
+.sad-tab-btn:not(.active) .sad-tab-badge {
+  background: var(--sad-secondary);
+  color: var(--sad-primary);
+}
+
+/* Filter Bar */
+.sad-filter-bar {
+  background: var(--sad-surface);
+  border: 1px solid var(--sad-border);
+  border-radius: var(--sad-radius);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  box-shadow: var(--sad-shadow-sm);
+}
+
+.sad-filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--sad-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 0.5rem;
+}
+
+.sad-filter-select {
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--sad-radius-sm);
+  border: 1px solid var(--sad-border);
+  background: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--sad-text-main);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.sad-filter-select:focus {
+  border-color: var(--sad-primary);
+  box-shadow: 0 0 0 2px var(--sad-secondary);
+}
+
+/* Top 8 KPI Grid */
+.sad-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.15rem;
+}
+
+@media (max-width: 1280px) {
+  .sad-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .sad-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sad-kpi-card {
+  background: var(--sad-surface);
+  border: 1px solid var(--sad-border);
+  border-radius: var(--sad-radius);
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-shadow: var(--sad-shadow-sm);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.sad-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sad-shadow-hover);
+  border-color: var(--sad-accent-light);
+}
+
+.sad-kpi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.sad-kpi-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.sad-kpi-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.sad-kpi-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sad-text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.sad-kpi-val {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--sad-text-main);
+  letter-spacing: -0.02em;
+}
+
+.sad-kpi-sub {
+  font-size: 0.76rem;
+  color: var(--sad-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Sections & Grid Layouts */
+.sad-section-card {
+  background: var(--sad-surface);
+  border: 1px solid var(--sad-border);
+  border-radius: var(--sad-radius);
+  padding: 1.5rem;
+  box-shadow: var(--sad-shadow-sm);
+}
+
+.sad-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--sad-border);
+}
+
+.sad-section-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--sad-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sad-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.sad-grid-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 1024px) {
+  .sad-grid-2col, .sad-grid-3col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Interactive Charts Styling */
+.sad-chart-container {
+  width: 100%;
+  height: 220px;
+  position: relative;
+}
+
+/* Tables */
+.sad-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--sad-border);
+  border-radius: var(--sad-radius-sm);
+  background: #FFFFFF;
+}
+
+.sad-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.sad-table th {
+  background: #F8FAFC;
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--sad-text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--sad-border);
+}
+
+.sad-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--sad-border);
+  color: var(--sad-text-main);
+  vertical-align: middle;
+}
+
+.sad-table tr:last-child td {
+  border-bottom: none;
+}
+
+.sad-table tr:hover td {
+  background-color: #F8FAFC;
+}
+
+/* Status Badges */
+.sad-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.sad-badge-success {
+  background: var(--sad-success-bg);
+  color: var(--sad-success);
+  border: 1px solid var(--sad-success-border);
+}
+
+.sad-badge-warning {
+  background: var(--sad-warning-bg);
+  color: #B45309;
+  border: 1px solid var(--sad-warning-border);
+}
+
+.sad-badge-danger {
+  background: var(--sad-danger-bg);
+  color: var(--sad-danger);
+  border: 1px solid var(--sad-danger-border);
+}
+
+.sad-badge-indigo {
+  background: var(--sad-secondary);
+  color: var(--sad-primary);
+  border: 1px solid var(--sad-accent-light);
+}
+
+/* Alert Notification Cards */
+.sad-alert-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--sad-radius);
+  border: 1px solid var(--sad-border);
+  background: var(--sad-surface);
+  gap: 1rem;
+  transition: all 0.2s ease;
+}
+
+.sad-alert-card:hover {
+  box-shadow: var(--sad-shadow);
+  border-color: var(--sad-accent-light);
+}
+
+.sad-alert-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}

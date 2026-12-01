@@ -1,0 +1,953 @@
+/* Student Chat Page Styles */
+.student-chat-page-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 116px);
+  min-height: 580px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.student-chat-page-header {
+  margin-bottom: 0.65rem;
+}
+
+/* Container */
+.student-chat-container {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  flex: 1;
+  min-height: 0;
+  background-color: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+:root.dark .student-chat-container,
+.dark .student-chat-container {
+  background-color: #0f172a;
+  border-color: #334155;
+  box-shadow: 0 4px 25px -2px rgba(0, 0, 0, 0.3);
+}
+
+/* Left Sidebar */
+.student-chat-sidebar {
+  display: flex;
+  flex-direction: column;
+  background-color: #f8fafc;
+  border-right: 1px solid #e2e8f0;
+  min-height: 0;
+  height: 100%;
+}
+
+:root.dark .student-chat-sidebar,
+.dark .student-chat-sidebar {
+  background-color: #131d31;
+  border-right-color: #334155;
+}
+
+.student-chat-search-wrap {
+  padding: 1rem 1rem 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+:root.dark .student-chat-search-wrap,
+.dark .student-chat-search-wrap {
+  border-bottom-color: #334155;
+}
+
+.student-chat-search-input {
+  width: 100%;
+  padding: 0.55rem 2rem 0.55rem 2.25rem;
+  font-size: 0.8125rem;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a;
+  outline: none;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+:root.dark .student-chat-search-input,
+.dark .student-chat-search-input {
+  background-color: #1e293b;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+.student-chat-search-input:focus {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+/* Tabs */
+.student-chat-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.65rem;
+  background-color: #e2e8f0;
+  padding: 0.25rem;
+  border-radius: 8px;
+}
+
+:root.dark .student-chat-tabs,
+.dark .student-chat-tabs {
+  background-color: #1e293b;
+}
+
+.student-chat-tab {
+  flex: 1;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.725rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+  white-space: nowrap;
+}
+
+:root.dark .student-chat-tab,
+.dark .student-chat-tab {
+  color: #94a3b8;
+}
+
+.student-chat-tab.active {
+  background-color: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+:root.dark .student-chat-tab.active,
+.dark .student-chat-tab.active {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+/* Contact List */
+.student-chat-contact-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.student-teacher-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.18s;
+  width: 100%;
+}
+
+.student-teacher-item:hover {
+  background-color: #edf2f7;
+}
+
+:root.dark .student-teacher-item:hover,
+.dark .student-teacher-item:hover {
+  background-color: #1e293b;
+}
+
+.student-teacher-item.selected {
+  background-color: #e0f2fe;
+  border-color: #bae6fd;
+}
+
+:root.dark .student-teacher-item.selected,
+.dark .student-teacher-item.selected {
+  background-color: #1e3a5f;
+  border-color: #8B5CF6;
+}
+
+.student-teacher-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 6px rgba(139, 92, 246, 0.25);
+  overflow: hidden;
+  position: relative;
+}
+
+.student-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.student-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.student-teacher-online-dot {
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: #10b981;
+  border: 2px solid #ffffff;
+}
+
+:root.dark .student-teacher-online-dot,
+.dark .student-teacher-online-dot {
+  border-color: #131d31;
+}
+
+.student-teacher-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.student-teacher-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+:root.dark .student-teacher-name,
+.dark .student-teacher-name {
+  color: #f1f5f9;
+}
+
+.student-teacher-time {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.student-subject-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  background-color: #f1f5f9;
+  color: #475569;
+  border-radius: 4px;
+}
+
+:root.dark .student-subject-tag,
+.dark .student-subject-tag {
+  background-color: #1e293b;
+  color: #cbd5e1;
+}
+
+.student-enrolled-badge {
+  display: inline-block;
+  font-size: 0.675rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  background-color: #dcfce7;
+  color: #15803d;
+  border-radius: 4px;
+}
+
+:root.dark .student-enrolled-badge,
+.dark .student-enrolled-badge {
+  background-color: #064e3b;
+  color: #6ee7b7;
+}
+
+.student-last-message {
+  font-size: 0.75rem;
+  color: #64748b;
+  line-height: 1.25;
+}
+
+:root.dark .student-last-message,
+.dark .student-last-message {
+  color: #94a3b8;
+}
+
+.student-unread-badge {
+  background-color: #ef4444;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
+  line-height: 1;
+  min-width: 16px;
+  text-align: center;
+}
+
+/* Chat Main Window */
+.student-chat-window {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  background-color: #ffffff;
+}
+
+:root.dark .student-chat-window,
+.dark .student-chat-window {
+  background-color: #0f172a;
+}
+
+.student-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  z-index: 10;
+}
+
+:root.dark .student-chat-header,
+.dark .student-chat-header {
+  background-color: #0f172a;
+  border-bottom-color: #334155;
+}
+
+.student-teacher-avatar-header {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.25);
+  flex-shrink: 0;
+}
+
+/* Messages Stream */
+.student-messages-stream {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  background-color: #f8fafc;
+}
+
+:root.dark .student-messages-stream,
+.dark .student-messages-stream {
+  background-color: #0b1120;
+}
+
+.student-chat-date-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.75rem 0;
+  position: relative;
+}
+
+.student-chat-date-divider span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748b;
+  background-color: #e2e8f0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+:root.dark .student-chat-date-divider span,
+.dark .student-chat-date-divider span {
+  background-color: #1e293b;
+  color: #94a3b8;
+}
+
+.student-bubble-row {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-end;
+  max-width: 78%;
+}
+
+.student-bubble-row.my-message {
+  margin-left: auto;
+  flex-direction: row-reverse;
+}
+
+.student-bubble-row.their-message {
+  margin-right: auto;
+}
+
+.student-bubble-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #cbd5e1;
+  color: #334155;
+  font-size: 0.725rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:root.dark .student-bubble-avatar,
+.dark .student-bubble-avatar {
+  background-color: #334155;
+  color: #e2e8f0;
+}
+
+.student-bubble-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.student-bubble-sender-name {
+  font-size: 0.7rem;
+  color: #64748b;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  margin-left: 0.25rem;
+}
+
+:root.dark .student-bubble-sender-name,
+.dark .student-bubble-sender-name {
+  color: #94a3b8;
+}
+
+.student-message-bubble {
+  padding: 0.75rem 1rem;
+  border-radius: 16px;
+  position: relative;
+  word-break: break-word;
+}
+
+.student-bubble-row.my-message .student-message-bubble {
+  background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 3px 12px rgba(139, 92, 246, 0.22);
+}
+
+.student-bubble-row.their-message .student-message-bubble {
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+:root.dark .student-bubble-row.their-message .student-message-bubble,
+.dark .student-bubble-row.their-message .student-message-bubble {
+  background-color: #1e293b;
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+.student-message-content {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.student-bubble-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  font-size: 0.675rem;
+  opacity: 0.85;
+}
+
+/* Chat Input Bar */
+.student-chat-input-bar {
+  padding: 0.65rem 1rem;
+  border-top: 1px solid #e2e8f0;
+  background-color: #ffffff;
+}
+
+:root.dark .student-chat-input-bar,
+.dark .student-chat-input-bar {
+  background-color: #0f172a;
+  border-top-color: #334155;
+}
+
+.student-input-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0.25rem 0.4rem 0.25rem 0.65rem;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+:root.dark .student-input-container,
+.dark .student-input-container {
+  background-color: #1e293b;
+  border-color: #475569;
+}
+
+.student-input-container:focus-within {
+  border-color: #8B5CF6;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+:root.dark .student-input-container:focus-within,
+.dark .student-input-container:focus-within {
+  background-color: #1e293b;
+}
+
+.student-chat-textarea {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  resize: none;
+  font-size: 0.8125rem;
+  color: #0f172a;
+  padding: 0.35rem 0;
+  line-height: 1.35;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+:root.dark .student-chat-textarea,
+.dark .student-chat-textarea {
+  color: #f1f5f9;
+}
+
+.student-chat-send-btn {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 8px;
+  border: none;
+  background-color: #8B5CF6;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.student-chat-send-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+  display: block;
+}
+
+.student-chat-send-btn:hover:not(:disabled) {
+  background-color: #6D28D9;
+  transform: translateY(-1px);
+}
+
+.student-chat-send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Prompt Chips */
+.student-quick-prompts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.student-prompt-chip {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.775rem;
+  font-weight: 500;
+  text-align: left;
+  border-radius: 10px;
+  border: 1px dashed #cbd5e1;
+  background-color: #ffffff;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+:root.dark .student-prompt-chip,
+.dark .student-prompt-chip {
+  background-color: #1e293b;
+  border-color: #475569;
+  color: #cbd5e1;
+}
+
+.student-prompt-chip:hover {
+  border-color: #8B5CF6;
+  background-color: #e0f2fe;
+  color: #6D28D9;
+}
+
+:root.dark .student-prompt-chip:hover,
+.dark .student-prompt-chip:hover {
+  background-color: #1e3a5f;
+  color: #bae6fd;
+}
+
+/* Empty / Loading States */
+.student-chat-loading-state,
+.student-chat-empty-state,
+.student-no-teacher-selected,
+.student-messages-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  height: 100%;
+}
+
+.student-chat-spinner,
+.student-btn-spinner {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid #e2e8f0;
+  border-top-color: #8B5CF6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 0.5rem;
+}
+
+.student-btn-spinner {
+  width: 16px;
+  height: 16px;
+  border-color: rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  margin-bottom: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 868px) {
+  .student-chat-container {
+    grid-template-columns: 1fr;
+  }
+
+  .student-chat-sidebar {
+    height: 280px;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .student-bubble-row {
+    max-width: 90%;
+  }
+}
+
+
+/* =======================================
+   Attachment Button, Previews & Cards
+   ======================================= */
+.student-chat-attach-btn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.student-chat-attach-btn svg {
+  width: 17px !important;
+  height: 17px !important;
+  display: block;
+}
+
+.student-chat-attach-btn:hover {
+  background-color: #e2e8f0;
+  color: #8B5CF6;
+}
+
+:root.dark .student-chat-attach-btn,
+.dark .student-chat-attach-btn {
+  color: #94a3b8;
+}
+
+:root.dark .student-chat-attach-btn:hover,
+.dark .student-chat-attach-btn:hover {
+  background-color: #334155;
+  color: #8B5CF6;
+}
+
+.student-attachment-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  background-color: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  margin-bottom: 0.65rem;
+  position: relative;
+}
+
+:root.dark .student-attachment-preview-bar,
+.dark .student-attachment-preview-bar {
+  background-color: #1e293b;
+  border-color: #475569;
+}
+
+.student-preview-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+}
+
+.student-preview-pdf-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: #fee2e2;
+  color: #ef4444;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.65rem;
+  letter-spacing: 0.5px;
+}
+
+:root.dark .student-preview-pdf-badge,
+.dark .student-preview-pdf-badge {
+  background-color: #450a0a;
+  color: #f87171;
+}
+
+.student-preview-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.student-preview-filename {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 0.15rem;
+}
+
+:root.dark .student-preview-filename,
+.dark .student-preview-filename {
+  color: #f1f5f9;
+}
+
+.student-preview-meta {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+:root.dark .student-preview-meta,
+.dark .student-preview-meta {
+  color: #94a3b8;
+}
+
+.student-preview-remove-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.student-preview-remove-btn:hover {
+  background-color: #e2e8f0;
+  color: #ef4444;
+}
+
+:root.dark .student-preview-remove-btn:hover,
+.dark .student-preview-remove-btn:hover {
+  background-color: #334155;
+  color: #f87171;
+}
+
+/* Chat Image In Bubble */
+.student-chat-img-wrap {
+  margin-bottom: 0.35rem;
+  border-radius: 10px;
+  overflow: hidden;
+  max-width: 320px;
+}
+
+.student-chat-img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+  display: block;
+}
+
+.student-chat-img:hover {
+  opacity: 0.95;
+  transform: scale(1.01);
+}
+
+/* Chat PDF Card In Bubble */
+.student-chat-pdf-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  min-width: 220px;
+  max-width: 340px;
+}
+
+.my-message .student-chat-pdf-card {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.my-message .student-chat-pdf-card:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.their-message .student-chat-pdf-card {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+}
+
+.their-message .student-chat-pdf-card:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+:root.dark .their-message .student-chat-pdf-card,
+.dark .their-message .student-chat-pdf-card {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+:root.dark .their-message .student-chat-pdf-card:hover,
+.dark .their-message .student-chat-pdf-card:hover {
+  background-color: #1e293b;
+}
+
+.student-pdf-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #fee2e2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.my-message .student-pdf-icon-wrap {
+  background-color: #ffffff;
+}
+
+.student-pdf-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.student-pdf-name {
+  font-size: 0.825rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.my-message .student-pdf-name {
+  color: #ffffff;
+}
+
+.their-message .student-pdf-name {
+  color: #0f172a;
+}
+
+:root.dark .their-message .student-pdf-name,
+.dark .their-message .student-pdf-name {
+  color: #f1f5f9;
+}
+
+.student-pdf-size {
+  font-size: 0.6875rem;
+  opacity: 0.8;
+  margin-top: 0.2rem;
+}
+
+.student-pdf-download-btn {
+  padding: 0.35rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+}

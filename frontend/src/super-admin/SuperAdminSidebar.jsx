@@ -1,0 +1,128 @@
+import React, { useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { ChevronDown, ChevronRight, Sparkles } from 'lucide-react';
+import { SUPER_ADMIN_NAV } from './navConfig';
+import edvoraLogo from '../images/logo.jpg';
+
+export default function SuperAdminSidebar({ collapsed }) {
+  const location = useLocation();
+  const [openGroups, setOpenGroups] = useState(() => {
+    const current = SUPER_ADMIN_NAV.find(g => location.pathname.startsWith(g.basePath));
+    return current ? [current.id] : ['dashboard'];
+  });
+
+  const toggleGroup = (id) => {
+    setOpenGroups(prev =>
+      prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
+    );
+  };
+
+  return (
+    <aside
+      className={`fixed top-0 left-0 bottom-0 bg-[#241044] border-r border-[#352052] z-30 flex flex-col transition-all duration-200 shadow-xl ${
+        collapsed ? 'w-20' : 'w-[260px]'
+      }`}
+    >
+      {/* Brand Header */}
+      <div className="h-16 flex items-center px-4 border-b border-[#352052] gap-3 shrink-0">
+        <img
+          src={edvoraLogo}
+          alt="Edvora Logo"
+          className="w-9 h-9 rounded-xl object-cover ring-2 ring-[#6D28D9]/50 shadow-md shadow-[#6D28D9]/40 shrink-0"
+        />
+        {!collapsed && (
+          <div className="min-w-0">
+            <h1 className="font-extrabold text-[15px] text-white tracking-tight leading-none truncate">
+              EDVORA
+            </h1>
+            <span className="text-[10px] font-semibold text-[#C4B5FD] uppercase tracking-widest">
+              Super Admin
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Nav Menu */}
+      <div className="flex-1 overflow-y-auto px-3 py-3 space-y-1 text-sm font-medium">
+        {SUPER_ADMIN_NAV.map((group) => {
+          const Icon = group.icon;
+          const isGroupActive = location.pathname.startsWith(group.basePath);
+          const isOpen = openGroups.includes(group.id);
+
+          if (group.tabs.length === 1) {
+            return (
+              <NavLink
+                key={group.id}
+                to={group.tabs[0].path}
+                className={({ isActive }) =>
+                  `w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition-colors ${
+                    isActive
+                      ? 'bg-[#6D28D9] text-white font-semibold shadow-sm'
+                      : 'text-[#EDE5F5]/85 hover:bg-[#352052] hover:text-white'
+                  }`
+                }
+                title={collapsed ? group.title : undefined}
+              >
+                <Icon className="w-4 h-4 shrink-0" />
+                {!collapsed && <span className="truncate text-[13px]">{group.title}</span>}
+              </NavLink>
+            );
+          }
+
+          return (
+            <div key={group.id} className="select-none">
+              <button
+                type="button"
+                onClick={() => toggleGroup(group.id)}
+                className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg transition-colors ${
+                  isGroupActive
+                    ? 'bg-[#352052] text-white font-semibold'
+                    : 'text-[#EDE5F5]/85 hover:bg-[#352052]/80 hover:text-white'
+                }`}
+                title={collapsed ? group.title : undefined}
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Icon className={`w-4 h-4 shrink-0 ${isGroupActive ? 'text-[#C4B5FD]' : 'text-[#EDE5F5]/70'}`} />
+                  {!collapsed && <span className="truncate text-[13px]">{group.title}</span>}
+                </div>
+                {!collapsed && (
+                  isOpen ? (
+                    <ChevronDown className="w-3.5 h-3.5 text-[#C4B5FD]/80" />
+                  ) : (
+                    <ChevronRight className="w-3.5 h-3.5 text-[#C4B5FD]/80" />
+                  )
+                )}
+              </button>
+
+              {/* Sub tabs Accordion */}
+              {!collapsed && isOpen && (
+                <div className="mt-0.5 ml-3 pl-3 border-l border-[#6D28D9]/40 space-y-0.5 py-0.5">
+                  {group.tabs.map((tab) => (
+                    <NavLink
+                      key={tab.id}
+                      to={tab.path}
+                      className={({ isActive }) =>
+                        `block px-2.5 py-1.5 rounded-md text-[12.5px] transition-colors ${
+                          isActive
+                            ? 'bg-[#6D28D9] text-white font-medium shadow-sm'
+                            : 'text-[#EDE5F5]/75 hover:text-white hover:bg-[#352052]/70'
+                        }`
+                      }
+                    >
+                      {tab.title}
+                    </NavLink>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Sidebar Footer */}
+      <div className="p-3 border-t border-[#352052] text-[11px] text-[#C4B5FD]/70 text-center shrink-0">
+        {!collapsed && <span>EDVORA • Royal Violet Edition</span>}
+      </div>
+    </aside>
+  );
+}

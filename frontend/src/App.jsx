@@ -1,0 +1,297 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+
+// Auth Pages
+import StudentAuthPage from './pages/client/StudentAuthPage';
+import StudentRegisterPage from './pages/client/StudentRegisterPage';
+import LoginPage from './pages/admin/LoginPage';
+import SuperAdminLoginPage from './pages/super-admin/SuperAdminLoginPage';
+
+// Super Admin Suite
+import SuperAdminLayout from './super-admin/SuperAdminLayout';
+import SuperAdminDashboardPage from './super-admin/pages/SuperAdminDashboardPage';
+import SuperAdminModulePage from './super-admin/pages/SuperAdminModulePage';
+
+// Teacher Suite
+import TeacherLayout from './teacher/TeacherLayout';
+import TeacherDashboardPage from './teacher/pages/TeacherDashboardPage';
+import TeacherModulePage from './teacher/pages/TeacherModulePage';
+
+// Student Suite
+import StudentLayout from './student/StudentLayout';
+import StudentDashboardPage from './student/pages/StudentDashboardPage';
+import StudentModulePage from './student/pages/StudentModulePage';
+
+import { NotificationProvider } from './context/NotificationContext';
+import { ThemeProvider } from './context/ThemeContext';
+import { SettingsProvider } from './context/SettingsContext';
+
+import './App.css';
+
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, error: null };
+  }
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error };
+  }
+
+  componentDidCatch(error, errorInfo) {
+    console.error('Portal Error Boundary caught an error:', error, errorInfo);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          minHeight: '100vh',
+          backgroundColor: '#f8fafc',
+          padding: '24px',
+          fontFamily: 'system-ui, -apple-system, sans-serif'
+        }}>
+          <div style={{
+            maxWidth: '480px',
+            width: '100%',
+            background: '#ffffff',
+            borderRadius: '16px',
+            padding: '32px',
+            boxShadow: '0 4px 24px rgba(0,0,0,0.08)',
+            border: '1px solid #e2e8f0',
+            textAlign: 'center'
+          }}>
+            <h2 style={{ fontSize: '20px', fontWeight: 700, color: '#1e293b', marginBottom: '8px' }}>
+              Something went wrong
+            </h2>
+            <p style={{ fontSize: '14px', color: '#64748b', marginBottom: '20px' }}>
+              An unexpected error occurred.
+            </p>
+            <button
+              onClick={() => {
+                this.setState({ hasError: false, error: null });
+                window.location.href = '/';
+              }}
+              style={{
+                padding: '10px 24px',
+                background: '#4f46e5',
+                color: '#fff',
+                border: 'none',
+                borderRadius: '8px',
+                fontSize: '14px',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              Back to Home
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+const App = () => {
+  return (
+    <ErrorBoundary>
+      <ThemeProvider>
+        <SettingsProvider>
+          <NotificationProvider>
+            <Router>
+              <div className="app">
+                <Routes>
+                  {/* Public Student Auth */}
+                  <Route path="/" element={<StudentAuthPage initialMode="signin" />} />
+                  <Route path="/student/login" element={<StudentAuthPage initialMode="signin" />} />
+                  <Route path="/student/register" element={<StudentRegisterPage />} />
+                  <Route path="/login" element={<Navigate to="/" replace />} />
+                  <Route path="/register" element={<Navigate to="/student/register" replace />} />
+
+                  {/* Admin Auth */}
+                  <Route path="/admin/login" element={<LoginPage />} />
+                  <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
+                  <Route path="/admin/*" element={<Navigate to="/admin/login" replace />} />
+
+                  {/* Super Admin Login */}
+                  <Route path="/super-admin/login" element={<SuperAdminLoginPage />} />
+
+                  {/* 🟣 SUPER ADMIN PORTAL (Wireframe 0 to 17) */}
+                  <Route path="/super-admin" element={<SuperAdminLayout />}>
+                    <Route index element={<Navigate to="/super-admin/dashboard/overview" replace />} />
+
+                    {/* 1. Dashboard */}
+                    <Route path="dashboard" element={<Navigate to="/super-admin/dashboard/overview" replace />} />
+                    <Route path="dashboard/:subtab" element={<SuperAdminDashboardPage />} />
+
+                    {/* 2. Institute Overview */}
+                    <Route path="institute" element={<Navigate to="/super-admin/institute/profile" replace />} />
+                    <Route path="institute/:subtab" element={<SuperAdminModulePage moduleId="institute" />} />
+
+                    {/* 3. Academic Management */}
+                    <Route path="academic" element={<Navigate to="/super-admin/academic/grades" replace />} />
+                    <Route path="academic/:subtab" element={<SuperAdminModulePage moduleId="academic" />} />
+
+                    {/* 4. User Management */}
+                    <Route path="users" element={<Navigate to="/super-admin/users/all" replace />} />
+                    <Route path="users/:subtab" element={<SuperAdminModulePage moduleId="users" />} />
+
+                    {/* 5. Course & Learning */}
+                    <Route path="courses" element={<Navigate to="/super-admin/courses/all" replace />} />
+                    <Route path="courses/:subtab" element={<SuperAdminModulePage moduleId="courses" />} />
+
+                    {/* 6. Class & Batch */}
+                    <Route path="classes" element={<Navigate to="/super-admin/classes/all" replace />} />
+                    <Route path="classes/:subtab" element={<SuperAdminModulePage moduleId="classes" />} />
+
+                    {/* 7. Admissions & Enrollment */}
+                    <Route path="admissions" element={<Navigate to="/super-admin/admissions/applications" replace />} />
+                    <Route path="admissions/:subtab" element={<SuperAdminModulePage moduleId="admissions" />} />
+
+                    {/* 8. Attendance Management */}
+                    <Route path="attendance" element={<Navigate to="/super-admin/attendance/students" replace />} />
+                    <Route path="attendance/:subtab" element={<SuperAdminModulePage moduleId="attendance" />} />
+
+                    {/* 9. Examination & Results */}
+                    <Route path="exams" element={<Navigate to="/super-admin/exams/dashboard" replace />} />
+                    <Route path="exams/:subtab" element={<SuperAdminModulePage moduleId="exams" />} />
+
+                    {/* 10. Finance & Payments */}
+                    <Route path="finance" element={<Navigate to="/super-admin/finance/dashboard" replace />} />
+                    <Route path="finance/:subtab" element={<SuperAdminModulePage moduleId="finance" />} />
+
+                    {/* 11. Communication Center */}
+                    <Route path="communication" element={<Navigate to="/super-admin/communication/announcements" replace />} />
+                    <Route path="communication/:subtab" element={<SuperAdminModulePage moduleId="communication" />} />
+
+                    {/* 12. Library Management */}
+                    <Route path="library" element={<Navigate to="/super-admin/library/digital" replace />} />
+                    <Route path="library/:subtab" element={<SuperAdminModulePage moduleId="library" />} />
+
+                    {/* 13. Reports & Analytics */}
+                    <Route path="reports" element={<Navigate to="/super-admin/reports/institute" replace />} />
+                    <Route path="reports/:subtab" element={<SuperAdminModulePage moduleId="reports" />} />
+
+                    {/* 14. Certificates & Achievements */}
+                    <Route path="certificates" element={<Navigate to="/super-admin/certificates/templates" replace />} />
+                    <Route path="certificates/:subtab" element={<SuperAdminModulePage moduleId="certificates" />} />
+
+                    {/* 15. Website & Portal Management */}
+                    <Route path="website" element={<Navigate to="/super-admin/website/settings" replace />} />
+                    <Route path="website/:subtab" element={<SuperAdminModulePage moduleId="website" />} />
+
+                    {/* 16. System Settings */}
+                    <Route path="settings" element={<Navigate to="/super-admin/settings/general" replace />} />
+                    <Route path="settings/:subtab" element={<SuperAdminModulePage moduleId="settings" />} />
+
+                    {/* 17. Security & Audit */}
+                    <Route path="security" element={<Navigate to="/super-admin/security/logs" replace />} />
+                    <Route path="security/:subtab" element={<SuperAdminModulePage moduleId="security" />} />
+                  </Route>
+
+                  {/* 🔵 TEACHER PORTAL (Restricted Access) */}
+                  <Route path="/teacher" element={<TeacherLayout />}>
+                    <Route index element={<Navigate to="/teacher/dashboard/overview" replace />} />
+
+                    <Route path="dashboard" element={<Navigate to="/teacher/dashboard/overview" replace />} />
+                    <Route path="dashboard/:subtab" element={<TeacherDashboardPage />} />
+
+                    <Route path="workspace" element={<Navigate to="/teacher/workspace/classes" replace />} />
+                    <Route path="workspace/:subtab" element={<TeacherModulePage moduleId="workspace" />} />
+
+                    <Route path="content" element={<Navigate to="/teacher/content/course-content" replace />} />
+                    <Route path="content/:subtab" element={<TeacherModulePage moduleId="content" />} />
+
+                    <Route path="timetable" element={<Navigate to="/teacher/timetable/my-timetable" replace />} />
+                    <Route path="timetable/:subtab" element={<TeacherModulePage moduleId="timetable" />} />
+
+                    <Route path="students" element={<Navigate to="/teacher/students/my-students" replace />} />
+                    <Route path="students/:subtab" element={<TeacherModulePage moduleId="students" />} />
+
+                    <Route path="attendance" element={<Navigate to="/teacher/attendance/mark" replace />} />
+                    <Route path="attendance/:subtab" element={<TeacherModulePage moduleId="attendance" />} />
+
+                    <Route path="assignments" element={<Navigate to="/teacher/assignments/create" replace />} />
+                    <Route path="assignments/:subtab" element={<TeacherModulePage moduleId="assignments" />} />
+
+                    <Route path="exams" element={<Navigate to="/teacher/exams/create" replace />} />
+                    <Route path="exams/:subtab" element={<TeacherModulePage moduleId="exams" />} />
+
+                    <Route path="performance" element={<Navigate to="/teacher/performance/class" replace />} />
+                    <Route path="performance/:subtab" element={<TeacherModulePage moduleId="performance" />} />
+
+                    <Route path="fees" element={<Navigate to="/teacher/fees/status" replace />} />
+                    <Route path="fees/:subtab" element={<TeacherModulePage moduleId="fees" />} />
+
+                    <Route path="comms" element={<Navigate to="/teacher/comms/announcements" replace />} />
+                    <Route path="comms/:subtab" element={<TeacherModulePage moduleId="comms" />} />
+
+                    <Route path="certs" element={<Navigate to="/teacher/certs/achievements" replace />} />
+                    <Route path="certs/:subtab" element={<TeacherModulePage moduleId="certs" />} />
+
+                    <Route path="account" element={<Navigate to="/teacher/account/profile" replace />} />
+                    <Route path="account/:subtab" element={<TeacherModulePage moduleId="account" />} />
+                  </Route>
+
+                  {/* 🟢 STUDENT PORTAL (Learning Access) */}
+                  <Route path="/student" element={<StudentLayout />}>
+                    <Route index element={<Navigate to="/student/dashboard/overview" replace />} />
+
+                    <Route path="dashboard" element={<Navigate to="/student/dashboard/overview" replace />} />
+                    <Route path="dashboard/:subtab" element={<StudentDashboardPage />} />
+
+                    <Route path="learning" element={<Navigate to="/student/learning/courses" replace />} />
+                    <Route path="learning/:subtab" element={<StudentModulePage moduleId="learning" />} />
+
+                    <Route path="online" element={<Navigate to="/student/online/recorded" replace />} />
+                    <Route path="online/:subtab" element={<StudentModulePage moduleId="online" />} />
+
+                    <Route path="materials" element={<Navigate to="/student/materials/all" replace />} />
+                    <Route path="materials/:subtab" element={<StudentModulePage moduleId="materials" />} />
+
+                    <Route path="assignments" element={<Navigate to="/student/assignments/pending" replace />} />
+                    <Route path="assignments/:subtab" element={<StudentModulePage moduleId="assignments" />} />
+
+                    <Route path="exams" element={<Navigate to="/student/exams/upcoming" replace />} />
+                    <Route path="exams/:subtab" element={<StudentModulePage moduleId="exams" />} />
+
+                    <Route path="results" element={<Navigate to="/student/results/exams" replace />} />
+                    <Route path="results/:subtab" element={<StudentModulePage moduleId="results" />} />
+
+                    <Route path="attendance" element={<Navigate to="/student/attendance/overview" replace />} />
+                    <Route path="attendance/:subtab" element={<StudentModulePage moduleId="attendance" />} />
+
+                    <Route path="timetable" element={<Navigate to="/student/timetable/weekly" replace />} />
+                    <Route path="timetable/:subtab" element={<StudentModulePage moduleId="timetable" />} />
+
+                    <Route path="payments" element={<Navigate to="/student/payments/fees" replace />} />
+                    <Route path="payments/:subtab" element={<StudentModulePage moduleId="payments" />} />
+
+                    <Route path="notifications" element={<Navigate to="/student/notifications/announcements" replace />} />
+                    <Route path="notifications/:subtab" element={<StudentModulePage moduleId="notifications" />} />
+
+                    <Route path="help" element={<Navigate to="/student/help/teachers" replace />} />
+                    <Route path="help/:subtab" element={<StudentModulePage moduleId="help" />} />
+
+                    <Route path="account" element={<Navigate to="/student/account/profile" replace />} />
+                    <Route path="account/:subtab" element={<StudentModulePage moduleId="account" />} />
+                  </Route>
+
+                  {/* Fallback */}
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+              </div>
+            </Router>
+          </NotificationProvider>
+        </SettingsProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
+  );
+};
+
+export default App;

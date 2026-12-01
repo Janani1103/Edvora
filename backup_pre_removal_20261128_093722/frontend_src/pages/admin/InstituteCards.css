@@ -1,0 +1,854 @@
+/* ==========================================================================
+   InstituteCards.css - Corporate Institute Bank Cards Showcase & Modal
+   Educo Institute LMS - Reusable across Expenses and Payment pages
+   ========================================================================== */
+
+/* Header Action Button: + Add / View Institute Cards */
+.btn-cards-header-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  height: 42px;
+  min-height: 42px;
+  padding: 0 1.25rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1.5px solid var(--primary, #8B5CF6);
+  color: var(--primary, #6D28D9);
+  font-weight: 600;
+  font-size: 0.825rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.btn-cards-header-action .btn-cards-svg-icon {
+  flex-shrink: 0;
+  stroke: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.btn-cards-header-action:hover {
+  background: var(--primary-soft, #f0f9ff);
+  border-color: var(--primary, #8B5CF6);
+  color: var(--primary, #6D28D9);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--primary-soft, rgba(139, 92, 246, 0.18));
+}
+
+.btn-cards-header-action:hover .btn-cards-svg-icon {
+  transform: scale(1.08);
+}
+
+.btn-cards-header-action.is-active {
+  background: var(--primary, #8B5CF6) !important;
+  border-color: var(--primary, #8B5CF6) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px var(--primary-soft, rgba(139, 92, 246, 0.28)) !important;
+}
+
+.btn-cards-header-action.is-active .btn-cards-svg-icon {
+  stroke: #ffffff !important;
+}
+
+/* Page-Level Institute Bank Cards Drawer */
+.expenses-institute-cards-section,
+.payment-institute-cards-section {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  animation: instituteCardsFadeIn 0.25s ease-out;
+}
+
+@keyframes instituteCardsFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cards-section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.cards-header-title-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cards-header-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--primary-soft, #e0f2fe);
+  color: var(--primary, #8B5CF6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px var(--primary-soft, #bae6fd);
+}
+
+.cards-title-with-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cards-section-main-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cards-count-pill {
+  font-size: 0.725rem;
+  font-weight: 700;
+  background: var(--primary-soft, #e0f2fe);
+  color: var(--primary, #6D28D9);
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid var(--primary-soft, #bae6fd);
+}
+
+.cards-section-desc {
+  margin: 0.2rem 0 0 0;
+  font-size: 0.8125rem;
+  color: #64748b;
+}
+
+.cards-header-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.btn-add-card-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  background: var(--primary, #8B5CF6);
+  color: #ffffff;
+  border: none;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-shadow: 0 2px 8px var(--primary-soft, rgba(139, 92, 246, 0.25));
+}
+
+.btn-add-card-primary:hover {
+  background: var(--primary-hover, #6D28D9);
+  transform: translateY(-1px);
+}
+
+.btn-close-cards-bar {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-close-cards-bar:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #dc2626;
+  transform: scale(1.05);
+}
+
+/* Cards Carousel */
+.institute-cards-carousel {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.institute-cards-carousel.page-showcase-carousel {
+  padding-top: 0.25rem;
+}
+
+/* 3D Modern Physical Bank Card Widget */
+.institute-card-widget {
+  flex: 0 0 240px;
+  height: 145px;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.institute-card-widget:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 26px -4px rgba(0, 0, 0, 0.32);
+}
+
+.institute-card-widget.is-selected {
+  outline: 3px solid #8B5CF6;
+  outline-offset: 2px;
+}
+
+.institute-card-widget.compact {
+  flex: 0 0 210px;
+  height: 125px;
+  padding: 0.7rem 0.85rem;
+}
+
+.institute-card-widget.live-preview {
+  flex: 0 0 280px;
+  height: 165px;
+  cursor: default;
+}
+
+.card-widget-glass-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 60%);
+  pointer-events: none;
+}
+
+/* Card Themes */
+.institute-card-widget.color-blue {
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 50%, #075985 100%);
+  color: #ffffff;
+}
+
+.institute-card-widget.color-navy {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #f8fafc;
+}
+
+.institute-card-widget.color-emerald {
+  background: linear-gradient(135deg, #059669 0%, #047857 50%, #064e3b 100%);
+  color: #ffffff;
+}
+
+.institute-card-widget.color-purple {
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 50%, #4c1d95 100%);
+  color: #ffffff;
+}
+
+.institute-card-widget.color-gold {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 50%, #78350f 100%);
+  color: #ffffff;
+}
+
+.institute-card-widget.color-slate {
+  background: linear-gradient(135deg, #475569 0%, #334155 50%, #1e293b 100%);
+  color: #ffffff;
+}
+
+/* Top details */
+.card-widget-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  z-index: 1;
+}
+
+.card-bank-info {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  overflow: hidden;
+}
+
+.card-bank-ico {
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.card-bank-title {
+  font-size: 0.725rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.card-network-badge {
+  font-size: 0.685rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.45rem;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.card-network-badge.net-visa {
+  font-style: italic;
+  font-weight: 900;
+}
+
+/* Middle details: chip and card number */
+.card-widget-middle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  z-index: 1;
+}
+
+.card-chip-container {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.chip-lines {
+  width: 26px;
+  height: 19px;
+  background: linear-gradient(135deg, #fef08a 0%, #eab308 100%);
+  border-radius: 4px;
+  border: 1px solid #ca8a04;
+  box-shadow: inset 0 0 2px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 2px 3px;
+}
+
+.chip-line {
+  height: 1px;
+  background: #ca8a04;
+  opacity: 0.6;
+}
+
+.contactless-wave {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.card-number-masked {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.compact-num {
+  font-size: 0.8rem;
+}
+
+.dot-group {
+  opacity: 0.85;
+}
+
+.last4-highlight {
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* Bottom details */
+.card-widget-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.5rem;
+  z-index: 1;
+}
+
+.card-holder-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card-info-lbl {
+  font-size: 0.55rem;
+  opacity: 0.75;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.card-holder-name {
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.card-expiry-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.card-expiry-val {
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* Active indicator & Delete button */
+.card-active-indicator {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #8B5CF6;
+  color: #0c4a6e;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.btn-delete-card-mini {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 2;
+}
+
+.institute-card-widget:hover .btn-delete-card-mini {
+  opacity: 1;
+}
+
+.btn-delete-card-mini:hover {
+  background: #dc2626;
+}
+
+/* ADD ANOTHER CARD SLOT */
+.institute-card-add-slot {
+  flex: 0 0 170px;
+  height: 145px;
+  border: 2px dashed #94a3b8;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.institute-card-add-slot:hover {
+  border-color: var(--primary, #6D28D9);
+  background: var(--primary-soft, #e0f2fe);
+  transform: translateY(-2px);
+}
+
+.institute-card-add-slot.compact {
+  flex: 0 0 130px;
+  height: 125px;
+}
+
+.add-slot-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary, #6D28D9);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.add-slot-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.add-slot-hint {
+  font-size: 0.675rem;
+  color: #64748b;
+  line-height: 1.2;
+}
+
+/* SELECTED CARD BANNER */
+.selected-card-banner {
+  margin-top: 0.75rem;
+  background: var(--primary-soft, #e0f2fe);
+  border: 1px solid var(--primary-soft, #7dd3fc);
+  border-radius: 8px;
+  padding: 0.5rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--primary, #6D28D9);
+}
+
+.selected-card-banner.compact {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.75rem;
+}
+
+.selected-card-banner .banner-left {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.selected-card-banner .banner-check {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.btn-clear-selected-card {
+  background: transparent;
+  border: 1px solid var(--primary, #8B5CF6);
+  color: var(--primary, #6D28D9);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.725rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-clear-selected-card:hover {
+  background: var(--primary, #8B5CF6);
+  color: #ffffff;
+}
+
+/* ADD CARD MODAL STYLES (System Pop-up Feel) */
+.add-card-modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(15, 23, 42, 0.65) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 99999 !important;
+  padding: 1.25rem !important;
+  animation: instituteModalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-sizing: border-box !important;
+}
+
+@keyframes instituteModalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes instituteModalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.add-card-modal-content {
+  background: #ffffff !important;
+  border-radius: 20px !important;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+  width: 100% !important;
+  max-width: 520px !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  border: 1px solid rgba(226, 232, 240, 0.8) !important;
+  padding: 1.75rem 1.85rem !important;
+  position: relative !important;
+  animation: instituteModalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-sizing: border-box !important;
+}
+
+.add-card-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.add-card-modal-header .modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.modal-card-icon-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--primary-soft, #e0f2fe);
+  color: var(--primary, #6D28D9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.add-card-modal-header h3 {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.add-card-modal-header p {
+  margin: 0.2rem 0 0 0;
+  font-size: 0.775rem;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.btn-close-card-modal {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.btn-close-card-modal:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #dc2626;
+  transform: scale(1.05);
+}
+
+.modal-card-preview-wrapper {
+  margin-bottom: 1.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.add-card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.add-card-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.add-card-form label {
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.add-card-form input,
+.add-card-form select {
+  height: 38px;
+  padding: 0 0.75rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  color: #0f172a;
+  outline: none;
+  transition: all 0.18s;
+  background: #ffffff;
+}
+
+.add-card-form input:focus,
+.add-card-form select:focus {
+  border-color: var(--primary, #6D28D9);
+  box-shadow: 0 0 0 3px var(--primary-soft, rgba(109, 40, 217, 0.15));
+}
+
+.add-card-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.color-picker-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.35rem;
+}
+
+.color-chip-choice {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #cbd5e1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.color-chip-choice:hover {
+  transform: scale(1.15);
+}
+
+.color-chip-choice.active {
+  box-shadow: 0 0 0 2.5px var(--primary, #6D28D9);
+  transform: scale(1.15);
+}
+
+.modal-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.btn-card-cancel {
+  padding: 0.55rem 1.15rem;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-card-cancel:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.btn-card-submit {
+  padding: 0.55rem 1.25rem;
+  border: none;
+  background: var(--primary, #8B5CF6);
+  color: #ffffff;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 8px var(--primary-soft, rgba(139, 92, 246, 0.25));
+  transition: all 0.15s;
+}
+
+.btn-card-submit:hover:not(:disabled) {
+  background: var(--primary-hover, #6D28D9);
+}
+
+.btn-card-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Dark Mode Overrides */
+html.dark .expenses-institute-cards-section,
+html.dark .payment-institute-cards-section,
+body.dark-theme .expenses-institute-cards-section,
+body.dark-theme .payment-institute-cards-section,
+[data-theme="dark"] .expenses-institute-cards-section,
+[data-theme="dark"] .payment-institute-cards-section {
+  background: #241044 !important;
+  border: 1px solid #352052 !important;
+}
+
+html.dark .cards-section-main-title,
+body.dark-theme .cards-section-main-title,
+[data-theme="dark"] .cards-section-main-title {
+  color: #f8fafc !important;
+}
+
+html.dark .cards-section-desc,
+body.dark-theme .cards-section-desc,
+[data-theme="dark"] .cards-section-desc {
+  color: #94a3b8 !important;
+}
+
+html.dark .add-card-modal-content,
+body.dark-theme .add-card-modal-content,
+[data-theme="dark"] .add-card-modal-content {
+  background: #241044 !important;
+  border: 1px solid #352052 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .add-card-modal-header h3,
+body.dark-theme .add-card-modal-header h3,
+[data-theme="dark"] .add-card-modal-header h3 {
+  color: #f8fafc !important;
+}
+
+html.dark .add-card-form input,
+html.dark .add-card-form select,
+body.dark-theme .add-card-form input,
+body.dark-theme .add-card-form select,
+[data-theme="dark"] .add-card-form input,
+[data-theme="dark"] .add-card-form select {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}

@@ -1,0 +1,619 @@
+/* ==========================================================================
+   Add Advance Modal Styles
+   ========================================================================== */
+
+.advance-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1.25rem;
+  animation: advanceFadeIn 0.2s ease-out;
+}
+
+@keyframes advanceFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.advance-modal-card {
+  background: #ffffff;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(15, 23, 42, 0.06);
+  padding: 1.85rem 2rem;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+  animation: advanceSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes advanceSlideUp {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Modal Close Button */
+.advance-modal-close-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.advance-modal-close-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.advance-modal-close-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.4);
+}
+
+/* Modal Header */
+.advance-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+  padding-right: 2.25rem;
+}
+
+.advance-header-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FEF3C7;
+  border: 1px solid #FDE68A;
+  color: #B45309;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.12);
+}
+
+.advance-header-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.advance-modal-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+}
+
+.advance-modal-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+/* Modal Error Alert */
+.advance-modal-error-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #DC2626;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+}
+
+/* Form Layout */
+.advance-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.advance-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.advance-form-label {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.advance-form-label .required {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.advance-form-label .optional-tag {
+  color: #94a3b8;
+  font-weight: 400;
+  font-size: 0.775rem;
+}
+
+.advance-form-control {
+  width: 100%;
+  padding: 0.625rem 0.85rem;
+  font-size: 0.875rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  transition: all 0.18s ease;
+}
+
+.advance-form-control:focus {
+  outline: none;
+  border-color: var(--primary, #6D28D9);
+  box-shadow: 0 0 0 3px var(--primary-soft, rgba(139, 92, 246, 0.25));
+}
+
+.advance-form-control.has-error {
+  border-color: #dc2626;
+  background-color: #fff5f5;
+}
+
+.advance-form-control.has-error:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+}
+
+.advance-field-error {
+  font-size: 0.76rem;
+  color: #dc2626;
+  font-weight: 500;
+  margin-top: 0.15rem;
+}
+
+/* 2 Columns on Desktop, 1 Column on Mobile */
+.advance-form-row-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  .advance-form-row-2col {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* Amount Input with Prefix */
+.advance-input-prefix-wrapper {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: all 0.18s ease;
+}
+
+.advance-input-prefix-wrapper:focus-within {
+  border-color: var(--primary, #6D28D9);
+  box-shadow: 0 0 0 3px var(--primary-soft, rgba(139, 92, 246, 0.25));
+}
+
+.advance-input-prefix-wrapper.has-error {
+  border-color: #dc2626;
+}
+
+.advance-prefix-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.75rem;
+  background: #f1f5f9;
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  border-right: 1px solid #cbd5e1;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.advance-input-prefix-wrapper .advance-prefixed-input {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  flex: 1;
+  padding: 0.625rem 0.85rem;
+  font-size: 0.875rem;
+  color: #0f172a;
+  background: transparent;
+}
+
+.advance-input-prefix-wrapper .advance-prefixed-input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Recovery Method Toggles */
+.advance-toggle-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  background: #f1f5f9;
+  padding: 0.25rem;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.advance-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.835rem;
+  font-weight: 600;
+  color: #475569;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  user-select: none;
+}
+
+.advance-toggle-btn:hover {
+  color: #0f172a;
+}
+
+.advance-toggle-btn.is-active {
+  background: var(--primary, #6D28D9);
+  color: #ffffff;
+  box-shadow: 0 2px 6px var(--primary-soft, rgba(109, 40, 217, 0.3));
+}
+
+.advance-toggle-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-soft, rgba(139, 92, 246, 0.4));
+}
+
+/* Textarea */
+.advance-textarea {
+  resize: vertical;
+  min-height: 64px;
+}
+
+/* Live Summary Box (Soft Blue #E0F4FE) */
+.advance-live-summary-card {
+  background: var(--primary-soft, #E0F4FE);
+  border: 1px solid var(--primary-soft, #BAE6FD);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.advance-summary-head-title {
+  font-size: 0.775rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--primary, #6D28D9);
+  margin-bottom: 0.15rem;
+}
+
+.advance-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.advance-summary-label {
+  font-weight: 500;
+}
+
+.advance-summary-val {
+  font-weight: 600;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.advance-val-red {
+  color: #DC2626 !important;
+  font-weight: 700;
+}
+
+.advance-summary-dashed-line {
+  height: 0;
+  border: none;
+  border-top: 1px dashed var(--primary-soft, #7DD3FC);
+  margin: 0.25rem 0;
+}
+
+.advance-net-row {
+  font-size: 0.925rem;
+}
+
+.advance-net-row .advance-summary-label {
+  font-weight: 700;
+  color: var(--primary, #6D28D9);
+}
+
+.advance-net-row .advance-summary-val {
+  font-weight: 800;
+  color: var(--primary, #6D28D9);
+  font-size: 1rem;
+}
+
+/* Amber Warning Banner */
+.advance-amber-warning {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FEF3C7;
+  border: 1px solid #FCD34D;
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  color: #B45309;
+  font-size: 0.815rem;
+  font-weight: 600;
+  margin-top: 0.35rem;
+  animation: advanceFadeIn 0.2s ease-out;
+}
+
+.advance-amber-warning svg {
+  flex-shrink: 0;
+  color: #B45309;
+}
+
+/* Modal Footer */
+.advance-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.advance-btn-cancel {
+  padding: 0.625rem 1.25rem;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.advance-btn-cancel:hover:not(:disabled) {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.advance-btn-cancel:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.advance-btn-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.4rem;
+  background: var(--primary, #6D28D9);
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--primary-soft, rgba(109, 40, 217, 0.28));
+  transition: all 0.18s ease;
+}
+
+.advance-btn-save:hover:not(:disabled) {
+  background: var(--primary-hover, #075985);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px var(--primary-soft, rgba(109, 40, 217, 0.35));
+}
+
+.advance-btn-save:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.advance-btn-save:disabled {
+  background: #94a3b8;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
+}
+
+.advance-btn-cancel:focus-visible,
+.advance-btn-save:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.45);
+}
+
+/* Spinner */
+.advance-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: advanceSpin 0.6s linear infinite;
+}
+
+@keyframes advanceSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Dark Mode Support
+   ========================================================================== */
+
+html.dark .advance-modal-card {
+  background: #241044;
+  border: 1px solid #352052;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .advance-modal-close-btn {
+  background: #1e2c42;
+  border-color: #352052;
+  color: #94a3b8;
+}
+
+html.dark .advance-modal-close-btn:hover {
+  background: #253652;
+  color: #f8fafc;
+}
+
+html.dark .advance-modal-title {
+  color: #E8EEF8;
+}
+
+html.dark .advance-modal-subtitle {
+  color: #94a3b8;
+}
+
+html.dark .advance-header-icon-circle {
+  background: #3B2A0F;
+  border-color: #78350F;
+  color: #FBBF24;
+}
+
+html.dark .advance-form-label {
+  color: #B8C8E0;
+}
+
+html.dark .advance-form-control,
+html.dark .advance-input-prefix-wrapper {
+  background: #1e2c42;
+  border-color: #352052;
+  color: #E8EEF8;
+}
+
+html.dark .advance-prefix-badge {
+  background: #162235;
+  border-color: #352052;
+  color: #94a3b8;
+}
+
+html.dark .advance-input-prefix-wrapper .advance-prefixed-input {
+  color: #E8EEF8;
+}
+
+html.dark .advance-toggle-container {
+  background: #162235;
+  border-color: #352052;
+}
+
+html.dark .advance-toggle-btn {
+  color: #94a3b8;
+}
+
+html.dark .advance-toggle-btn.is-active {
+  background: #6D28D9;
+  color: #ffffff;
+}
+
+html.dark .advance-live-summary-card {
+  background: #0e2439;
+  border-color: #1e496e;
+}
+
+html.dark .advance-summary-head-title {
+  color: #8B5CF6;
+}
+
+html.dark .advance-summary-row {
+  color: #B8C8E0;
+}
+
+html.dark .advance-summary-val {
+  color: #E8EEF8;
+}
+
+html.dark .advance-summary-dashed-line {
+  border-top-color: #1e496e;
+}
+
+html.dark .advance-net-row .advance-summary-label,
+html.dark .advance-net-row .advance-summary-val {
+  color: #8B5CF6;
+}
+
+html.dark .advance-amber-warning {
+  background: #3B2A0F;
+  border-color: #78350F;
+  color: #FCD34D;
+}
+
+html.dark .advance-amber-warning svg {
+  color: #FCD34D;
+}
+
+html.dark .advance-modal-footer {
+  border-top-color: #352052;
+}
+
+html.dark .advance-btn-cancel {
+  background: #1e2c42;
+  border-color: #352052;
+  color: #B8C8E0;
+}
+
+html.dark .advance-btn-cancel:hover:not(:disabled) {
+  background: #253652;
+  color: #ffffff;
+}

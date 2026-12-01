@@ -1,0 +1,626 @@
+/* ==========================================================================
+   Educo Student Portal - Exam Papers Listing Page Styles
+   Brand Theme: Deep Blue (#0B5F93), Light Grey-Blue (#F6F8FB), Poppins font
+   ========================================================================== */
+
+:root {
+  --ep-page-bg: #F6F8FB;
+  --ep-card-bg: #FFFFFF;
+  --ep-border: #E2E7ED;
+  --ep-text: #1E293B;
+  --ep-muted: #64748B;
+  --ep-primary: #0B5F93;
+  --ep-primary-hover: #084A73;
+  --ep-primary-tint: #E8F2F9;
+  --ep-tint-border: #BCD8EA;
+  --ep-focus-outline: #9DDCFF;
+
+  /* Status Colors */
+  --ep-status-avail-bg: #FFFFFF;
+  --ep-status-avail-text: #0B5F93;
+  --ep-status-today-bg: #FDE8B0;
+  --ep-status-today-text: #6B4000;
+  --ep-status-sub-bg: #1B8A5A;
+  --ep-status-sub-text: #FFFFFF;
+
+  /* Navy Gradient */
+  --ep-navy-gradient: linear-gradient(135deg, #0D5388 0%, #0A3A63 100%);
+}
+
+html.dark {
+  --ep-page-bg: #0C1827;
+  --ep-card-bg: #132235;
+  --ep-border: rgba(255, 255, 255, 0.08);
+  --ep-text: #F1F5F9;
+  --ep-muted: #94A3B8;
+  --ep-primary: #8B5CF6;
+  --ep-primary-hover: #8B5CF6;
+  --ep-primary-tint: #0e2a47;
+  --ep-tint-border: #164e63;
+}
+
+.ep-listing-page {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ep-text);
+  padding: 0 0 48px;
+  width: 100%;
+}
+
+.ep-listing-container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Header Section */
+.ep-page-header {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.ep-page-title {
+  font-size: 1.5rem; /* 24px - matches text-2xl in other student portal pages */
+  font-weight: 700;
+  color: var(--ep-text);
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  margin: 0 0 4px 0;
+}
+
+.ep-page-desc {
+  font-size: 0.875rem; /* 14px - text-sm */
+  color: var(--ep-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* 3 Stat Tiles */
+.ep-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ep-stat-tile {
+  background: var(--ep-card-bg);
+  border: 1px solid var(--ep-border);
+  border-radius: 14px;
+  padding: 18px 22px;
+  box-shadow: 0 2px 8px rgba(11, 95, 147, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ep-stat-tile:hover {
+  box-shadow: 0 4px 12px rgba(11, 95, 147, 0.07);
+}
+
+.ep-stat-num {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0B5F93;
+  line-height: 1.1;
+  font-family: 'Poppins', sans-serif;
+}
+
+html.dark .ep-stat-num {
+  color: #8B5CF6;
+}
+
+.ep-stat-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ep-muted);
+}
+
+/* Filter Bar (Matches Standard LMS Dropdown Filter Grid) */
+.ep-filter-bar-wrap {
+  margin-bottom: 24px;
+}
+
+/* Empty State */
+.ep-empty-dashed {
+  background: var(--ep-card-bg);
+  border: 2px dashed #CBD5E1;
+  border-radius: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--ep-muted);
+  font-size: 14px;
+  margin: 20px 0;
+}
+
+html.dark .ep-empty-dashed {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Paper Cards List */
+.ep-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Main Paper Card (3 parts) */
+.ep-paper-card {
+  background: var(--ep-card-bg);
+  border: 1px solid var(--ep-border);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(11, 95, 147, 0.05);
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ep-paper-card:hover {
+  border-color: #BCD8EA;
+  box-shadow: 0 6px 20px rgba(11, 95, 147, 0.09);
+}
+
+/* PART 1: Left Navy Band */
+.ep-card-left {
+  width: 260px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #0D5388 0%, #0A3A63 100%);
+  padding: 24px 20px;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ep-left-top {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ep-pills-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ep-pill-type {
+  background: #FFFFFF;
+  color: #0A3A63;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.ep-pill-grade {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  backdrop-filter: blur(4px);
+}
+
+.ep-card-left h2,
+.ep-card-left h2 *,
+.ep-card-left .ep-paper-title,
+.ep-card-left .ep-paper-title *,
+.ep-paper-title,
+.ep-paper-title * {
+  font-size: 22px;
+  font-weight: 700;
+  color: #FFFFFF !important;
+  line-height: 1.25;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.ep-card-left p,
+.ep-card-left .ep-paper-sub-teacher,
+.ep-paper-sub-teacher {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85) !important;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.ep-left-bottom {
+  display: flex;
+  align-items: center;
+}
+
+/* Status Pills */
+.ep-status-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 13px;
+  border-radius: 9999px;
+  letter-spacing: 0.02em;
+}
+
+.ep-status-pill.available {
+  background: #FFFFFF;
+  color: #0B5F93;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.ep-status-pill.due-today {
+  background: #FDE8B0;
+  color: #6B4000;
+  box-shadow: 0 1px 4px rgba(107, 64, 0, 0.1);
+}
+
+.ep-status-pill.submitted {
+  background: #1B8A5A;
+  color: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(27, 138, 90, 0.2);
+}
+
+.ep-status-pill.expired {
+  background: #FEE2E2;
+  color: #C23A32;
+  border: 1px solid #FECACA;
+  box-shadow: 0 1px 4px rgba(194, 58, 50, 0.15);
+  font-weight: 700;
+}
+
+.ep-status-pill.upcoming {
+  background: #E0E7FF;
+  color: #3730A3;
+  border: 1px solid #C7D2FE;
+  box-shadow: 0 1px 4px rgba(55, 48, 163, 0.12);
+  font-weight: 700;
+}
+
+html.dark .ep-status-pill.upcoming {
+  background: rgba(99, 102, 241, 0.22);
+  color: #A5B4FC;
+  border-color: rgba(99, 102, 241, 0.45);
+}
+
+/* PART 2: Middle White Section */
+.ep-card-middle {
+  flex: 1;
+  background: var(--ep-card-bg);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ep-details-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.ep-detail-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ep-col-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ep-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ep-col-val {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ep-text);
+  line-height: 1.35;
+}
+
+.ep-time-range {
+  white-space: nowrap;
+}
+
+.ep-duration-line {
+  font-size: 13px;
+  color: var(--ep-muted);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+/* Score line for submitted papers */
+.ep-score-line {
+  margin-top: 18px;
+  background: #E8F7F0;
+  border: 1px solid #B8E7D1;
+  border-radius: 8px;
+  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #1B8A5A;
+  font-size: 13px;
+  font-weight: 600;
+  width: fit-content;
+}
+
+html.dark .ep-score-line {
+  background: #083321;
+  border-color: #0E5E3D;
+  color: #34D399;
+}
+
+/* PART 3: Right Navy Panel (Buttons Only) */
+.ep-card-right {
+  width: 220px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #0D5388 0%, #0A3A63 100%);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 12px;
+}
+
+/* Navy Panel Buttons */
+.ep-btn {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 13.5px;
+  border: none;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #0A3A63;
+  width: 100%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  text-decoration: none;
+}
+
+.ep-btn-attempt {
+  height: 50px;
+  font-size: 14px;
+}
+
+.ep-btn-expired {
+  height: 50px;
+  font-size: 13.5px;
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  border: 1px dashed rgba(255, 255, 255, 0.4) !important;
+  transform: none !important;
+}
+
+.ep-btn-expired:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Meaningful Not Attempted / Absent Display for Expired Exams */
+.ep-not-attempted-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.ep-btn-not-attempted {
+  height: 48px;
+  font-size: 13.5px;
+  font-weight: 700;
+  background: rgba(254, 226, 226, 0.16) !important;
+  color: #FECACA !important;
+  border: 1px dashed rgba(254, 202, 202, 0.45) !important;
+  border-radius: 12px;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0 12px;
+}
+
+.ep-btn-not-attempted:hover {
+  background: rgba(254, 226, 226, 0.16) !important;
+  color: #FECACA !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.ep-not-attempted-sub {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.82);
+  text-align: center;
+  line-height: 1.3;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+/* Upcoming Exam State (Before scheduled start time) */
+.ep-upcoming-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.ep-btn-upcoming {
+  height: 48px;
+  font-size: 13.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #E2E8F0 !important;
+  border: 1px dashed rgba(226, 232, 240, 0.45) !important;
+  border-radius: 12px;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0 12px;
+}
+
+.ep-btn-upcoming:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #E2E8F0 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.ep-upcoming-sub {
+  font-size: 11.5px;
+  color: rgba(226, 232, 240, 0.82);
+  text-align: center;
+  line-height: 1.3;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.ep-btn-action {
+  height: 46px;
+  font-size: 13px;
+}
+
+.ep-btn:hover {
+  background: #FFFFFF;
+  color: #0A3A63;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.ep-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.ep-btn:focus-visible {
+  outline: 2px solid #9DDCFF;
+  outline-offset: 2px;
+}
+
+.ep-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.2;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   RESPONSIVE LAYOUTS
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Tablet (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .ep-paper-card {
+    flex-wrap: wrap;
+  }
+
+  .ep-card-left {
+    width: 260px;
+    flex-shrink: 0;
+  }
+
+  .ep-card-middle {
+    flex: 1;
+    min-width: 300px;
+  }
+
+  .ep-details-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .ep-card-right {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-end;
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .ep-btn {
+    width: auto;
+    min-width: 150px;
+    padding: 0 20px;
+  }
+}
+
+/* Mobile (max-width: 680px) */
+@media (max-width: 680px) {
+  .ep-listing-page {
+    padding: 0 0 36px;
+  }
+
+  .ep-stats-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .ep-paper-card {
+    flex-direction: column;
+  }
+
+  .ep-card-left {
+    width: 100%;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .ep-card-middle {
+    width: 100%;
+    padding: 20px 16px;
+  }
+
+  .ep-details-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .ep-time-range {
+    white-space: normal;
+  }
+
+  .ep-card-right {
+    width: 100%;
+    flex-direction: column;
+    padding: 16px;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .ep-btn {
+    width: 100%;
+  }
+}
+

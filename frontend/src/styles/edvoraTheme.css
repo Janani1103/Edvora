@@ -1,0 +1,225 @@
+/* Unified EDVORA Royal Dark Violet + Soft Lavender Premium SaaS Theme */
+:root {
+  --edvora-canvas: #F8F6FC;
+  --edvora-plum-dark: #241044;
+  --edvora-plum-surface: #352052;
+  --edvora-violet-primary: #6D28D9;
+  --edvora-violet-hover: #5B21B6;
+  --edvora-violet-soft: #EDE5F5;
+  --edvora-border: #EDE5F5;
+  --edvora-border-focus: #A78BFA;
+  --edvora-text-headline: #1E1035;
+  --edvora-text-body: #475569;
+}
+
+.edvora-portal-theme,
+.super-admin-theme {
+  background-color: var(--edvora-canvas);
+  color: var(--edvora-text-body);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.011em;
+}
+
+/* Headings */
+.edvora-portal-theme main h1,
+.edvora-portal-theme main h2,
+.edvora-portal-theme main h3,
+.super-admin-theme main h1,
+.super-admin-theme main h2,
+.super-admin-theme main h3 {
+  color: var(--edvora-text-headline);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+/* 💎 Premium Card System */
+.card-premium {
+  background: #FFFFFF;
+  border: 1px solid var(--edvora-border);
+  box-shadow: 0 1px 3px rgba(36, 16, 68, 0.04), 0 6px 18px -4px rgba(109, 40, 217, 0.04);
+  border-radius: 1rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-premium-interactive:hover {
+  border-color: #DDD6FE;
+  box-shadow: 0 4px 20px -2px rgba(109, 40, 217, 0.09);
+  transform: translateY(-2px);
+}
+
+/* 👑 Royal Mesh Hero Banner (Bridges Dark Sidebar to Light Canvas) */
+.hero-banner-royal {
+  background: linear-gradient(135deg, #241044 0%, #352052 50%, #4C1D95 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px -10px rgba(36, 16, 68, 0.25);
+  color: #FFFFFF;
+  border-radius: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-banner-royal::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+/* 📊 Premium KPI Chip & Glass Elements */
+.chip-icon-violet {
+  background: linear-gradient(135deg, rgba(109, 40, 217, 0.1) 0%, rgba(139, 92, 246, 0.15) 100%);
+  border: 1px solid rgba(196, 181, 253, 0.4);
+  color: #6D28D9;
+}
+
+.chip-icon-emerald {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(52, 211, 153, 0.15) 100%);
+  border: 1px solid rgba(167, 243, 208, 0.5);
+  color: #059669;
+}
+
+.chip-icon-amber {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(251, 191, 36, 0.15) 100%);
+  border: 1px solid rgba(253, 230, 138, 0.5);
+  color: #D97706;
+}
+
+.chip-icon-rose {
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.1) 0%, rgba(251, 113, 133, 0.15) 100%);
+  border: 1px solid rgba(254, 205, 211, 0.5);
+  color: #E11D48;
+}
+
+/* Dual tone progress bar */
+.progress-dual-violet {
+  background: linear-gradient(90deg, #6D28D9 0%, #8B5CF6 100%);
+}
+
+/* Cards & Containers compatibility */
+.edvora-portal-theme main .bg-white.border,
+.edvora-portal-theme main .bg-white.border-slate-200,
+.edvora-portal-theme main .bg-white.border-slate-100,
+.super-admin-theme main .bg-white.border,
+.super-admin-theme main .bg-white.border-slate-200,
+.super-admin-theme main .bg-white.border-slate-100 {
+  border-color: var(--edvora-border);
+  box-shadow: 0 1px 3px rgba(36, 16, 68, 0.03), 0 6px 18px -4px rgba(109, 40, 217, 0.035);
+}
+
+.edvora-portal-theme main .border-slate-200,
+.edvora-portal-theme main .border-slate-100,
+.super-admin-theme main .border-slate-200,
+.super-admin-theme main .border-slate-100 {
+  border-color: var(--edvora-border);
+}
+
+.edvora-portal-theme main .bg-slate-50,
+.super-admin-theme main .bg-slate-50 {
+  background-color: #FAF8FD;
+}
+
+/* Primary & Accent Buttons */
+.edvora-portal-theme main button.bg-blue-600,
+.edvora-portal-theme main a.bg-blue-600,
+.edvora-portal-theme main button.bg-indigo-600,
+.edvora-portal-theme main a.bg-indigo-600,
+.edvora-portal-theme main button.bg-slate-900,
+.super-admin-theme main button.bg-indigo-600,
+.super-admin-theme main a.bg-indigo-600,
+.super-admin-theme main button.bg-slate-900 {
+  background-color: #6D28D9;
+  color: #FFFFFF;
+  border-color: #6D28D9;
+  box-shadow: 0 2px 8px rgba(109, 40, 217, 0.22);
+  transition: all 0.15s ease;
+}
+
+.edvora-portal-theme main button.bg-blue-600:hover,
+.edvora-portal-theme main a.bg-blue-600:hover,
+.edvora-portal-theme main button.bg-indigo-600:hover,
+.edvora-portal-theme main a.bg-indigo-600:hover,
+.edvora-portal-theme main button.bg-slate-900:hover,
+.super-admin-theme main button.bg-indigo-600:hover,
+.super-admin-theme main a.bg-indigo-600:hover,
+.super-admin-theme main button.bg-slate-900:hover {
+  background-color: #5B21B6;
+  border-color: #5B21B6;
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.32);
+  transform: translateY(-1px);
+}
+
+/* Secondary Buttons */
+.edvora-portal-theme main button.bg-white.border,
+.super-admin-theme main button.bg-white.border {
+  border-color: var(--edvora-border);
+  color: var(--edvora-plum-surface);
+  transition: all 0.15s ease;
+}
+
+.edvora-portal-theme main button.bg-white.border:hover,
+.super-admin-theme main button.bg-white.border:hover {
+  background-color: #FAF8FD;
+  border-color: #C4B5FD;
+}
+
+/* Violet Text & Soft Lavender Accents */
+.edvora-portal-theme main .text-blue-600,
+.edvora-portal-theme main .text-blue-700,
+.edvora-portal-theme main .text-indigo-600,
+.edvora-portal-theme main .text-indigo-700 {
+  color: #6D28D9;
+}
+
+.edvora-portal-theme main .bg-blue-50,
+.edvora-portal-theme main .bg-indigo-50 {
+  background-color: #EDE5F5;
+}
+
+.edvora-portal-theme main .border-blue-200,
+.edvora-portal-theme main .border-indigo-200 {
+  border-color: #DDD6FE;
+}
+
+/* Inputs, Selects & Textareas */
+.edvora-portal-theme main input:not([type="checkbox"]):not([type="radio"]),
+.edvora-portal-theme main select,
+.edvora-portal-theme main textarea,
+.super-admin-theme main input:not([type="checkbox"]):not([type="radio"]),
+.super-admin-theme main select,
+.super-admin-theme main textarea {
+  border-color: var(--edvora-border);
+  color: var(--edvora-plum-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.edvora-portal-theme main input:not([type="checkbox"]):not([type="radio"]):focus,
+.edvora-portal-theme main select:focus,
+.edvora-portal-theme main textarea:focus,
+.super-admin-theme main input:not([type="checkbox"]):not([type="radio"]):focus,
+.super-admin-theme main select:focus,
+.super-admin-theme main textarea:focus {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14);
+  outline: none;
+}
+
+/* Tables */
+.edvora-portal-theme main table thead tr,
+.super-admin-theme main table thead tr {
+  background-color: #FAF8FD;
+}
+
+.edvora-portal-theme main table thead th,
+.super-admin-theme main table thead th {
+  color: var(--edvora-plum-surface);
+  font-weight: 700;
+}
+
+.edvora-portal-theme main table tbody tr:hover,
+.super-admin-theme main table tbody tr:hover {
+  background-color: #FAF8FE;
+}
